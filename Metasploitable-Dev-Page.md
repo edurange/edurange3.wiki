@@ -2,7 +2,7 @@
 
 ---
 
-The guide for Metasploitable 2 can be found [here](https://github.com/edurange/edurange-flask/blob/master/edurange_refactored/templates/tutorials/Metasploitable/Metasploitable.md).
+The guide for Metasploitable 2 can be found [here](https://github.com/edurange/edurange3/blob/master/edurange_refactored/templates/tutorials/Metasploitable/Metasploitable.md).
 
 ---
 

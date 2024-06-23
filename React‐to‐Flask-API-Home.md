@@ -22,8 +22,8 @@ The point of all this is that when we are defining API routes, the intent is to 
 
   Normally, it would make sense to start "at the start", in React, but in this case I think it will be more clear if we start in Flask, and that's where I recommend you read first, with "Flask: Creating new Flask-BluePrint API routes" below.
 
-  - [Flask: Creating new Flask-BluePrint API routes](https://github.com/edurange/edurange-flask/wiki/Flask:-Creating-new-Flask%E2%80%90BluePrint-API-routes)
-  - [React: Making API Requests](https://github.com/edurange/edurange-flask/wiki/React:-Making-API-Requests)
-  - [Flask: processing, and responding to API requests](https://github.com/edurange/edurange-flask/wiki/Front-End-Overview)
+  - [Flask: Creating new Flask-BluePrint API routes](https://github.com/edurange/edurange3/wiki/Flask:-Creating-new-Flask%E2%80%90BluePrint-API-routes)
+  - [React: Making API Requests](https://github.com/edurange/edurange3/wiki/React:-Making-API-Requests)
+  - [Flask: processing, and responding to API requests](https://github.com/edurange/edurange3/wiki/Front-End-Overview)
   - [React-Flask: User Identification && Auth (tokens)]
-  - [Flask: DataBase Query CheatSheet](https://github.com/edurange/edurange-flask/wiki/Understanding-Flask)
+  - [Flask: DataBase Query CheatSheet](https://github.com/edurange/edurange3/wiki/Understanding-Flask)

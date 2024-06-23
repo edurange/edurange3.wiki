@@ -2,7 +2,7 @@
 
 >This is a draft guide for creating a new scenario for the EDURange Framework
 
-The template files for creating a new scenario can be found in `edurange-flask/scenarios/dev/scenario_template_files`
+The template files for creating a new scenario can be found in `edurange3/scenarios/dev/scenario_template_files`
 
 The template files are:
 

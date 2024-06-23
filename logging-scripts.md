@@ -2,13 +2,13 @@
 #### 2024-03-24
 
 #### scripts
-[start_ttylog.sh](https://github.com/edurange/edurange-flask/blob/master/scenarios/global_scripts/start_ttylog.sh)
+[start_ttylog.sh](https://github.com/edurange/edurange3/blob/master/scenarios/global_scripts/start_ttylog.sh)
 initial script that runs and starts the logging processes behind each users log in session.
 
-[ttylog](https://github.com/edurange/edurange-flask/blob/master/scenarios/global_scripts/ttylog)
+[ttylog](https://github.com/edurange/edurange3/blob/master/scenarios/global_scripts/ttylog)
 reads bytes from the users ssh session and records them in a file, appending a timestamp to any instance of `\r\n`
 
-[analyze.py](https://github.com/edurange/edurange-flask/blob/master/scenarios/global_scripts/analyze.py)
+[analyze.py](https://github.com/edurange/edurange3/blob/master/scenarios/global_scripts/analyze.py)
 parses escape sequences from the output of `ttylog`. This includes not just filtering
 character attributes but recreating text from actions such as
 * cursor movement
@@ -27,7 +27,7 @@ csv fields:
     user_prompt
 ```
 
-[milestone-lbl.pl](https://github.com/edurange/edurange-flask/blob/master/scenarios/global_scripts/milestone-lbl.pl#L1)
+[milestone-lbl.pl](https://github.com/edurange/edurange3/blob/master/scenarios/global_scripts/milestone-lbl.pl#L1)
 uses milestones for a specific node and checks for completetion, generating a new csv file
 with an additional column that indicates whether that line attempted, completed or was unrelated 
 to any milestones for the current node. Unsure how well this works currently given that we have all the logging moved onto one
@@ -35,33 +35,33 @@ docker container or *node*.
 
 milestones are specified by a list of regex patterns. currently one of our goals is changing this to
 a system that defines milestones in `yml`.
-[https://github.com/edurange/edurange-flask/tree/staging-logs/new-log-testing](https://github.com/edurange/edurange-flask/tree/staging-logs/new-log-testing)
+[https://github.com/edurange/edurange3/tree/staging-logs/new-log-testing](https://github.com/edurange/edurange3/tree/staging-logs/new-log-testing)
 
 
 #### analyze.py breakdown
 ##### main functions
-[decode](https://github.com/edurange/edurange-flask/blob/b7d795781f6e2fb18ece5fc914c3b375167d0d12/scenarios/global_scripts/analyze.py#L80)
+[decode](https://github.com/edurange/edurange3/blob/b7d795781f6e2fb18ece5fc914c3b375167d0d12/scenarios/global_scripts/analyze.py#L80)
 - parses escape sequences
 - handles some edge cases for the user prompt (requires searching for the prompt)
 - identifies/removes timestamps added by ttylog that are not associated with a command.
 this happens when the user is in an interactive command such as `man` or `vim` and presses the enter key.
 - returns a list of decoded strings
 
-[get_ttylog_lines_from_file](https://github.com/edurange/edurange-flask/blob/b7d795781f6e2fb18ece5fc914c3b375167d0d12/scenarios/global_scripts/analyze.py#L53)
+[get_ttylog_lines_from_file](https://github.com/edurange/edurange3/blob/b7d795781f6e2fb18ece5fc914c3b375167d0d12/scenarios/global_scripts/analyze.py#L53)
 - reads data from file
 - tracks number of bytes read
 - removes carriage returns that appear at the end of the line
 - removes escaped double quotes with quotes
 - returns data from the file as a list of strings as well as the number of bytes read
  
-[get_ttylog_lines_to_decode](https://github.com/edurange/edurange-flask/blob/b7d795781f6e2fb18ece5fc914c3b375167d0d12/scenarios/global_scripts/analyze.py#L331)
+[get_ttylog_lines_to_decode](https://github.com/edurange/edurange3/blob/b7d795781f6e2fb18ece5fc914c3b375167d0d12/scenarios/global_scripts/analyze.py#L331)
 - loops over lines read from file, *searching for prompts* until 2 have been found
 and returns the data inbetween those 2 prompts
 - for some reason the lines from file are reversed before being iterated over. I don't see
 the benefit in this and instead it can cause output to differ when running this script on a ttylog 
 after the fact (useful when debugging).
 
-[main](https://github.com/edurange/edurange-flask/blob/b7d795781f6e2fb18ece5fc914c3b375167d0d12/scenarios/global_scripts/analyze.py#L697)
+[main](https://github.com/edurange/edurange3/blob/b7d795781f6e2fb18ece5fc914c3b375167d0d12/scenarios/global_scripts/analyze.py#L697)
 
 - behaves differently on first iteration
     * does not read from file (this is done once before loop)

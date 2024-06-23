@@ -1,27 +1,27 @@
-# Welcome to the edurange-flask wiki!
+# Welcome to the edurange3 wiki!
 
 ### A repository of all documentation and documentation related files for the Python Flask based EDURange Refactor.
 
-This repository contains documentation for developers, instructors, and students who are using [EDURange Refactored](https://github.com/edurange/edurange-flask).
+This repository contains documentation for developers, instructors, and students who are using [EDURange Refactored](https://github.com/edurange/edurange3).
 
 Listed here is a table of contents for the documentation in this repository:
 
 - Dev
-  - [Database Guide](https://github.com/edurange/edurange-flask/wiki/Dev---Database-Guide)
-  - [File system Guide](https://github.com/edurange/edurange-flask/wiki/Dev---File-system-Guide)
-  - [Installation Documentation](https://github.com/edurange/edurange-flask/blob/master/README.md)
-  - [High level overview](https://github.com/edurange/edurange-flask/wiki/High-Level-Overview)
-  - [Scenario Creation Documentation](https://github.com/edurange/edurange-flask/wiki/Creating-a-New-Scenario-from-Template-Files-Without-a-GUI)
-  - [Scenario Guide Creation Documentation](https://github.com/edurange/edurange-flask/wiki/Guide-Writing-Guide)
-  - [Style Guide](https://github.com/edurange/edurange-flask/wiki/Python-Style-Guide)
+  - [Database Guide](https://github.com/edurange/edurange3/wiki/Dev---Database-Guide)
+  - [File system Guide](https://github.com/edurange/edurange3/wiki/Dev---File-system-Guide)
+  - [Installation Documentation](https://github.com/edurange/edurange3/blob/master/README.md)
+  - [High level overview](https://github.com/edurange/edurange3/wiki/High-Level-Overview)
+  - [Scenario Creation Documentation](https://github.com/edurange/edurange3/wiki/Creating-a-New-Scenario-from-Template-Files-Without-a-GUI)
+  - [Scenario Guide Creation Documentation](https://github.com/edurange/edurange3/wiki/Guide-Writing-Guide)
+  - [Style Guide](https://github.com/edurange/edurange3/wiki/Python-Style-Guide)
 - Instructor
-  - [Page Guide](https://github.com/edurange/edurange-flask/wiki/Instructor---Page-Guide)
-  - [Scenario Management Guide](https://github.com/edurange/edurange-flask/wiki/Instructor---Scenario-Guide)
-  - [Student groups Guide](https://github.com/edurange/edurange-flask/wiki/Instructor---Student-groups-Guide)
+  - [Page Guide](https://github.com/edurange/edurange3/wiki/Instructor---Page-Guide)
+  - [Scenario Management Guide](https://github.com/edurange/edurange3/wiki/Instructor---Scenario-Guide)
+  - [Student groups Guide](https://github.com/edurange/edurange3/wiki/Instructor---Student-groups-Guide)
 - Student
-  - [Account creation](https://github.com/edurange/edurange-flask/wiki/Student---Account-Creation)
-  - [Page Guide](https://github.com/edurange/edurange-flask/wiki/Student---Page-Guide)
-  - [Scenario Guide](https://github.com/edurange/edurange-flask/wiki/Student---Scenario-Guide)
+  - [Account creation](https://github.com/edurange/edurange3/wiki/Student---Account-Creation)
+  - [Page Guide](https://github.com/edurange/edurange3/wiki/Student---Page-Guide)
+  - [Scenario Guide](https://github.com/edurange/edurange3/wiki/Student---Scenario-Guide)
 
 
 ### Note for wiki editors

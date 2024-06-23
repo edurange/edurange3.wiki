@@ -24,7 +24,7 @@ This command also starts the WebSSH2 server, which is located on port 5050. The 
 
 Python is a scripting language which powers several components of the Edurange project. The website which instructors and students use is powered by Python-flask, which is a web template and request routing framework. 
 
-Routing is handled by Blueprint. You can find the different routes available in the file `edurange-flask/edurange_refactored/public/views.py` . 
+Routing is handled by Blueprint. You can find the different routes available in the file `edurange3/edurange_refactored/public/views.py` . 
 
 Request routing is for handling different webpage related tasks. For example, the route for the homepage ( '/' ) is listed in the `views.py` file. Browsers are able to 'GET' content, which the server will respond to by sending the 203 response along with the page's content if the page is found. If the page is not found, the server will respond with error 404, and the site's 404 page will be displayed. Browsers are also able to PUT, or POST content. Typically this is sending the contents of a form to the server for processing. This includes things like logging in, logging out, resetting passwords, or submitting answers. 
 
@@ -35,20 +35,20 @@ Routing may also be done dynamically. For example, in the `views.py` file, we se
 Note here that the `<tk>` is then used below here to specify the token provided via the web URL. 
 
 The code which handles what priviledges each user type has is stored here: 
-`edurange-flask/edurange_refactored/utils.py`. 
+`edurange3/edurange_refactored/utils.py`. 
 
 #### Postgresql
 
-Postgresql is used to store user accounts, group information, scenario status, and more. See https://github.com/edurange/edurange-flask-docs/blob/master/docs/dev/dev_database_guide.md for more information. 
+Postgresql is used to store user accounts, group information, scenario status, and more. See https://github.com/edurange/edurange3-docs/blob/master/docs/dev/dev_database_guide.md for more information. 
 
 
 #### Scoring
 
-The Python-Flask code for scoring is located in `edurange-flask/edurange_refactored/utils.py`. There are several question types which may be passed to the helper functions located in that file. Once the scoring has been done, the user is shown their scores on the same page where they submit their answers. 
+The Python-Flask code for scoring is located in `edurange3/edurange_refactored/utils.py`. There are several question types which may be passed to the helper functions located in that file. Once the scoring has been done, the user is shown their scores on the same page where they submit their answers. 
 
 #### Scenarios
 
-Scenarios are defined in the `edurange-flask/scenarios/prod/` folder. There are currently 9 scenarios present. Each scenario has several components which consist of:
+Scenarios are defined in the `edurange3/scenarios/prod/` folder. There are currently 9 scenarios present. Each scenario has several components which consist of:
 
 1. Install (Optional, allows usage of flags during scenario deployment, may be deprecated in the future) - A bash script install file which details how the Docker container(s) will be configured. 
 2. Milestones.txt (May be moved to a .yaml file in the future)  - a list of commands which are searched for. See the logging section for more details.
@@ -77,11 +77,11 @@ Edurange utilizes Docker, a container engine, to run the multiple containers req
 
 #### Terraform
 
-Terraform is used to compose container images. To do this, we leverage the os.system calls via Python in `edurange-flask/edurange_refactored/tasks.py` . The function `find_and_copy_template(s_type, c_name):` in tasks.py iterates through each scenario and passes the .tf.json file to Terraform via the os.system call. Once the images have been composed, they are available to be deployed via the Instructor web interface. 
+Terraform is used to compose container images. To do this, we leverage the os.system calls via Python in `edurange3/edurange_refactored/tasks.py` . The function `find_and_copy_template(s_type, c_name):` in tasks.py iterates through each scenario and passes the .tf.json file to Terraform via the os.system call. Once the images have been composed, they are available to be deployed via the Instructor web interface. 
 
 #### Celery
 
-Celery is a task scheduling and task queue system. Several tasks in `edurange-flask/edurange_refactored/tasks.py` depend on Celery running. Those tasks include: sending email, creating scenarios, stopping and destroying scenarios, and collecting logs. 
+Celery is a task scheduling and task queue system. Several tasks in `edurange3/edurange_refactored/tasks.py` depend on Celery running. Those tasks include: sending email, creating scenarios, stopping and destroying scenarios, and collecting logs. 
 
 #### Flower
 

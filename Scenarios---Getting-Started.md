@@ -66,7 +66,7 @@ The root, signified by a `/` , is the beginning of your files. But you can also 
 
 ### Important
 
-A root user is someone who has access to everything on the computer. They could even delete everything in a computer. It is best practices to disable root or use a VERY strong password. For example using numbers, letters, capitals, special symbols and a random sampling of each, and no dictionary words.
+A root user is someone who has access to everything on the computer. They could even delete everything in a computer. It is best practices to disable login to root or use a VERY strong password. For example using numbers, letters, capitals, special symbols and a random sampling of each, and no dictionary words. There are safer solutions where you can run specific programs as root without needing to login as root.
 
 
 

@@ -3,12 +3,13 @@
 ---
 
 ## Learning Objectives
-1. Become familiar with ls and common flags: -a, -l
-2. (see [Getting Started](https://github.com/edurange/edurange3/blob/master/edurange_refactored/templates/tutorials/Getting_Started/Getting_Started.md
+1. Become familiar with the command line interface
+2. Become familiar with ls and common flags: -a, -l
+3. (see [Getting Started](https://github.com/edurange/edurange3/blob/master/edurange_refactored/templates/tutorials/Getting_Started/Getting_Started.md
 )) Know how to search man pages to find a specific option.
-3. Navigate file system to find specific files
-4. Move and copy files.
-5. Set permissions (access control) for files.
+4. Navigate file system to find specific files
+5. Move and copy files.
+6. Set permissions (access control) for files.
 
 ## Task 1
 

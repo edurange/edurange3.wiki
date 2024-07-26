@@ -16,6 +16,6 @@ A tool for getting around this is the GitHub wiki's sidebar, which is represente
 
 ![add-wiki-page-4-locate-sidebar](https://github.com/user-attachments/assets/4680234c-8947-411e-b92b-c98fab6b401c)
 
-The editor for the sidebar appears to be largely the same as for any other wiki page. Please avoid cluttering the sidebar with unnecessary punctuation/whitespace and leave text unsettled. If you find yourself adding many pages on the same topic, consider creating one header page for the topic and linking only that one in the sidebar.
+The editor for the sidebar appears to be largely the same as for any other wiki page. Please avoid cluttering the sidebar with unnecessary punctuation/whitespace and leave text unstyled. If you find yourself adding many pages on the same topic, consider creating one header page for the topic and linking only that one in the sidebar.
 
 ![add-wiki-page-5-sidebar-editor](https://github.com/user-attachments/assets/5e792d7b-26d3-4604-bbd0-b589af41909a)

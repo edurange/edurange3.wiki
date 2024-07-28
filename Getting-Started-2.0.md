@@ -197,11 +197,37 @@ Question 8: What is the absolute path of the directory containing the file that 
 
 ## More Commands
 
+### grep
+
+The grep command is very similar to the find command, however, instead of searching for files, grep searches for lines within files that contain the string you specify. grep stands for Globally search for a Regular Expression and Print it out. The general syntax of the command is 
+
+`grep "string" [filename(s)]`
+
+Some options for grep include case insensitivity (`-i`), only print the filename that contains the string (`-l`), print out line numbers along with the matching criteria (`-n`), and print lines that do not match the criteria (`-v`).
+
+Question : What file(s) contain the string "[string]"?
+
 ### Piping
 
 When you give input to a command, that input goes to something called a standard in (STDIN). Remember, in Linux everything is a file, so the command can read the input from STDIN just like it can read any other file. Similarly, when you see something printed out back to you, it is using a standard out (STDOUT).
  	 
 A pipe, written `|`, takes the STDOUT from the command to its left, and sends that to the STDIN of the command to its right. Pipes allow us to connect one command to another without redirecting to files in between.
+
+### sort
+
+The sort command is a very useful tool that is used to sort lines of text files. It is very handy for sorting lists that are out of order. It can sort specific columns or entire lines alphabetically, numerically, or even in reverse order. There are many more uses for sort that you can discover through the man page, but for now we will be focusing on these features. 
+
+sort on its own will, by default, sort the list in alphabetical order according to the first letter of each line (lowercase characters are listed before uppercase letters). The option `-r` sorts the list in reverse order, and the option `-n` will sort the list numerically. You can sort a specific column using the `-k` option and the number of the column you want to sort.
+
+You can also use the sort command to organize files in the shell through the use of a pipe!
+
+Task: Using ls, sort, and a pipe, organize the files in the account home directory in reverse alphabetical order. It should look like:
+
+`[command you want to act as the input] | [command you want to take the input]`
+
+### uniq
+
+The uniq command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with sort (using a pipe). It only prints the first instance of the line with duplicates, and does not print any of the duplicates after the first instance. The syntax of the uniq command, used with the sort command, would look like this: `sort [file] | uniq`
 
 ### cowsay
 

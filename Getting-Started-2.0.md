@@ -29,7 +29,7 @@ Linux folders and files are arranged like an upside down tree, where the slash /
 
 
 ### Important
-A root user is someone who has access to everything on the computer. They could even delete everything in a computer. It is best practice to disable root or use a VERY strong password. For example, using numbers, letters, capitals, special symbols and a random sampling of each, and no dictionary words.
+A root user is someone who has access to everything on the computer. They could even delete everything in a computer. It is best practice to disable login as root or use a VERY strong password. For example, using numbers, letters, capitals, special symbols and a random sampling of each, and no dictionary words.
 
 ## Commands
 

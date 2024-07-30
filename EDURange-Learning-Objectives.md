@@ -21,4 +21,4 @@
 - use `sort` to sort a text file (N)
 - sort a file and count or remove duplicates (N)
 - use `grep` to find a string in a file (N)
-- compute the md5sum and compare with a known value (N)
+- compute the `md5sum` and compare with a known value (N)

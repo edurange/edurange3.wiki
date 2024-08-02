@@ -7,7 +7,7 @@
   - [Scenario Guide Creation Documentation](https://github.com/edurange/edurange3/wiki/Guide-Writing-Guide)
   - [EDURange-React Home](https://github.com/edurange/edurange3/wiki/EDURange‐React-Home)
   - [Style Guide](https://github.com/edurange/edurange3/wiki/Python-Style-Guide)
-  - [EDURange Learning Objectives](https://github.com/edurange/edurange3/wiki/EDURange-Learning-Objectives)
+  - [Getting Started Learning Objectives](https://github.com/edurange/edurange3/wiki/EDURange-Learning-Objectives)
 - Instructor
   - [Page Guide](https://github.com/edurange/edurange3/wiki/Instructor---Page-Guide)
   - [Scenario Guide](https://github.com/edurange/edurange3/wiki/Instructor---Scenario-Guide)

@@ -14,6 +14,7 @@
 - create a new directory with `mkdir` (N)
 - use `which` to see where command files are located (N)
 - modify permissions of a file using chmod (N)
+- use `find` to locate files in branches of the file system, not connected to your home dir
 
 ### Section 2 (scripts, pipe, redirect)
 - execute a bash script in the current directory (N)

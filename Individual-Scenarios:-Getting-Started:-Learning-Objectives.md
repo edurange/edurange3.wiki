@@ -1,4 +1,4 @@
-[Learning objectives are canonical and not to be edited without approval.]
+**[Learning objectives are canonical and not to be edited without approval.]**
 
 ---
 

@@ -74,6 +74,8 @@ How to handle multiple answers, comma separated? What if some are correct
 
 ---
 
+Above are the edit notes excerpted from my edit in [Summer 2023](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started:-Legacy-edit-Summer-2023).
 
+- @jwgranville 20240803 200500 GMT
 
 

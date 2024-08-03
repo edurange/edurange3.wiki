@@ -6,6 +6,10 @@
 
 ## Learning Objectives ('N' means new)
 
+### Section 0
+- use man pages to find the options for a command
+- use apropos or Google to find the right command
+
 ### Section 1 (file system)
 - describe a typical Linux file system as a tree (N)
 - use `ls` with `-a` and `-l`

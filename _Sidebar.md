@@ -17,7 +17,7 @@
   - [Page Guide](https://github.com/edurange/edurange3/wiki/Student---Page-Guide)
   - [Scenario Guide](https://github.com/edurange/edurange3/wiki/Student---Scenario-Guide)
 - Individual Scenarios
-  - [Getting Started](https://github.com/edurange/edurange3/wiki/Individual-Scenarios---Getting-Started)
+  - [Getting Started](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started)
   - [File Wrangler](https://github.com/edurange/edurange3/wiki/Scenarios---File-Wrangler)
   - [SSH Inception](https://github.com/edurange/edurange3/wiki/Scenarios---SSH-Inception)
   - [Total Recon](https://github.com/edurange/edurange3/wiki/Scenarios---Total-Recon)

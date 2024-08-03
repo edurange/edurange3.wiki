@@ -1,6 +1,8 @@
 ## Goals
+- learn how to learn using man pages
 - Understand the structure of the Linux file system: ls, cd, pwd, relative and absolute paths, find
 - Interact with files and permissions: touch, mkdir, cat, chmod, cp, mv, bash, grep, sort, uniq, md5sum
+- write a bash script
 
 ## Learning Objectives ('N' means new)
 

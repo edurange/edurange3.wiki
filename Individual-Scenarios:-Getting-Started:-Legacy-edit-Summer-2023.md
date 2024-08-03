@@ -1,3 +1,7 @@
+# This is a legacy document and not for current use
+
+---
+
 - [Full Text](#full-text) - The current copy in use.
 - [Edit Version](#edit-version) - A raw edit including proofreading marks, commentary.
 - [Draft Version](#draft-version) - The proposed draft with edits integrated. [latest version]

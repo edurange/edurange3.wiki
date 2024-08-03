@@ -1,4 +1,4 @@
-**[Please keep footnotes, critiques/debates and proposals to the [discussion](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started:-Discussion) page, Discord server or other channels suited for interactive communication wherever possible. Consider appending to notes pages rather than overwriting the work of others. Include your GitHub name and a timestamp. Use a horizontal bar ("---" only surrounded by blank lines above and below) to delimit your additions.]**
+**[Please keep asides, critiques, proposals, etc. to the [discussion](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started:-Discussion) page, Discord server or other channels suited for interactive communication wherever possible. Consider appending to notes pages rather than overwriting the work of others. Include your GitHub name and a timestamp. Use a horizontal bar ("---" only surrounded by blank lines above and below) to delimit your additions.]**
 
 **[Back to** [Getting Started](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started)**]**
 

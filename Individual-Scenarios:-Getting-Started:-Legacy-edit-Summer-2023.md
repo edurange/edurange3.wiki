@@ -1,4 +1,4 @@
-# This is a legacy document and not for current use
+# This is a legacy document and not for general use
 
 ---
 

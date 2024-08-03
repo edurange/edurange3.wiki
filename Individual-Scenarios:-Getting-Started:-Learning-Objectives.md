@@ -1,3 +1,7 @@
+[Learning objectives are canonical and not to be edited without approval.]
+
+---
+
 ## Goals
 - learn how to learn using man pages
 - Understand the structure of the Linux file system: ls, cd, pwd, relative and absolute paths, find

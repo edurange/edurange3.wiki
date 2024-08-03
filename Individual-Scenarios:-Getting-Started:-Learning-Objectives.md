@@ -25,6 +25,7 @@
 - use `which` to see where command files are located (N)
 - modify permissions of a file using chmod (N)
 - use `find` to locate files in branches of the file system, not connected to your home dir
+- read the descriptions of `cowsay` and `fortune` in the man pages
 
 ### Section 2 (scripts, pipe, redirect)
 - execute a bash script in the current directory (N)
@@ -32,7 +33,7 @@
 - find a file in a branch of the file tree using `name`
 - pipe 2 commands together
 - write a bash script to pipe 2 commands together, use the #! directive (N)
-- read the descriptions of `cowsay` and `fortune` in the man pages
+
 
 ### Section 3 (sort, uniq, grep)
 - use `sort` to sort a text file (N)

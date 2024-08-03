@@ -25,12 +25,12 @@
 - use `which` to see where command files are located (N)
 - modify permissions of a file using chmod (N)
 - use `find` to locate files in branches of the file system, not connected to your home dir
+- find a file in a branch of the file tree using the name option for `find`
 - read the descriptions of `cowsay` and `fortune` in the man pages
 
 ### Section 2 (scripts, pipe, redirect)
 - execute a bash script in the current directory (N)
 - redirect stdout to a file (with and without overwriting)
-- find a file in a branch of the file tree using the name option for `find`
 - pipe 2 commands together
 - write a bash script to pipe 2 commands together, use the #! directive (N)
 

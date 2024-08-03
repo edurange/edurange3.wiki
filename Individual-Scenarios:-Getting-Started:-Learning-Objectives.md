@@ -30,7 +30,7 @@
 ### Section 2 (scripts, pipe, redirect)
 - execute a bash script in the current directory (N)
 - redirect stdout to a file (with and without overwriting)
-- find a file in a branch of the file tree using `name`
+- find a file in a branch of the file tree using the name option for `find`
 - pipe 2 commands together
 - write a bash script to pipe 2 commands together, use the #! directive (N)
 

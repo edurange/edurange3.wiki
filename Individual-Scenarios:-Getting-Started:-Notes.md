@@ -4,6 +4,12 @@
 
 ---
 
+The below is from @cookjackc's original Getting Started: Notes page.
+
+- @jwgranville 20240803 194400GMT
+
+---
+
 # Getting Started: Learning Objectives
 
 Note: this exercise is meant for Linux bash shell.
@@ -65,5 +71,9 @@ NOTES on user interface/interactivity
 Responses to questions, are they marked correctly?
 
 How to handle multiple answers, comma separated? What if some are correct
+
+---
+
+
 
 

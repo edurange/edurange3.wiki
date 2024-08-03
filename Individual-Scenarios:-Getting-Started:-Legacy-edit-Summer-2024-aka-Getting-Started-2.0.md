@@ -1,3 +1,7 @@
+# This is a legacy document and not for general use
+
+---
+
 # Getting Started 2.0
 # Section 1
 

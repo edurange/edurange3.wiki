@@ -16,7 +16,7 @@
   - [Account Creation](https://github.com/edurange/edurange3/wiki/Student---Account-Creation)
   - [Page Guide](https://github.com/edurange/edurange3/wiki/Student---Page-Guide)
   - [Scenario Guide](https://github.com/edurange/edurange3/wiki/Student---Scenario-Guide)
-- Individual Scenarios (Descriptions and Guides)
+- Individual Scenarios
   - [Getting Started](https://github.com/edurange/edurange3/wiki/Scenarios---Getting-Started)
   - [File Wrangler](https://github.com/edurange/edurange3/wiki/Scenarios---File-Wrangler)
   - [SSH Inception](https://github.com/edurange/edurange3/wiki/Scenarios---SSH-Inception)

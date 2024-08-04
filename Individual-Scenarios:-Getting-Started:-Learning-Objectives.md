@@ -23,23 +23,25 @@
 ### Section 1 (file system)
 <ol>
  <li> describe a typical Linux file system as a tree (N), e.g. find a file that is a descendant of x </li>
- <li> use `ls` with `-a` and `-l`, e.g. find a hidden file that is larger than 1KB </li>
- <li> use `cd` to navigate to a relative path.</li>
+ <li> use <code>ls</code> with `-a` and `-l`, e.g. find a hidden file that is larger than 1KB </li>
+ <li> use <code>cd</code> to navigate to a relative path.</li>
  <li> use `cd` with . and ..</li>
  <li> create a new file with `touch`
  <li> create a new directory with `mkdir` (N)
  <li> use `which` to see where command files are located (N)
  <li> modify permissions of a file using chmod (N), e.g. add execute permission, subtract write permission
  <li> use `find` to locate files in branches of the file system, not connected to your home dir
- <li> find a file in a branch of the file tree using the name option for `find`, e.g. File Wrangler
+ <li> find a file in a branch of the file tree using the name option for `find`, e.g. File Wrangler</li>
+- test
 </ol>
 
 ### Section 2 (scripts, pipe, redirect)
+<ol>
 - execute a bash script in the current directory (N)
 - redirect stdout to a file (with and without overwriting)
 - pipe 2 commands together
 - write a bash script to pipe 2 commands together, use the #! directive (N)
-
+</ol>
 
 ### Section 3 (sort, uniq, grep)
 - use `sort` to sort a text file or with pipe `|`(N), e.g. sort a log file of from_IP and to_IP addresses with times

@@ -14,7 +14,7 @@
 
 ### Section 0
 <ol>
-  <li> use man pages to find the options for a command, e.g. find the option for ls to include hidden files, search man pages of ls for a sorting option.
+  <li> use man pages to find the options for a command, e.g. find the option for `ls` to include hidden files, search man pages of `ls` for a sorting option.
 </li>
   <li> use apropos or Google to find the right command, e.g. find a command to print a file</li>
   <li> read the descriptions of `cowsay` and `fortune` in the man pages, e.g. run `cowsay` to say 'meow'</li>

@@ -37,6 +37,11 @@
 ### Section 2 (scripts, pipe, redirect)
 <ol>
 - execute a bash script in the current directory (N)
+```
+test
+test
+test
+```
 - redirect stdout to a file (with and without overwriting)
 - pipe 2 commands together
 - write a bash script to pipe 2 commands together, use the #! directive (N)

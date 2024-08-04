@@ -32,7 +32,6 @@
  <li> modify permissions of a file using chmod (N), e.g. add execute permission, subtract write permission
  <li> use `find` to locate files in branches of the file system, not connected to your home dir
  <li> find a file in a branch of the file tree using the name option for `find`, e.g. File Wrangler</li>
-- test
 </ol>
 
 ### Section 2 (scripts, pipe, redirect)

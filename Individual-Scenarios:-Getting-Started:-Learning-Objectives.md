@@ -38,5 +38,5 @@
 ### Section 3 (sort, uniq, grep)
 - use `sort` to sort a text file or with pipe `|`(N), e.g. sort a log file of from_IP and to_IP addresses with times
 - sort a file and count or remove duplicates (N), e.g. use the log file
-- use `grep` to find a string in a file (N), e.g. password example in FW
+- use `grep` to find a string in a file (N), e.g. password example in ssh inception
 - compute the `md5sum` and compare with a known value (N)

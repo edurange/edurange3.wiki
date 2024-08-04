@@ -14,17 +14,18 @@
 
 ### Section 0
 <ol>
-  <li> use man pages to find the options for a command, e.g. find the option for ls to include hidden files</li>
+  <li> use man pages to find the options for a command, e.g. find the option for ls to include hidden files, search man pages of ls for a sorting option.
+</li>
   <li> use apropos or Google to find the right command, e.g. find a command to print a file</li>
   <li> read the descriptions of `cowsay` and `fortune` in the man pages, e.g. run `cowsay` to say 'meow'</li>
 </ol>
 
 ### Section 1 (file system)
 <ol>
- <li> describe a typical Linux file system as a tree (N), e.g. find a file that is a descendant of x
- <li> use `ls` with `-a` and `-l`, e.g. find a hidden file that is larger than 1KB
- <li> search man pages to find an option, e.g. search man pages of ls for a sorting option
- <li> use `cd` with . and ..
+ <li> describe a typical Linux file system as a tree (N), e.g. find a file that is a descendant of x </li>
+ <li> use `ls` with `-a` and `-l`, e.g. find a hidden file that is larger than 1KB </li>
+ <li> use `cd` to navigate to a relative path.</li>
+ <li> use `cd` with . and ..</li>
  <li> create a new file with `touch`
  <li> create a new directory with `mkdir` (N)
  <li> use `which` to see where command files are located (N)

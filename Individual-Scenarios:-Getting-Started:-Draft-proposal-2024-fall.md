@@ -1,6 +1,7 @@
 So far I've put the contents into a hierarchical outline to better capture how paragraphs are grouped and did the reordering discussed yesterday. Getting ready to take a break now, next I'll inventory Shep's additions and fit them into the categories we selected, then finalize the list of topics for which we need to write new copy.
 
-- @jwgranville 20240803 220500
+- @jwgranville 20240803 220500 GMT
+last edit 20240804 011500 GMT
 
 ---
 
@@ -37,7 +38,7 @@ So far I've put the contents into a hierarchical outline to better capture how p
 		- ### `q`
 			- When in a man page and you need to get out, just type `q`.
 			- TASK: Open the man page for `mv`. Can you give a brief description of what the command `mv` does?
-			- ((Question 3))
+			- ((Original question 3))
 - 2 Filesystem, ls, cd, pwd, find
 	- ## Linux File System
 		- ### Hierarchy
@@ -63,8 +64,8 @@ So far I've put the contents into a hierarchical outline to better capture how p
 		- ### `ls` and file access control
 			- `ls` "lists" files and directories.
 			- Type:```sh\nls\n```
-			- ((Question 1))
-			- ((Question 2))
+			- ((Original question 1))
+			- ((Original question 2))
 			- There are parameters and options you can give a command to change how it behaves. What if you wanted to both list the permissions of a file and find hidden files? (Yes, there are hidden files!)
 			- Now type:```sh\nls -la\n```
 			- Then hit enter.
@@ -116,14 +117,14 @@ So far I've put the contents into a hierarchical outline to better capture how p
 			- Lastly, the `*`s on either side again tell `find` that we want everything with `spekter` in it, regardless of what is around it. If I did not add that, my `find` might pull up nothing. Note that this pattern is a glob, not a regex.
 		- TASK: Hidden throughout your home directory are six image files with the text `edurange` in their names. Use your skills to find all six. Create a new file in your home directory and put the location and type of each image in that file. Remember there are many types of image file formats: PNG, JPEG, and GIF to name some common ones.
 		- Incidentally, some file extensions can refer to the same file type. For instance, JPEG files may appear with a `.jpg` suffix as well as `.jpeg`. At one time, some operating systems having limits on the length of file extensions, but today most systems can recognize both long and short file extensions.
-		- ((Question 6))
+		- ((Original question 6))
 - 3 File manipulation, cat, echo, less, more, nano/pico
 	- ## `cat`
 		- Now let's learn a new command, `cat`. `cat` prints out the text from a file.
 		- Type:```sh\ncat dog.jpg\n```
 		- Go through to the end. You should see something like:```sh\nmeow I am a doggo\n```
 		- TASK: In your home directory there is a folder called `stuff`. Open that up and find out what file types are in there. One is a text file (ASCII). `cat` that and find the secret code inside.
-		- ((Question 4))
+		- ((Original question 4))
 	- ## `touch`, `echo`, and Input/Output Redirection
 		- ### `touch`
 			- `touch` is a command that "touches" a file. If the file exists `touch` updates its modified date. If the file does not exist, then an empty file will be created at that location. As always, `man touch` to learn more.
@@ -137,8 +138,20 @@ So far I've put the contents into a hierarchical outline to better capture how p
 		- ((To write: `more`))
 		- ((To write: `nano`/`pico`))
 - 4 Filters, sort, uniq, redirection/pipes/composition
-	- ((To write: `sort`/`uniq`))
-	- ((Add `grep` from Shep’s edit))
+	- ## Filters
+		- ((Explain filters))
+		- ## `sort`
+			- The sort command is a very useful tool that is used to sort lines of text files. It is very handy for sorting lists that are out of order. It can sort specific columns or entire lines alphabetically, numerically, or even in reverse order. There are many more uses for sort that you can discover through the man page, but for now we will be focusing on these features.
+			- sort on its own will, by default, sort the list in alphabetical order according to the first letter of each line (lowercase characters are listed before uppercase letters). The option -r sorts the list in reverse order, and the option -n will sort the list numerically. You can sort a specific column using the -k option and the number of the column you want to sort.
+			- You can also use the sort command to organize files in the shell through the use of a pipe!
+			- Task: Using ls, sort, and a pipe, organize the files in the account home directory in reverse alphabetical order. It should look like:
+			- [command you want to act as the input] | [command you want to take the input]
+		- ## `uniq`
+			- The uniq command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with sort (using a pipe). It only prints the first instance of the line with duplicates, and does not print any of the duplicates after the first instance. The syntax of the uniq command, used with the sort command, would look like this: sort [file] | uniq
+		- ## `grep`
+			- The grep command is very similar to the find command, however, instead of searching for files, grep searches for lines within files that contain the string you specify. grep stands for Globally search for a Regular Expression and Print it out. The general syntax of the command is
+			- grep "string" [filename(s)]
+			- Some options for grep include case insensitivity (-i), only print the filename that contains the string (-l), print out line numbers along with the matching criteria (-n), and print lines that do not match the criteria (-v).
 	- ## Input/Output Redirection
 		- Redirection operators, which are binary operators, are written with angle brackets as `>`, `>>`, `<` and `<<` are used to automatically write the output of a command to a file or a file to standard input (STDIN) of a command. They have many uses. `>` will replace a file with what is output by the left hand side (LHS). If the file already exists, `>` will replace the file with what you sent it, in effect deleting the previous content. In contrast if you use `>>`, this will append what you sent to the bottom of the file, leaving the rest of the file intact. Let's give it a try.
 		- Type:```sh\necho "This is cool" > newfile\ncat newfile\n```
@@ -152,7 +165,7 @@ So far I've put the contents into a hierarchical outline to better capture how p
 		- The tip below is _not_ required but only if you want a harder task!
 		- Optionally, for an extra challenge, there are ways to accomplish this in one line. Here is a hint for one way to do it. Type:
 		- `echo "one"; echo "two"; echo "three"`
-		- ((Question 5))
+		- ((Original question 5))
 		- ### Tip: Use Redirection to Filter Output Streams
 			- One useful trick you can do with redirection operators is suppress error messages. Say you have a command that produces lots of output, like searching through every sub-directory a big directory with `find`, and sometimes that command produces errors, for example when `find` tries to search a directory for which you don't have permissions. If you want to just focus on the normal output, and suppress all errors that may result, add '2>/dev/null' to the end of your command. For example:```sh\nfind . filename 2>/dev/null\n```
 			- To learn more about what the number two stands for, and what `/dev/null` is, read this reference on TTY streams: <link TODO>
@@ -164,9 +177,10 @@ So far I've put the contents into a hierarchical outline to better capture how p
 		- ### `cowsay`
 			- `cowsay` may not be the most useful command, but it is fun! See for yourself:```sh\ncowsay "this is fun”\n```
 		- ### Piping
-			- Can you see where we're going with this?  When you give input to a command, that input goes to something called a standard in (STDIN). Remember in Linux everything is a file - so the command can read the input from STDIN just like it can read any other file. Similarly, when you see something printed out back to you, it is using a standard out (STDOUT).
+			- Can you see where we're going with this? 
+			- When you give input to a command, that input passes through something called the standard input (STDIN). Remember in Linux everything is a file - so the command can read the input from STDIN just like it would read any other file. Similarly, when you see something printed out back to you, the command is communicating to your shell on the standard output (STDOUT).
 			- A pipe, written `|`, takes the STDOUT from the command to its left, and sends that to the STDIN of the command to its right. Pipes allow us to connect one command to another without redirecting to files in between.
-			- Back to `fortune`. That fortune we get back is on `fortune`'s STDOUT. And `cowsay` needs us to type something for the cow to say, which comes to it on its STDIN. So now we can put them together to do:```sh\nfortune | cowsay\n```
+			- Back to `fortune`. That fortune we get back is on `fortune`'s STDOUT. And `cowsay` needs us to type something for the cow to say, which comes to it on its STDIN. So now we can put them together by doing:```sh\nfortune | cowsay\n```
 			- You might not use `fortune` or `cowsay` much in your security work, but pipes will be unavoidable.
 		- ((An example of using shell history, cat or another basic mechanism to capture a command into a file))
 		- ((Explanation of #! and possibly a reference back to how files are distinguished))
@@ -184,4 +198,4 @@ So far I've put the contents into a hierarchical outline to better capture how p
 	- ## Final Mission
 		- Here at CyberSec you have been well trained, recruit. Now let's put your training to test! This is a mission of the utmost importance. Complete this and you are assured a spot on our team.
 		- TASK: Our intelligence indicates that somewhere in your computer is an image file that is vital to our organization. This image has a weird name - we know for certain that it contains the word `cowFJS` in it. The file is somewhere on this system, but it is _not_ in your home directory. Through our sources we also know that there is another crucial file in that folder. Copy _both_ the image and second file to a new folder in your home directory, called `final-mission`. Finally, create a new file called `cowsay.file` in the folder, `final-mission`, with the contents of the `cowboy` man file in it.
-		- ((Question 7))
+		- ((Original question 7))

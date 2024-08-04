@@ -1,3 +1,5 @@
+**[Back to** [Getting Started](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started)**]**
+
 # This is a legacy document and not for general use
 
 ---

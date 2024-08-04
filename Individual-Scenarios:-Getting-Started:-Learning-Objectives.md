@@ -11,22 +11,22 @@
 ## Learning Objectives ('N' means new)
 
 ### Section 0
-- use man pages to find the options for a command
-- use apropos or Google to find the right command
+- use man pages to find the options for a command, e.g. find the option for ls to include hidden files
+- use apropos or Google to find the right command, e.g. find a command to print a file
+- read the descriptions of `cowsay` and `fortune` in the man pages, e.g. run `cowsay` to say 'meow'
 
 ### Section 1 (file system)
-- describe a typical Linux file system as a tree (N)
-- use `ls` with `-a` and `-l`
-- read man pages and describe what a command does (N)
-- search man pages to find an option
+- describe a typical Linux file system as a tree (N), e.g. find a file that is a descendant of x
+- use `ls` with `-a` and `-l`, e.g. find a hidden file that is larger than 1KB
+- search man pages to find an option, e.g. search man pages of ls for a sorting option
 - use `cd` with . and ..
 - create a new file with `touch`
 - create a new directory with `mkdir` (N)
 - use `which` to see where command files are located (N)
-- modify permissions of a file using chmod (N)
+- modify permissions of a file using chmod (N), e.g. add execute permission, subtract write permission
 - use `find` to locate files in branches of the file system, not connected to your home dir
-- find a file in a branch of the file tree using the name option for `find`
-- read the descriptions of `cowsay` and `fortune` in the man pages
+- find a file in a branch of the file tree using the name option for `find`, e.g. File Wrangler
+
 
 ### Section 2 (scripts, pipe, redirect)
 - execute a bash script in the current directory (N)

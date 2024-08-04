@@ -13,9 +13,11 @@
 ## Learning Objectives ('N' means new)
 
 ### Section 0
-- use man pages to find the options for a command, e.g. find the option for ls to include hidden files
-- use apropos or Google to find the right command, e.g. find a command to print a file
-- read the descriptions of `cowsay` and `fortune` in the man pages, e.g. run `cowsay` to say 'meow'
+<ol>
+<li> use man pages to find the options for a command, e.g. find the option for ls to include hidden files</li>
+<li> use apropos or Google to find the right command, e.g. find a command to print a file</li>
+<li> read the descriptions of `cowsay` and `fortune` in the man pages, e.g. run `cowsay` to say 'meow'</li>
+</ol>
 
 ### Section 1 (file system)
 - describe a typical Linux file system as a tree (N), e.g. find a file that is a descendant of x

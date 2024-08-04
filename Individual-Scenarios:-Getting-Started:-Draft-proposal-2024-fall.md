@@ -4,7 +4,7 @@
 
 So far I've put the contents into a hierarchical outline to better capture how paragraphs are grouped and did the reordering discussed yesterday. Getting ready to take a break now, next I'll inventory Shep's additions and fit them into the categories we selected, then finalize the list of topics for which we need to write new copy.
 
-- @jwgranville 20240803 220500 GMT
+- @jwgranville 20240803 220500 GMT\n
 last edit 20240804 011500 GMT
 
 ---

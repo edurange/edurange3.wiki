@@ -36,9 +36,9 @@
 </ol>
 
 ### Section 2 (scripts, pipe, redirect)
-#### execute a bash script in the current directory (N)
-#### redirect output from a command to a file (with and without overwriting)
-#### pipe 2 commands together
+- execute a bash script in the current directory (N)
+- redirect output from a command to a file (with and without overwriting)
+- pipe 2 commands together
 
 ### Section 3 (sort, uniq, grep)
 - use `sort` to sort a text file or with pipe `|`(N), e.g. sort a log file of from_IP and to_IP addresses with times

@@ -36,15 +36,15 @@
 </ol>
 
 ### Section 2 (scripts, pipe, redirect)
-<ol>
-<li> execute a bash script in the current directory (N)
-<li> redirect stdout to a file (with and without overwriting)
-<li> pipe 2 commands together
-<li> write a bash script to pipe 2 commands together, use the #! directive (N)
-</ol>
+#### execute a bash script in the current directory (N)
+#### redirect output from a command to a file (with and without overwriting)
+#### pipe 2 commands together
 
 ### Section 3 (sort, uniq, grep)
 - use `sort` to sort a text file or with pipe `|`(N), e.g. sort a log file of from_IP and to_IP addresses with times
 - sort a file and count or remove duplicates (N), e.g. use the log file
 - use `grep` to find a string in a file (N), e.g. password example in ssh inception
 - compute the `md5sum` and compare with a known value (N)
+
+### section 4 (writing scripts)
+#### write a bash script to pipe 2 commands together, use the #! directive (N)

@@ -50,4 +50,4 @@
 same as a known file 
 
 ### section 4 (writing scripts)
-#### write a bash script to pipe 2 commands together, use the #! directive (N)
+- write a bash script to pipe 2 commands together, use the #! directive (N)

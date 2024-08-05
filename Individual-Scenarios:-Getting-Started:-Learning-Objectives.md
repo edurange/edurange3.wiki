@@ -37,10 +37,10 @@
 
 ### Section 2 (scripts, pipe, redirect)
 <ol>
-- execute a bash script in the current directory (N)
-- redirect stdout to a file (with and without overwriting)
-- pipe 2 commands together
-- write a bash script to pipe 2 commands together, use the #! directive (N)
+<li> execute a bash script in the current directory (N)
+<li> redirect stdout to a file (with and without overwriting)
+<li> pipe 2 commands together
+<li> write a bash script to pipe 2 commands together, use the #! directive (N)
 </ol>
 
 ### Section 3 (sort, uniq, grep)

@@ -37,14 +37,17 @@
 
 ### Section 2 (scripts, pipe, redirect)
 - execute a bash script in the current directory (N)
-- redirect output from a command to a file (with and without overwriting)
+- redirect output from a command to a file (with and without overwriting)-
 - pipe 2 commands together
 
-### Section 3 (sort, uniq, grep)
+
+### Section 3 (sort, uniq, grep, md5sum)
 - use `sort` to sort a text file or with pipe `|`(N), e.g. sort a log file of from_IP and to_IP addresses with times
 - sort a file and count or remove duplicates (N), e.g. use the log file
 - use `grep` to find a string in a file (N), e.g. password example in ssh inception
 - compute the `md5sum` and compare with a known value (N)
+- pipe the output of `md5sum` into grep, e.g. there could be multiple files with different names and you need to select the one which is the 
+same as a known file 
 
 ### section 4 (writing scripts)
 #### write a bash script to pipe 2 commands together, use the #! directive (N)

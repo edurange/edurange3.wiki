@@ -229,3 +229,112 @@ last edit 20240805 200100 GMT
 		- Here at CyberSec you have been well trained, recruit. Now let's put your training to test! This is a mission of the utmost importance. Complete this and you are assured a spot on our team.
 		- TASK: Our intelligence indicates that somewhere in your computer is an image file that is vital to our organization. This image has a weird name - we know for certain that it contains the word `cowFJS` in it. The file is somewhere on this system, but it is _not_ in your home directory. Through our sources we also know that there is another crucial file in that folder. Copy _both_ the image and second file to a new folder in your home directory, called `final-mission`. Finally, create a new file called `cowsay.file` in the folder, `final-mission`, with the contents of the `cowboy` man file in it.
 		- ((Original question 7))
+
+--- 
+
+### `fortune`
+
+`fortune` gives you, well, a fortune! Go ahead give it a whirl!
+
+```sh
+fortune
+```
+
+((To add: check man pages))
+
+### `cowsay`
+
+`cowsay` may not be the most useful command, but it is fun! See for yourself:
+
+```sh
+cowsay "this is fun”
+```
+
+((To add: check man pages))
+
+### Piping
+
+Can you see where we're going with this? 
+
+When you give input to a command, that input passes through something called the standard input (STDIN). Remember in Linux everything is a file - so the command can read the input from STDIN just like it would read any other file. Similarly, when you see something printed out back to you, the command is communicating to your shell on the standard output (STDOUT).
+
+A pipe, written `|`, takes the STDOUT from the command to its left, and sends that to the STDIN of the command to its right. Pipes allow us to connect one command to another without redirecting to files in between.
+
+Back to `fortune`. That fortune we get back is on `fortune`'s STDOUT. And `cowsay` needs us to type something for the cow to say, which comes to it on its STDIN. So now we can put them together by doing:
+
+```sh
+fortune | cowsay
+```
+
+You might not use `fortune` or `cowsay` much in your security work, but pipes will be unavoidable.
+
+((To add: an example of using shell history, cat or another basic mechanism to capture a command into a file))
+
+What if you wanted to use `fortune | cowsay` again? Imagine it’s not just something goofy, but a pretty specific sequence of commands you use for an important workflow. You might not want to type that all the time; it could take too much time, or the commands might be sensitive enough that you can’t afford to risk the consequences of a typo.
+
+Perhaps you’ve already noticed - on most terminals a shell allows you to repeat commands you’ve typed before by pressing the up key. You can repeatedly press up to see even earlier commands, and press down to go back (until you run out of history.) This is your command history. In the context of the bash shell, it’s often called the bash history, because bash stores it in a hidden file called .bash_history. Other shells might call it something else and store it differently, but most have a similar feature.
+
+Sometimes browsing back in your history just isn’t good enough. As it turns out, the shell is not just a way of interacting with the operating system. It’s designed to also be a programming environment - meaning you can write your own programs with the same tools you use on the command line. Generally we call these programs shell scripts, and they are a convenient way to make custom commands without needing other tools like compilers or interpreters.
+
+Let’s assume we want to always receive our fortunes from the cowsayer. fortunes are our data source, and cowsay is a filter process important to our oracular intelligence workflow. You never use a fortune without checking through cowsay, so why not replace your general version of fortune with one that always does fortune | cowsay?
+
+First, put fortune | cowsay into a new file named fortune. This is just for your own use for now, so be sure to create this file in your home directory. You have many tools capable of creating files now. One way to capture a command is to find it on your command line history, then echo the text to a file with redirection. The text should look like: `echo “fortune | cowsay” > ~/fortune`
+
+That’s not much more convenient though, is it? Navigating with your arrow keys is helpful just to find something in your history, but not much of a time-saver if you need to add to or change that command before you run it again. Turns out, somebody already thought of that! You can type `!!` to substitute the last command in your history. Try:
+
+```sh
+fortune | cowsay
+echo "!!"
+```
+
+Not only does echo see the text of your fortune | cowsay command - if you use up to check your history, you’ll see that your history now contains the echo command as it appeared after the line from your history was substituted. The `!!` is called a history expansion, and they provide lots of ways to retrieve your history in shorthand. For starters: `!!` is shorthand for `!!-1`. `!!-2` then refers to the second-to-last line in your history and so on. Like other advanced shell features, some history expansion operators differ depending on which shell you use. Since we’re using `bash` here, you can search `man bash` for “history expansion” to get the details specific to this environment.
+
+((To add: running a local file as a command))
+
+So you’ve got a file with a command you want to run. If you `bash fortune` then `bash` does read the file and run the commands within. You could also `bash < fortune`, which opens a shell and sends the commands on STDIN, but that’s not exactly what we’re looking for either.
+
+If you just write `fortune`, you get the `fortune` installed on the main system. The shell doesn’t know that you’re talking about the “fortune” file you made. Is this because the `fortune` command is special? Change the name of your file to “foo” and then run `foo`. Still no good. And even worse, there’s a new error now! Better change it back. What would the `cowsay`er think?
+
+((To add: review relative vs absolute paths, . notation))
+
+Sorry for the artificial suspense, but the real issue is that your shell is looking in the wrong place to begin with. `fortune` isn’t special - it’s just first in line. The shell already knows where a command named “fortune” is, so it doesn’t bother looking for your file named “fortune”.
+
+When you write `fortune` - whether it’s the original command or your script you’re asking for - the shell is interpreting that as a path. Think back to the earlier definitions. “fortune” is a relative path. ((Why?? Anchor this to a definition.)) Because it is the same textually as a command the shell can already find, that command takes precedence, and the shell stops checking before it searches for paths relative to your working directory. We can eliminate the ambiguity by providing an absolute path. There are a few ways you could write this. Any of these would work:
+
+```sh
+./fortune
+~/fortune
+/home/[username]/fortune
+```
+
+Do you agree or disagree that these are all absolute paths? Why or why not?
+
+OK, so `./fortune` or something similar works. Except it doesn’t, does it? You’re not getting the original `fortune` anymore. That’s an obstacle out of the way, at least. Keen eyes will note that the command is now failing with the same error as when we tried to call it `foo`.
+
+((To add: explanation of #! and possibly a reference back to how files are distinguished))
+
+Keener minds will remember `chmod`, and maybe have even worked ahead, perhaps by checking the `man` page, to overcome this “permission denied”. But wait! There’s a boring technical detail we can’t teach you with cute examples!
+
+Remember earlier when we observed that files can look or be named in misleading ways? Sometimes scripts are ambiguous too. You might be using notation specific to your particular shell. On some systems, the shell may even be able to execute files written in languages other than shell script. To tell your shell explicitly that you want this script to be interpreted in shell language, include “#!” as the first line of your “fortune” file. Use your preferred means to edit the file now. ((Ask the student to use cat or more to confirm?))
+
+In hacker lingo, “#” is pronounced “hash” - or sometimes “sharp”, though that’s fallen out of favor) - and “!” is “bang”. “#!” is informally read as “shebang” as a result. “#!” has some more details related to it, but for now just remember that if you don’t include it, your scripts may work properly on some systems, but could be mistaken for other languages in unanticipated situations. Like specifying an absolute path, the “#!” Leaves things unambiguous.
+
+((To add: execute permissions, revisit chmod - discuss how commands have different interfaces?))
+
+So if you haven’t already, get in there and make your script executable. Don’t know what that means? `man chmod` - we believe in you! We trust you to verify your understanding, but do note that you can `chmod u+x fortune` to make it quick.
+
+- ((Discuss absolute/numeric vs symbolic input modes?))
+
+((To add: testing the script))
+
+Maybe you’re in suspense, or maybe you worked ahead. Do `./fortune`. If things went according to plan, you received a revelation from the `cowsay`er. Only one hurdle remains - why can’t we just write `fortune`?
+
+((To add: which))
+
+Again, there’s a command for that. We could have talked about this with regard to the filesystem, but it’s really more specific to using the shell. `which` asks the shell where it’s reading to dispatch a particular command. Try `which fortune`. What you’ll see is an absolute path - from the root directory - to the command you’ll get when you type `fortune`. That’s what stands between you and unlimited `cowsay`.
+
+((To add: PATH, /bin, /usr/bin and custom commands - allude to rc files?))
+
+Who decides where the shell looks for commands, or `which`? Unsurprisingly, it’s you.
+
+((Do we teach environment variables here to export PATH=~/:$PATH?))

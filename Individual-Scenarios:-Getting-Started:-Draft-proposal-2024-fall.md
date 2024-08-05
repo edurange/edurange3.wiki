@@ -2,10 +2,10 @@
 
 ---
 
-So far I've put the contents into a hierarchical outline to better capture how paragraphs are grouped and did the reordering discussed yesterday. Getting ready to take a break now, next I'll inventory Shep's additions and fit them into the categories we selected, then finalize the list of topics for which we need to write new copy.
+I've inserted the missing contents in their approximate order with regard to the existing categories. Some further reordering might be desirable after we insert drafts of the new copy. I'll make a flattened version without the outline formatting to make it easier to read.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240804 011500 GMT
+last edit 20240805 200100 GMT
 
 ---
 
@@ -43,10 +43,15 @@ last edit 20240804 011500 GMT
 			- When in a man page and you need to get out, just type `q`.
 			- TASK: Open the man page for `mv`. Can you give a brief description of what the command `mv` does?
 			- ((Original question 3))
+		- ((To add: search man pages for a sorting option))
+	- ((To add: apropos))
 - 2 Filesystem, ls, cd, pwd, find
 	- ## Linux File System
 		- ### Hierarchy
 			- Linux folders and files are arranged a tree structure, where the root node is the beginning of a path to any file in the entire file system. The root node is typed as the slash `/`. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
+			- ((To add: filesystem diagram))
+			- ((To add: filesystem convention discussion (home, usr, bin, etc.)))
+				- Omit technical/off limits areas (mnt, dev, etc.) and installation-specific details
 		- ### root has more than one meaning
 			- In a Linux system, control over the root node is protected by restricting it to a single user. Early systems engineers chose to call this user `root`, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called administrator by default, but the name can be changed.)
 			- With both the root user and root node being important vocabulary for system administration, you'll come across ambiguities sometimes. The root, signified by just `/`, is the beginning of all the system's files. But if you were to log in as the root user, your home directory - where you can save files - would be the folder `/root`, not the root node, `/`. The `/root` folder is not to be confused with the `/`, the beginning of the path to all the files.
@@ -85,6 +90,7 @@ last edit 20240804 011500 GMT
 				- If there are a lot of files in a directory, it can be useful to restrict what `ls` looks at to a subset that match a pattern. This is called globbing. For example, if you are only interested in files with the extension `.jpg`, you can use:
 				- ```sh\nls *.jpg\n```
 				- This will be discussed in detail below.
+			- ((To add: use ls to find a file meeting several qualities, eg find a hidden file larger than 1KB))
 		- ### Tip: command and file name completion
 			- If you are typing a long filename or path, you can hit tab, and the shell will try to complete it. If the completion is not unique, the shell will only complete to the point of ambiguity. And unlike auto-correct, tab completion only happens when you ask for it.
 			- A note on filenames: Using spaces in a filename does not play well with the shell because the shell will try to interpret space-separated strings as separate names or command parameters. There are various solutions to handle this, including tab completion, but it is better not to create the problem in the first place.
@@ -97,7 +103,8 @@ last edit 20240804 011500 GMT
 			- `mv` is used to move a file from one location to another, or to rename a file. Type `man mv` to learn more.
 		- ### `cp`
 			- `cp` is used to copy a file to a new location. Type `man cp` to learn more.
-		- ((To write: basics of chmod, an example of toggling read or write access on one’s own files))
+		- ((To add: mkdir))
+		- ((To add: basics of chmod, an example of toggling read or write access on one’s own files; maybe directory visibility?))
 		- ### `sudo`
 			- Access to some commands and files may need to be restricted, but as we said logging in as root gives the user permissions to do anything. The way to manage this safely is with sudo (which stands for "superuser do"). This gives unprivileged users access to privileged commands. The use of `sudo` is usually restricted to a small number of users referred to as superusers.
 	- ## File Types
@@ -122,6 +129,9 @@ last edit 20240804 011500 GMT
 		- TASK: Hidden throughout your home directory are six image files with the text `edurange` in their names. Use your skills to find all six. Create a new file in your home directory and put the location and type of each image in that file. Remember there are many types of image file formats: PNG, JPEG, and GIF to name some common ones.
 		- Incidentally, some file extensions can refer to the same file type. For instance, JPEG files may appear with a `.jpg` suffix as well as `.jpeg`. At one time, some operating systems having limits on the length of file extensions, but today most systems can recognize both long and short file extensions.
 		- ((Original question 6))
+		- ((To add: use find to locate a file hidden outside the user’s home directory))
+		- ((To add: use find to find a file using the name option))
+			- How to obscure the file so that searching by name is non-trivial?
 - 3 File manipulation, cat, echo, less, more, nano/pico
 	- ## `cat`
 		- Now let's learn a new command, `cat`. `cat` prints out the text from a file.
@@ -129,9 +139,11 @@ last edit 20240804 011500 GMT
 		- Go through to the end. You should see something like:```sh\nmeow I am a doggo\n```
 		- TASK: In your home directory there is a folder called `stuff`. Open that up and find out what file types are in there. One is a text file (ASCII). `cat` that and find the secret code inside.
 		- ((Original question 4))
-	- ## `touch`, `echo`, and Input/Output Redirection
+	- ## `touch`, `echo`, `less`, etc.
 		- ### `touch`
 			- `touch` is a command that "touches" a file. If the file exists `touch` updates its modified date. If the file does not exist, then an empty file will be created at that location. As always, `man touch` to learn more.
+			- ((To add: use touch to create a file))
+			- ((To add: touch as a script tool))
 		- ### `echo`
 			- `echo` is a simple and versatile command. It can evaluate an expression and write it to the terminal standard output (STDOUT, which we'll explain further below). You can use this in many different ways. A simple example is where the expression is a string literal.
 			- Type:```sh\necho "This is echoed"\n```
@@ -139,23 +151,30 @@ last edit 20240804 011500 GMT
 		- ### `less`
 			- The command `less` is used to open larger files, page by page. It allows you more tools to read a file in an organized fashion than you might have just by scrolling through your terminal output.
 			- `less` and other "pager" programs like it date back to time when memory for terminal scroll back was limited or not available at all. `less` remains a useful tool when working with files on the command line. It happens that many of its advanced search features are similar to those found in `vim`.
-		- ((To write: `more`))
-		- ((To write: `nano`/`pico`))
+		- ((To add: `more`))
+		- ((To add: `nano`/`pico`))
+		- ((To add: `md5sum`))
+			- ((To add: manually compare a file’s hash against a known hash))
+			- ((To add: make a file, check its hash, copy the file, make a specific edit, and check the resulting hash))
 - 4 Filters, sort, uniq, redirection/pipes/composition
 	- ## Filters
-		- ((Explain filters))
+		- ((To add: explain filters))
 		- ## `sort`
 			- The sort command is a very useful tool that is used to sort lines of text files. It is very handy for sorting lists that are out of order. It can sort specific columns or entire lines alphabetically, numerically, or even in reverse order. There are many more uses for sort that you can discover through the man page, but for now we will be focusing on these features.
 			- sort on its own will, by default, sort the list in alphabetical order according to the first letter of each line (lowercase characters are listed before uppercase letters). The option -r sorts the list in reverse order, and the option -n will sort the list numerically. You can sort a specific column using the -k option and the number of the column you want to sort.
 			- You can also use the sort command to organize files in the shell through the use of a pipe!
 			- Task: Using ls, sort, and a pipe, organize the files in the account home directory in reverse alphabetical order. It should look like:
 			- [command you want to act as the input] | [command you want to take the input]
+			- ((To add: sort a text file or piped input eg sort a table of IP addresses by a time column))
 		- ## `uniq`
 			- The uniq command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with sort (using a pipe). It only prints the first instance of the line with duplicates, and does not print any of the duplicates after the first instance. The syntax of the uniq command, used with the sort command, would look like this: sort [file] | uniq
+			- ((To add: use uniq to remove redundant entries from an especially verbose command, or a prepared data file))
 		- ## `grep`
 			- The grep command is very similar to the find command, however, instead of searching for files, grep searches for lines within files that contain the string you specify. grep stands for Globally search for a Regular Expression and Print it out. The general syntax of the command is
 			- grep "string" [filename(s)]
 			- Some options for grep include case insensitivity (-i), only print the filename that contains the string (-l), print out line numbers along with the matching criteria (-n), and print lines that do not match the criteria (-v).
+			- ((To add: use grep to find instances of a pattern in long output))
+			- ((To add: use grep to count the instances of redundant entries from the input used in the exercise for uniq))
 	- ## Input/Output Redirection
 		- Redirection operators, which are binary operators, are written with angle brackets as `>`, `>>`, `<` and `<<` are used to automatically write the output of a command to a file or a file to standard input (STDIN) of a command. They have many uses. `>` will replace a file with what is output by the left hand side (LHS). If the file already exists, `>` will replace the file with what you sent it, in effect deleting the previous content. In contrast if you use `>>`, this will append what you sent to the bottom of the file, leaving the rest of the file intact. Let's give it a try.
 		- Type:```sh\necho "This is cool" > newfile\ncat newfile\n```
@@ -173,25 +192,32 @@ last edit 20240804 011500 GMT
 		- ### Tip: Use Redirection to Filter Output Streams
 			- One useful trick you can do with redirection operators is suppress error messages. Say you have a command that produces lots of output, like searching through every sub-directory a big directory with `find`, and sometimes that command produces errors, for example when `find` tries to search a directory for which you don't have permissions. If you want to just focus on the normal output, and suppress all errors that may result, add '2>/dev/null' to the end of your command. For example:```sh\nfind . filename 2>/dev/null\n```
 			- To learn more about what the number two stands for, and what `/dev/null` is, read this reference on TTY streams: <link TODO>
+		- ((To add: exercise redirecting STDOUT specifically? File descriptor notation?))
+		- ((To add: use grep and redirection to compare md5sum hashes without hand-checking))
+			- Ask specifically for a command formulation or distinctive grep output?
 - 5 script creation
 	- ## More Commands
 		- ### `fortune`
 			- `fortune` gives you, well, a fortune! Go ahead give it a whirl!
 			- ```sh\nfortune\n```
+			- ((To add: check man pages))
 		- ### `cowsay`
 			- `cowsay` may not be the most useful command, but it is fun! See for yourself:```sh\ncowsay "this is fun”\n```
+			- ((To add: check man pages))
 		- ### Piping
 			- Can you see where we're going with this? 
 			- When you give input to a command, that input passes through something called the standard input (STDIN). Remember in Linux everything is a file - so the command can read the input from STDIN just like it would read any other file. Similarly, when you see something printed out back to you, the command is communicating to your shell on the standard output (STDOUT).
 			- A pipe, written `|`, takes the STDOUT from the command to its left, and sends that to the STDIN of the command to its right. Pipes allow us to connect one command to another without redirecting to files in between.
 			- Back to `fortune`. That fortune we get back is on `fortune`'s STDOUT. And `cowsay` needs us to type something for the cow to say, which comes to it on its STDIN. So now we can put them together by doing:```sh\nfortune | cowsay\n```
 			- You might not use `fortune` or `cowsay` much in your security work, but pipes will be unavoidable.
-		- ((An example of using shell history, cat or another basic mechanism to capture a command into a file))
-		- ((Explanation of #! and possibly a reference back to how files are distinguished))
-		- ((Running a local file as a command))
-		- ((Execute permissions, revisit chmod - discuss how commands have different interfaces?))
-		- ((Testing))
-		- ((PATH, /bin, /usr/bin and custom commands - allude to rc files?))
+		- ((To add: an example of using shell history, cat or another basic mechanism to capture a command into a file))
+		- ((To add: explanation of #! and possibly a reference back to how files are distinguished))
+		- ((To add: running a local file as a command))
+		- ((To add: review local vs absolute paths, . notation))
+		- ((To add: execute permissions, revisit chmod - discuss how commands have different interfaces?))
+		- ((To add: testing the script))
+		- ((To add: which))
+		- ((To add: PATH, /bin, /usr/bin and custom commands - allude to rc files?))
 - *Orphaned items:
 	- ## Shell Globbing vs Regular Expressions
 		- We briefly mentioned globbing earlier as a way to search or filter certain filenames. This is also known more generally as pattern matching; glob patterns are one of several pattern matching tools you'll have available on the command line. They can be used with many shell commands, e.g. `ls`, `cat`.

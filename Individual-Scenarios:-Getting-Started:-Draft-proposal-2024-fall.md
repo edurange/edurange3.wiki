@@ -58,8 +58,6 @@ TASK: Open the man page for `mv`. Can you give a brief description of what the c
 
 ((Original question 3))
 
-((To add: man page sections?))
-
 ## ((To add: apropos))
 
 - `apropos` searches all `man` pages for text. It’s useful when you aren’t sure what commands are relevant to the thing you’re looking for, or can’t remember the proper spelling.
@@ -72,8 +70,6 @@ TASK: Open the man page for `mv`. Can you give a brief description of what the c
 ### Hierarchy
 
 UNIX folders and files are arranged a tree structure, where the root node is the beginning of a path to any file in the entire file system. The root node is typed as the slash `/`. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
-
-((To add: filesystem diagram))
 
 ```mermaid
 flowchart TD
@@ -89,7 +85,7 @@ flowchart TD
     A --> E(...)
 ```
 
-### ((To add: filesystem conventions discussion (home, usr, bin, etc.)))
+### Naming Conventions
 
 - `/home` contains the home directories for all users (other than root)
 - `/usr` contains common data for resources provided to all (particularly unprivileged) users, such as libraries and the files that `man` use to deliver documentation. Many commands are stored here as well.
@@ -98,7 +94,6 @@ flowchart TD
 
 There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware. You won’t need to interact with these areas for this lesson. For now be aware that they’re system critical and not to be changed casually.
 
-- ((Omit technical/off limits areas (mnt, dev, etc.) and installation-specific details))
 - ((Explain ~; also . and ..?))
 
 ### root Has More Than One Meaning
@@ -310,7 +305,7 @@ Incidentally, some file extensions can refer to the same file type. For instance
 
 ((To add: use find to locate a file hidden outside the user’s home directory))
 
-((To add: use find to find a file using the name option))
+((To add: use find to find a file using the iname option))
 
 How to obscure the file so that searching by iname is non-trivial?
 
@@ -354,6 +349,8 @@ Type:```sh\necho "This is echoed"\n```
 
 You will see that it was repeated back to you!
 
+## (To add: pagers)
+
 ### `less`
 
 The command `less` is used to open larger files, page by page. It allows you more tools to read a file in an organized fashion than you might have just by scrolling through your terminal output.
@@ -370,47 +367,7 @@ The command `less` is used to open larger files, page by page. It allows you mor
 
 ((To add: make a file, check its hash, copy the file, make a specific edit, and check the resulting hash))
 
-# 4 Filters, sort, uniq, redirection/pipes/composition
-
-## Filters
-
-((To add: explain filters))
-
-## `sort`
-
-The `sort` command is a tool that is used to sort lines of text. It is very handy for sorting lists that are out of order. It can sort specific columns or entire lines alphabetically, numerically, or even in reverse order. There are many more uses for `sort` that you can discover through the `man` page, but for now we will be focusing on the simple features.
-
-`sort` on its own will, by default, sort the list in alphabetical order according to the first letter of each line. Lowercase characters are listed before uppercase letters. The option -r sorts the list in reverse order, and the option -n will sort the list numerically. You can sort a specific column using the option -k and a numeric parameter.
-
-You can also use the `sort` command to organize files in the shell through the use of a pipe!
-
-((Change this exercise or reorder this section so that pipe is introduced first or not needed here))
-
-Task: Using `ls`, `sort`, and a pipe, organize the files in your home directory in reverse alphabetical order. It should look like:
-
-`[command you want to act as the input] | [command you want to take the input]`
-
-((To add: sort a text file or piped input eg sort a table of IP addresses by a time column))
-
-- ((Make static file))
-
-## `uniq`
-
-The `uniq` command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with `sort` (using a pipe). It only prints the first instance of the line with duplicates, and does not print any of the duplicates after the first instance. The syntax of the `uniq` command, used with the `sort` command, would look like this: `sort [file] | uniq`
-
-((To add: use uniq to remove redundant entries from an especially verbose command, or a prepared data file))
-
-## `grep`
-
-The `grep` command is very similar to `find`, however, instead of searching for files, `grep` searches for lines within files that contain the string you specify. `grep` stands for Globally search for a Regular Expression and Print it out. The general syntax of the command is:
-
-`grep [string] [filename(s)]`
-
-Some options for `grep` include case insensitivity (`-i`), only print the filename that contains the string (`-l`), print out line numbers along with the matching criteria (`-n`), and print lines that do not match the criteria (`-v`).
-
-((To add: use grep to find instances of a pattern in long output))
-
-((To add: use grep to count the instances of redundant entries from the input used in the exercise for uniq))
+# 4 Redirection, pipes, filters and composition 
 
 ## Input/Output Redirection
 
@@ -468,9 +425,47 @@ One useful trick you can do with redirection operators is suppress error message
 find . filename 2>/dev/null
 ```
 
+## Filters
+
+((To add: explain filters))
+
+### `sort`
+
+The `sort` command is a tool that is used to sort lines of text. It is very handy for sorting lists that are out of order. It can sort specific columns or entire lines alphabetically, numerically, or even in reverse order. There are many more uses for `sort` that you can discover through the `man` page, but for now we will be focusing on the simple features.
+
+`sort` on its own will, by default, sort the list in alphabetical order according to the first letter of each line. Lowercase characters are listed before uppercase letters. The option -r sorts the list in reverse order, and the option -n will sort the list numerically. You can sort a specific column using the option -k and a numeric parameter.
+
+You can also use the `sort` command to organize files in the shell through the use of a pipe!
+
+Task: Using `ls`, `sort`, and a pipe, organize the files in your home directory in reverse alphabetical order. It should look like:
+
+`[command you want to act as the input] | [command you want to take the input]`
+
+((To add: sort a text file or piped input eg sort a table of IP addresses by a time column))
+
+- ((Make static file))
+
+### `uniq`
+
+The `uniq` command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with `sort` (using a pipe). It only prints the first instance of the line with duplicates, and does not print any of the duplicates after the first instance. The syntax of the `uniq` command, used with the `sort` command, would look like this: `sort [file] | uniq`
+
+((To add: use uniq to remove redundant entries from an especially verbose command, or a prepared data file))
+
+### `grep`
+
+The `grep` command is very similar to `find`, however, instead of searching for files, `grep` searches for lines within files that contain the string you specify. `grep` stands for Globally search for a Regular Expression and Print it out. The general syntax of the command is:
+
+`grep [string] [filename(s)]`
+
+Some options for `grep` include case insensitivity (`-i`), only print the filename that contains the string (`-l`), print out line numbers along with the matching criteria (`-n`), and print lines that do not match the criteria (`-v`).
+
+((To add: use grep to find instances of a pattern in long output))
+
+((To add: use grep to count the instances of redundant entries from the input used in the exercise for uniq))
+
 ((To add: use grep and redirection to compare md5sum hashes without hand-checking))
 
-Ask specifically for a command formulation or distinctive grep output?
+- How might we test these student solutions? Ask specifically for a command formulation, or distinctive grep output?
 
 # 5 script creation
 
@@ -512,7 +507,7 @@ fortune | cowsay
 
 You might not use `fortune` or `cowsay` much in your security work, but pipes will be unavoidable.
 
-((To add: an example of using shell history, cat or another basic mechanism to capture a command into a file))
+## Scripts
 
 What if you wanted to use `fortune | cowsay` again? Imagine it’s not just something goofy, but a pretty specific sequence of commands you use for an important workflow. You might not want to type that all the time; it could take too much time, or the commands might be sensitive enough that you can’t afford to risk the consequences of a typo.
 
@@ -520,22 +515,32 @@ Perhaps you’ve already noticed - on most terminals a shell allows you to repea
 
 Sometimes browsing back in your history just isn’t good enough. As it turns out, the shell is not just a way of interacting with the operating system. It’s designed to also be a programming environment - meaning you can build your own programs with the same utilities you use on the command line. Generally we call these programs shell scripts, and they are a convenient way to make custom commands without needing other tools like compilers or interpreters.
 
+### Writing a Command
+
 Let’s assume we want to always receive our fortunes from the `cowsay`er. fortunes are our data source, and `cowsay` is a filter process important to our oracular intelligence workflow. You never use a `fortune` without checking through `cowsay`, so why not replace your general version of `fortune` with one that always does `fortune | cowsay`?
 
-First, put `fortune | cowsay` into a new file named “fortune”. This is just for your own use for now, so be sure to create this file in your home directory. You have many tools capable of creating files now. One way to capture a command is to find it on your command line history, then echo the text to a file with redirection. The text should look like: `echo “fortune | cowsay” > ~/fortune`
+First, put `fortune | cowsay` into a new file named “fortune”. This is just for your own use for now, so be sure to create this file in your home directory.
 
-That’s not much more convenient though, is it? Navigating with your arrow keys is helpful just to find something in your history, but not much of a time-saver if you need to edit that command before you run it again. Turns out, somebody already thought of that! You can type `!!` to substitute the last command in your history. Try:
+### It’s History
+
+You have many tools capable of creating files now. One way to capture a command is to find it on your command line history, then echo the text to a file with redirection. The text should look like: `echo “fortune | cowsay” > ~/fortune`
+
+That’s not much more convenient though, is it? Navigating with your arrow keys is helpful just to find something in your history, but not much of a time-saver if you need to edit that command before you run it again.
+
+Turns out, somebody already thought of that! You can type `!!` to substitute the last command in your history. Try:
 
 ```sh
 fortune | cowsay
 echo "!!"
 ```
 
-Not only does `echo` see the text of your `fortune | cowsay` command - if you use up to check your history, you’ll see that your history now contains the `echo` command as it appeared after the line from your history was substituted. The `!!` is called a history expansion, and they provide lots of ways to retrieve your history in shorthand. For starters: `!!-1` is equivalent to `!!`. `!!-2` then refers to the second-to-last line in your history, `!!-3` refers to the third and so on.
+Not only does `echo` see the text of your `fortune | cowsay` command - if you use up to check your history, you’ll see that your history now contains the `echo` command as it appeared after the line from your history was substituted.
+
+The `!!` is called a history expansion, and they provide lots of ways to retrieve your history in shorthand. For starters: `!!-1` is equivalent to `!!`. `!!-2` then refers to the second-to-last line in your history, `!!-3` refers to the third and so on.
 
 Like other advanced shell features, some history expansion operators differ depending on which shell you use. Since we’re using `bash` here, you can search `man bash` for “history expansion” to get the details specific to this environment.
 
-((To add: running a local file as a command))
+### Running Your Script
 
 So you’ve got a file with a command you want to run. If you `bash fortune` then `bash` does read the file and run the commands within. You could also `bash < fortune`, which opens a shell and sends the commands on STDIN, but that’s not exactly what we’re looking for either.
 
@@ -543,11 +548,11 @@ If you just write `fortune`, you get the `fortune` installed on the main system.
 
 Still no good. And even worse, there’s a new error now! Better change it back. What would the `cowsay`er think?
 
-((To add: review relative vs absolute paths, . notation))
+### How the Shell Finds Commands
 
-Sorry for the artificial suspense, but the real issue is that your shell is looking in the wrong place to begin with. `fortune` isn’t special - it’s just first in line. The shell already knows where a command named “fortune” is, so it doesn’t bother looking for your file named “fortune”.
+Sorry for the artificial suspense, but the real issue is that your shell is looking in the wrong place to begin with. `fortune` isn’t special - it’s just first in line. The shell already knows where a command named “fortune” is, so it doesn’t bother looking for the file named “fortune” in your home directory.
 
-When you write `fortune` on the command line - whether it’s the original command or your script you’re asking for - the shell is interpreting that as a path. Think back to the earlier definitions. “fortune” is a relative path. ((Why?? Anchor this to a definition.)) Because it is the same textually as a command the shell can already find, that command takes precedence, and the shell stops checking before it searches for paths relative to your working directory.
+When you write `fortune` on the command line - whether you mean the original command or your script you’re asking for - the shell is interpreting that as a path. Think back to the earlier definitions. “fortune” is a relative path. ((Why?? Anchor this to a definition.)) Because it is the same textually as a command the shell can already find, that command takes precedence, and the shell stops checking before it searches for paths relative to your working directory.
 
 We can eliminate the ambiguity by providing an absolute path. There are a few ways you could write this. Any of these would work:
 
@@ -561,15 +566,15 @@ Do you agree or disagree that these are all absolute paths? Why or why not?
 
 OK, so `./fortune` or something similar works. Except it doesn’t, does it? You’re not getting the original `fortune` anymore. That’s an obstacle out of the way, at least. Keen eyes will note that the command is now failing with the same error as when we tried to call it `foo`.
 
-((To add: explanation of #! and possibly a reference back to how files are distinguished))
+### A Very Special Interlude
 
 Keen minds will remember `chmod`, and maybe have even worked ahead, perhaps by checking the `man` page, to overcome this “permission denied”. But wait! There’s a boring technical detail we can’t teach you with cute examples!
 
 Remember earlier when we observed that files can look or be named in misleading ways? Sometimes scripts are ambiguous too. You might be using notation specific to your particular shell. On some systems, the shell may even be able to execute files written in languages other than shell script. To tell your shell explicitly that you want this script to be interpreted in shell language, include `#!` as the first line of your “fortune” file. Use your preferred means to edit the file now. ((Ask the student to use cat or more to confirm?))
 
-In hacker lingo, `#` is pronounced “hash” - or sometimes “sharp”, though that’s fallen out of favor) - and `!` is “bang”. `#!` is informally read as “shebang” as a result. “#!” has some more details related to it, but for now just remember that if you don’t include it, your scripts may work properly on some systems, but could be mistaken for other languages in unanticipated situations. Like specifying an absolute path, the “#!” leaves things unambiguous.
+In hacker lingo, `#` is pronounced “hash” - or sometimes “sharp”, though that’s fallen out of favor - and `!` is “bang”. `#!` is informally read as “shebang” as a result. “#!” has some more details related to it, but for now just remember that if you don’t include it, your scripts may work properly on some systems, but could be mistaken for other languages in unanticipated situations. Like specifying an absolute path, the “#!” leaves things unambiguous.
 
-((To add: execute permissions, revisit chmod - discuss how commands have different interfaces?))
+### Give Yourself Permission
 
 So if you haven’t already, get in there and make your script executable. Don’t know what that means? `man chmod` - we believe in you! We trust you to verify your understanding, but do note that you can `chmod u+x fortune` to make it quick.
 
@@ -579,7 +584,7 @@ So if you haven’t already, get in there and make your script executable. Don�
 
 Maybe you’re in suspense, or maybe you worked ahead. Do `./fortune`. If things went according to plan, you received a revelation from the `cowsay`er. Only one hurdle remains - why can’t we just write `fortune`?
 
-((To add: which))
+### `which`
 
 Again, there’s a command for that. We could have mentioned this with regard to the filesystem, but it’s really more specific to using the shell. `which` tells us where the shell is reading to dispatch a particular command. Try `which fortune`. What you’ll see is an absolute path - from the root directory - to the command you’ll get when you type `fortune`. That’s all that remains between you and unlimited `cowsay`.
 

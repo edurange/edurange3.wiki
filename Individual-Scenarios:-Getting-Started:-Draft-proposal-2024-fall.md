@@ -572,7 +572,7 @@ Keen minds will remember `chmod`, and maybe have even worked ahead, perhaps by c
 
 Remember earlier when we observed that files can look or be named in misleading ways? Sometimes scripts are ambiguous too. You might be using notation specific to your particular shell. On some systems, the shell may even be able to execute files written in languages other than shell script. To tell your shell explicitly that you want this script to be interpreted in shell language, include `#!` as the first line of your “fortune” file. Use your preferred means to edit the file now. ((Ask the student to use cat or more to confirm?))
 
-In hacker lingo, `#` is pronounced “hash” - or sometimes “sharp”, though that’s fallen out of favor - and `!` is “bang”. `#!` is informally read as “shebang” as a result. “#!” has some more details related to it, but for now just remember that if you don’t include it, your scripts may work properly on some systems, but could be mistaken for other languages in unanticipated situations. Like specifying an absolute path, the “#!” leaves things unambiguous.
+In hacker lingo, `#` is pronounced “hash” - or sometimes “sharp”, though that’s fallen out of favor - and `!` is “bang”. `#!` is informally read as “shebang” as a result. “#!” has some more details related to it, but for now just remember that if you don’t include it, your scripts may work properly on some systems, but could be mistaken for different languages on others. Like specifying an absolute path, the “#!” leaves things unambiguous.
 
 ### Give Yourself Permission
 

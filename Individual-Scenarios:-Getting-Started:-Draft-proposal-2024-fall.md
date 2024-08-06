@@ -78,6 +78,7 @@ flowchart TD
     C --> CHomeDir("~ (aka you!)")
     A --> D(/usr)
     D --> D1(/usr/bin)
+    D --> DElipsis(...)
     A --> E(...)
 ```
 

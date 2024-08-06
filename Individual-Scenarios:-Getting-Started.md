@@ -9,6 +9,7 @@ Sub-pages:
 - [Fall 2024 draft proposal](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started:-Draft-proposal-2024-fall) ***Currently in progress**
 
 Topics in this page:
+- [Current Work](#Current-Work)
 
 # Current Work
 

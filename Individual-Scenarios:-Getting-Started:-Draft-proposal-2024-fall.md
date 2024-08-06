@@ -68,7 +68,7 @@ Linux folders and files are arranged a tree structure, where the root node is th
 
 ((To add: filesystem diagram))
 
-```mermaid.js
+```mermaid
 flowchart TD
     A["/"] --> B(/bin)
     A --> C(/home)

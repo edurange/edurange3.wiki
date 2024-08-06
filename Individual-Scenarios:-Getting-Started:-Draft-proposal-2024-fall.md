@@ -9,6 +9,10 @@ last edit 20240806 181900 GMT
 
 ---
 
+**Currently this draft is being re-ordered. Please refrain from directly editing it. I hope to complete the reorder by 20240816. In the mean time, please coordinate contributions on this Google doc provided by @cookjackc:** [https://docs.google.com/document/d/1xuS_zjVVraxyxbNCk8t0Xyz05k3sWr2zxFg4UnSgOFY](https://docs.google.com/document/d/1xuS_zjVVraxyxbNCk8t0Xyz05k3sWr2zxFg4UnSgOFY)
+
+---
+
 # 0 Preamble
 
 ## Welcome to Cybersec

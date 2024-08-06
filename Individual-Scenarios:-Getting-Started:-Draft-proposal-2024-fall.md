@@ -21,7 +21,7 @@ Congratulations and welcome to CyberSec. As an intern you will need to complete 
 
 Use the credentials and IP address provided on the scenario page to SSH into the exercise. SSH is an important network protocol that is used in most of our scenarios, so you need some minimal knowledge on how to use it on your OS.
 
-## Using the Terminal Commands in the Linux shell
+## Using the Terminal Commands in the UNIX shell
 
 When using your computer (Mac, Linux, Windows), you often need to interact with the operating system, e.g. the file system.
 A shell is a program that allows you to interact with the OS in text mode, also called the command line or CLI.
@@ -64,7 +64,7 @@ TASK: Open the man page for `mv`. Can you give a brief description of what the c
 
 ### Hierarchy
 
-Linux folders and files are arranged a tree structure, where the root node is the beginning of a path to any file in the entire file system. The root node is typed as the slash `/`. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
+UNIX folders and files are arranged a tree structure, where the root node is the beginning of a path to any file in the entire file system. The root node is typed as the slash `/`. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
 
 ((To add: filesystem diagram))
 
@@ -92,10 +92,11 @@ flowchart TD
 There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware. You won’t need to interact with these areas for this lesson. For now be aware that they’re system critical and not to be changed casually.
 
 - ((Omit technical/off limits areas (mnt, dev, etc.) and installation-specific details))
+- ((Explain ~; also . and ..?))
 
 ### root Has More Than One Meaning
 
-In a Linux system, control over the root node is protected by restricting it to a single user. Early systems engineers chose to call this user `root`, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called administrator by default, but its purpose is similar.)
+In a UNIX system, control over the root node is protected by restricting it to a single user. Early systems engineers chose to call this user `root`, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called administrator by default, but its purpose is similar.)
 
 With both the root user and root node being important vocabulary for system administration, you'll come across ambiguities sometimes. The root (node), signified by just `/`, is the beginning of all the system's files. But if you were to log in as (the) root (user), your home directory - where you can save files - would be the *folder* `/root`, not the *root node*, `/`. The `/root` folder is not to be confused with the `/`, the beginning of the path to all the files.
 
@@ -105,7 +106,7 @@ A root user is someone who has access to everything on the computer. They could 
 
 ## Case Sensitivity
 
-Case sensitivity means that lower case characters are considered different than their upper case equivalents. Most, but not all, Linux systems have case-sensitive file systems. If you search for a file called `hiya.docx`, it would not be the same as finding a file, `hiyA.docX`.
+Case sensitivity means that lower case characters are considered different than their upper case equivalents. Most, but not all, UNIX systems have case-sensitive file systems. If you search for a file called `hiya.docx`, it would not be the same as finding a file, `hiyA.docX`.
 
 ## Commands
 
@@ -162,8 +163,8 @@ Then hit enter.
 
 That's a lot of info! What you see are all the files and directories in the directory (folder) where you are currently working.
 
-- The first column is a string of characters indicating the type of file followed by its permissions. A `–` at the beginning means a regular file. `d` is a directory (folder). `l` is a link. The rest of the string is either `-` or `r`, `w`, and `x`. `r` here stands for "read", `w` for "write" and `x` for "execute". `-` in the position of one of the letters means that type of permission is denied. Permissions can be set based for the user owning the file, users in the group owning the file, or all other users, and so the permission string repeats each `rwx` three times. (Finer control over permissions is possible, but those details are not displayed by `ls`.)
-- The second column is the number of links or sub-directories in the directory, if this file is a directory. (In Linux, we tend to think of all things as files; even directories are just a special type of file.)
+- The first column is a string of characters indicating the type of file followed by its permissions. A `–` at the beginning means a regular file. `d` is a directory (folder). `l` is a link. The rest of the string is either `-` or `r`, `w`, and `x`. `r` here stands for "read", `w` for "write" and `x` for "execute". `-` in the position of one of the letters means that type of permission is denied. Permissions can be set based for the user owning the file, users in the group owning the file, or all other users, and so the permission string repeats each `rwx` three times. (Even more can be done with permissions, but those details are not displayed by `ls`.)
+- The second column is the number of links or sub-directories in the directory, if this file is a directory. (In UNIX, we tend to think of all things as files; even directories are just a special type of file.)
 - The third column is the user that owns the folder/file.
 - The fourth is the group that owns the folder/file.
 - The fifth is the size of the folder/file.
@@ -492,7 +493,7 @@ cowsay "this is fun”
 
 Can you see where we're going with this? 
 
-When you give input to a command, that data passes through something called the standard input (STDIN). Remember in Linux everything is a file - so the command can read the input from STDIN just like it would read any other file. Similarly, when you see something printed out back to you, the command is communicating to your shell on the standard output (STDOUT).
+When you give input to a command, that data passes through something called the standard input (STDIN). Remember in UNIX everything is a file - so the command can read the input from STDIN just like it would read any other file. Similarly, when you see something printed out back to you, the command is communicating to your shell on the standard output (STDOUT).
 
 A pipe, written `|`, takes the STDOUT from the command to its left, and sends that to the STDIN of the command to its right. Pipes allow us to connect one command to another without redirecting to files in between.
 

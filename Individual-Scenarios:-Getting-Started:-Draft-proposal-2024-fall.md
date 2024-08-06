@@ -500,7 +500,7 @@ fortune | cowsay
 echo "!!"
 ```
 
-Not only does echo see the text of your `fortune | cowsay` command - if you use up to check your history, you’ll see that your history now contains the `echo` command as it appeared after the line from your history was substituted. The `!!` is called a history expansion, and they provide lots of ways to retrieve your history in shorthand. For starters: `!!-1` is equivalent to `!!`. `!!-2` then refers to the second-to-last line in your history, `!!-3` refers to the third and so on.
+Not only does `echo` see the text of your `fortune | cowsay` command - if you use up to check your history, you’ll see that your history now contains the `echo` command as it appeared after the line from your history was substituted. The `!!` is called a history expansion, and they provide lots of ways to retrieve your history in shorthand. For starters: `!!-1` is equivalent to `!!`. `!!-2` then refers to the second-to-last line in your history, `!!-3` refers to the third and so on.
 
 Like other advanced shell features, some history expansion operators differ depending on which shell you use. Since we’re using `bash` here, you can search `man bash` for “history expansion” to get the details specific to this environment.
 

@@ -58,6 +58,9 @@ TASK: Open the man page for `mv`. Can you give a brief description of what the c
 
 ## ((To add: apropos))
 
+- `apropos` searches all `man` pages for text. It’s useful when you aren’t sure what commands are relevant to the thing you’re looking for, or can’t remember the proper spelling.
+- `apropos` is often a wrapper for `man -k`. If a system lacks `apropos`, it may still support `man -k`.
+
 # 2 Filesystem, ls, cd, pwd, find
 
 ## The UNIX Filesystem
@@ -102,7 +105,7 @@ With both the root user and root node being important vocabulary for system admi
 
 ### About root Privleges and Security
 
-A root user is someone who has access to everything on the computer. They could even delete everything on the computer. Best practices are to disable root login or use a _very_ strong password. When setting up your own systems, be aware of how the root user and privileges are configured and controlled. Some systems might not ask to set up credentials initially, leaving the root password set to a default value after install. That might be convenient for an attacker, but don't let it happen to a system of your own!
+A root user is someone who has access to everything on the computer. They could even delete everything on the computer. When setting up your own systems, be aware of how the root user and privileges are configured and controlled. Some systems might not ask to set up credentials initially, leaving the root password set to a default value after install. You won’t be using protected parts of the system in this exercise, but there are many security exploits related to them that you’ll likely encounter in the future.
 
 ## Case Sensitivity
 
@@ -110,7 +113,7 @@ Case sensitivity means that lower case characters are considered different than 
 
 ## Commands
 
-What is a shell command? Commands are executable programs that you can call from your command line terminal. The most common place to look for shell commands is in the `/bin` folder. Let's get started right away and use two different commands.
+What is a shell command? Commands are executable programs that you can call from your command line terminal. A common place to find shell commands is the `/usr/bin` folder, but remember that some critical ones are in `/bin` too. You can get a sense of all the commands available on your system with `apropos .` (or `man -k .`) but there are quite a lot even on simple systems. Let's narrow it down to a few that you need to work with the filesystem.
 
 ### `cd`
 

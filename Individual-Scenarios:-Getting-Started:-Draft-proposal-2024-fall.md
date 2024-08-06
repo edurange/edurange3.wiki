@@ -2,10 +2,10 @@
 
 ---
 
-Flattened back into paragraph format for group review.
+Minor content touches, cleanup, reordering subsections. Added example filesystem diagram in mermaid.js.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240806 052300 GMT
+last edit 20240806 172900 GMT
 
 ---
 
@@ -46,24 +46,6 @@ In summation, it allows you to work faster than a GUI, provides built-in automat
 ## Man Pages
 
 "Man pages" is short for manual pages. These are text documents with lots of information on commands. Remember the command we did for listing our files, `ls`? Let's find that man page.
-Type:
-
-```sh
-man ls
-```
-
-and hit enter.
-
-Remember how we typed `ls -la`? Let's learn what `-l` and `-a` do!
-
-### Find "-l"
-
-To search inside a man page, you can use `/`; type `/-l` and hit enter. You should see the page move to the first occurrence of `-l` found and that `-l` is highlighted. You can jump to the next matching result by hitting `n` (which stands for "next"). Press `n` until you see `-l` highlighted at the beginning of the line; this is where the option is defined and will be above the line for `-L`. The "long" listing option shows results with details in columns as seen in the earlier exercise.
-If you don't see it highlighted, you may have typed something by mistake, or your console colors may not be set up properly. Try retyping `/-l`.
-
-### Find "-a"
-
-Type `/-a` and hit enter. Hit `n` till you can't go any further. Now hit `b` (which stands for "back") until you find the entry for `-a` which is above `-A`. The explanation on the man page might be a little terse. Remember when we mentioned that files can be hidden? By default, `ls` ignores file names that start with `.`. The "all" option specifies that files that start with `.` like `.bashrc` (which are typically hidden) should be displayed.
 
 ### `q`
 
@@ -72,7 +54,7 @@ TASK: Open the man page for `mv`. Can you give a brief description of what the c
 
 ((Original question 3))
 
-((To add: search man pages for a sorting option))
+((To add: man page sections?))
 
 ## ((To add: apropos))
 
@@ -86,19 +68,39 @@ Linux folders and files are arranged a tree structure, where the root node is th
 
 ((To add: filesystem diagram))
 
+```mermaid.js
+flowchart TD
+    A["/"] --> B(/bin)
+    A --> C(/home)
+    C --> C1(/user1)
+    C --> C2(/user2)
+    C --> CElipsis(...)
+    C --> CHomeDir("~/ (aka you!)")
+    A --> D(/usr)
+    D --> D1(/usr/bin)
+    A --> E(...)
+```
+
 ### ((To add: filesystem conventions discussion (home, usr, bin, etc.)))
+
+- `/home` contains the home directories for all users (other than root)
+- `/usr` contains common data for resources provided to all (particularly unprivileged) users, such as libraries and the files that `man` use to deliver documentation. Many commands are stored here as well.
+- `/usr/bin` is where the binary executables in `/usr` are stored specifically.
+- `/bin` also contains binary executables, but if you `ls /bin`, you’ll see there are many more in `/usr/bin` than `/bin`. Why? In different UNIX distributions, user-land binaries may be stored in various places. But by convention, `/bin` contains commands that are always loaded, even in low-resource environments such as single-user (“safe”) mode.
+
+There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware. You won’t need to interact with these areas for this lesson. For now be aware that they’re system critical and not to be changed casually.
 
 - ((Omit technical/off limits areas (mnt, dev, etc.) and installation-specific details))
 
-### root has more than one meaning
+### root Has More Than One Meaning
 
-In a Linux system, control over the root node is protected by restricting it to a single user. Early systems engineers chose to call this user `root`, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called administrator by default, but the name can be changed.)
+In a Linux system, control over the root node is protected by restricting it to a single user. Early systems engineers chose to call this user `root`, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called administrator by default, but its purpose is similar.)
 
-With both the root user and root node being important vocabulary for system administration, you'll come across ambiguities sometimes. The root, signified by just `/`, is the beginning of all the system's files. But if you were to log in as the root user, your home directory - where you can save files - would be the folder `/root`, not the root node, `/`. The `/root` folder is not to be confused with the `/`, the beginning of the path to all the files.
+With both the root user and root node being important vocabulary for system administration, you'll come across ambiguities sometimes. The root (node), signified by just `/`, is the beginning of all the system's files. But if you were to log in as (the) root (user), your home directory - where you can save files - would be the *folder* `/root`, not the *root node*, `/`. The `/root` folder is not to be confused with the `/`, the beginning of the path to all the files.
 
-### Important
+### About root Privleges and Security
 
-A root user is someone who has access to everything on the computer. They could even delete everything on the computer. Best practices are to disable root login or use a _very_ strong password (for example using numbers, letters, capitals, special symbols and a random sampling of each, and no dictionary words). When setting up your own systems, be aware of how the root user and privileges are configured and controlled. Some systems might not ask to set up credentials initially, leaving the root password set to a default value after install. That might be convenient for an attacker, but don't let it happen to a system of your own!
+A root user is someone who has access to everything on the computer. They could even delete everything on the computer. Best practices are to disable root login or use a _very_ strong password. When setting up your own systems, be aware of how the root user and privileges are configured and controlled. Some systems might not ask to set up credentials initially, leaving the root password set to a default value after install. That might be convenient for an attacker, but don't let it happen to a system of your own!
 
 ## Case Sensitivity
 
@@ -165,8 +167,28 @@ That's a lot of info! What you see are all the files and directories in the dire
 - The fourth is the group that owns the folder/file.
 - The fifth is the size of the folder/file.
 - The sixth is the date and time it was last edited (or `touch`ed).
+- And finally, the file name in the seventh column, on the far right.
 
-And finally, the file name in the seventh column, on the far right.
+Type:
+
+```sh
+man ls
+```
+
+and hit enter.
+
+Let's learn what `-l` and `-a` mean.
+
+### Find "-l"
+
+To search inside a man page, you can use `/`; type `/-l` and hit enter. You should see the page move to the first occurrence of `-l` found and that `-l` is highlighted. You can jump to the next matching result by hitting `n` (which stands for "next"). Press `n` until you see `-l` highlighted at the beginning of the line; this is where the option is defined and will be above the line for `-L`. The "long" listing option shows results with details in columns as seen in the earlier exercise.
+If you don't see it highlighted, you may have typed something by mistake, or your console colors may not be set up properly. Try retyping `/-l`.
+
+### Find "-a"
+
+Type `/-a` and hit enter. Hit `n` till you can't go any further. Now hit `b` (which stands for "back") until you find the entry for `-a` which is above `-A`. The explanation on the man page might be a little terse. Remember when we mentioned that files can be hidden? By default, `ls` ignores file names that start with `.`. The "all" option specifies that files that start with `.` like `.bashrc` (which are typically hidden) should be displayed.
+
+((To add: search man pages for a sorting option))
 
 #### globbing with `ls`
 
@@ -597,6 +619,6 @@ There are other wildcards besides from the `*` that do different things, such as
 
 Here at CyberSec you have been well trained, recruit. Now let's put your training to test! This is a mission of the utmost importance. Complete this and you are assured a spot on our team.
 
-TASK: Our intelligence indicates that somewhere in your computer is an image file that is vital to our organization. This image has a weird name - we know for certain that it contains the word `cowFJS` in it. The file is somewhere on this system, but it is _not_ in your home directory. Through our sources we also know that there is another crucial file in that folder. Copy _both_ the image and second file to a new folder in your home directory, called `final-mission`. Finally, create a new file called `cowsay.file` in the folder, `final-mission`, with the contents of the `cowboy` man file in it.
+TASK: Our intelligence indicates that somewhere in your computer is an image file that is vital to our organization. This image has a weird name - we know for certain that it contains the word `cowFJS` in it. The file is somewhere on this system, but it is _not_ in your home directory. Through our sources we also know that there is another crucial file in that folder. Copy _both_ the image and second file to a new folder in your home directory, called `final-mission`. Finally, create a new file called `cowsay.file` in the folder, `final-mission`, with the contents of the `cowsay` man file in it.
 
 ((Original question 7))

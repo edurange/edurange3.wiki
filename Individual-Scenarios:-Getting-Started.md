@@ -9,3 +9,7 @@ Sub-pages:
 - [Fall 2024 draft proposal](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started:-Draft-proposal-2024-fall) ***Currently in progress**
 
 Topics in this page:
+
+# Current Work
+
+Current work is being done on the Fall 2024 edit for Justin's class. @cookjackc has created a Google Docs page to live edit notes and contributions for the new draft. Please see [https://docs.google.com/document/d/1xuS_zjVVraxyxbNCk8t0Xyz05k3sWr2zxFg4UnSgOFY/edit](https://docs.google.com/document/d/1xuS_zjVVraxyxbNCk8t0Xyz05k3sWr2zxFg4UnSgOFY/edit)

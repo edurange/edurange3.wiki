@@ -2,10 +2,10 @@
 
 ---
 
-Minor content touches, cleanup, reordering subsections. Added example filesystem diagram in mermaid.js.
+Added reference to @cookjackc's Google doc.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240806 181900 GMT
+last edit 20240806 213200 GMT
 
 ---
 

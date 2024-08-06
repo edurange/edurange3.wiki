@@ -72,10 +72,10 @@ Linux folders and files are arranged a tree structure, where the root node is th
 flowchart TD
     A["/"] --> B(/bin)
     A --> C(/home)
-    C --> C1(/user1)
-    C --> C2(/user2)
+    C --> C1(/home/user1)
+    C --> C2(/home/user2)
     C --> CElipsis(...)
-    C --> CHomeDir("~/ (aka you!)")
+    C --> CHomeDir("~ (aka you!)")
     A --> D(/usr)
     D --> D1(/usr/bin)
     A --> E(...)

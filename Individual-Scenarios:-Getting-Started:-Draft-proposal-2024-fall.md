@@ -2,10 +2,12 @@
 
 ---
 
-Added reference to @cookjackc's Google doc.
+Minor touches and some reordering.
+
+Added names for items I believe other people are working on. Please don't feel that these have been assigned to you though! If a question mark is next to your name, it wasn't explicitly clear from my notes that you intended to work on that item, but I think it's related to something that was mentioned in the meeting.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240806 213200 GMT
+last edit 20240807 174600 GMT
 
 ---
 
@@ -85,6 +87,10 @@ flowchart TD
     A --> E(...)
 ```
 
+### ((Move ls to support exploring the filesystem))
+
+- ((Or offer a simplified explanation?))
+
 ### Naming Conventions
 
 - `/home` contains the home directories for all users (other than root)
@@ -94,7 +100,10 @@ flowchart TD
 
 There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware. You won’t need to interact with these areas for this lesson. For now be aware that they’re system critical and not to be changed casually.
 
+### ((Autocompletion and Filesystem Navigation))
+
 - ((Explain ~; also . and ..?))
+- ((These topics give some context to the “root” ambiguity below, as well as the case sensitivity discussion, if we choose to keep those))
 
 ### root Has More Than One Meaning
 
@@ -236,9 +245,9 @@ You can use `mv` to move the filename and not just the directory it’s in, so t
 
 `cp` is used to copy a file to a new location. Type `man cp` to learn more.
 
-### ((To add: mkdir))
+### ((To add: mkdir)) - Taylor
 
-### ((To add: basics of chmod, an example of toggling read or write access on one’s own files))
+### ((To add: basics of chmod, an example of toggling read or write access on one’s own files)) - Taylor
 
 ### `sudo`
 
@@ -349,7 +358,7 @@ Type:```sh\necho "This is echoed"\n```
 
 You will see that it was repeated back to you!
 
-## (To add: pagers)
+## (To add: pagers) - Paul S?
 
 ### `less`
 
@@ -357,11 +366,13 @@ The command `less` is used to open larger files, page by page. It allows you mor
 
 `less` and other "pager" programs like it date back to time when memory for terminal scroll back was limited or not available at all. `less` remains a useful tool when working with files on the command line. It happens that many of its advanced search features are similar to those found in `vim`.
 
-### ((To add: `more`))
+### ((To add: `more`)) - Paul S
+
+### ((To add: `tail`)) - Paul S
 
 ### ((To add: `nano`/`pico`))
 
-### ((To add: `md5sum`))
+### ((To add: `md5sum`)) - Richard
 
 ((To add: manually compare a file’s hash against a known hash))
 
@@ -427,7 +438,7 @@ find . filename 2>/dev/null
 
 ## Filters
 
-((To add: explain filters))
+((To add: explain filters)) - Paul S? Winston?
 
 ### `sort`
 
@@ -449,7 +460,7 @@ Task: Using `ls`, `sort`, and a pipe, organize the files in your home directory 
 
 The `uniq` command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with `sort` (using a pipe). It only prints the first instance of the line with duplicates, and does not print any of the duplicates after the first instance. The syntax of the `uniq` command, used with the `sort` command, would look like this: `sort [file] | uniq`
 
-((To add: use uniq to remove redundant entries from an especially verbose command, or a prepared data file))
+((To add: use uniq to remove redundant entries from an especially verbose command, or a prepared data file)) - Winston
 
 ### `grep`
 
@@ -459,11 +470,11 @@ The `grep` command is very similar to `find`, however, instead of searching for 
 
 Some options for `grep` include case insensitivity (`-i`), only print the filename that contains the string (`-l`), print out line numbers along with the matching criteria (`-n`), and print lines that do not match the criteria (`-v`).
 
-((To add: use grep to find instances of a pattern in long output))
+((To add: use grep to find instances of a pattern in long output)) - Paul S
 
-((To add: use grep to count the instances of redundant entries from the input used in the exercise for uniq))
+((To add: use grep to count the instances of redundant entries from the input used in the exercise for uniq)) - Paul S
 
-((To add: use grep and redirection to compare md5sum hashes without hand-checking))
+((To add: use grep and redirection to compare md5sum hashes without hand-checking)) - Paul S? Richard?
 
 - How might we test these student solutions? Ask specifically for a command formulation, or distinctive grep output?
 
@@ -566,7 +577,7 @@ Do you agree or disagree that these are all absolute paths? Why or why not?
 
 OK, so `./fortune` or something similar works. Except it doesn’t, does it? You’re not getting the original `fortune` anymore. That’s an obstacle out of the way, at least. Keen eyes will note that the command is now failing with the same error as when we tried to call it `foo`.
 
-### A Very Special Interlude
+### `#!`, or, a Very Special Interlude
 
 Keen minds will remember `chmod`, and maybe have even worked ahead, perhaps by checking the `man` page, to overcome this “permission denied”. But wait! There’s a boring technical detail we can’t teach you with cute examples!
 
@@ -578,7 +589,7 @@ In hacker lingo, `#` is pronounced “hash” - or sometimes “sharp”, though
 
 So if you haven’t already, get in there and make your script executable. Don’t know what that means? `man chmod` - we believe in you! We trust you to verify your understanding, but do note that you can `chmod u+x fortune` to make it quick.
 
-((Discuss absolute/numeric vs symbolic input modes?))
+((Discuss absolute/numeric vs symbolic input modes?)) - Taylor?
 
 ((To add: testing the script))
 
@@ -588,7 +599,7 @@ Maybe you’re in suspense, or maybe you worked ahead. Do `./fortune`. If things
 
 Again, there’s a command for that. We could have mentioned this with regard to the filesystem, but it’s really more specific to using the shell. `which` tells us where the shell is reading to dispatch a particular command. Try `which fortune`. What you’ll see is an absolute path - from the root directory - to the command you’ll get when you type `fortune`. That’s all that remains between you and unlimited `cowsay`.
 
-((To add: PATH, /bin, /usr/bin and custom commands - allude to rc files?))
+### The Shell Follows the `PATH`
 
 Who decides where the shell looks for commands, or `which`? Unsurprisingly, it’s you.
 

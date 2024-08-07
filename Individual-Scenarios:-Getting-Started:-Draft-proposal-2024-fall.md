@@ -2,7 +2,7 @@
 
 ---
 
-More reordering, added touch and some other missing copy.
+More reordering, added apropos, touch and some other missing copy.
 
 Added names for items I believe other people are working on. Please don't feel that these have been assigned to you though! They're mostly for my reference to prioritize work. If a question mark is next to your name, it wasn't explicitly clear from my notes that you intended to work on that item, but I think it's related to something that was mentioned in the meeting.
 

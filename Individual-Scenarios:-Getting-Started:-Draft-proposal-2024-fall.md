@@ -2,7 +2,7 @@
 
 ---
 
-Minor touches and some reordering.
+More reordering, added touch and some other missing copy.
 
 Added names for items I believe other people are working on. Please don't feel that these have been assigned to you though! If a question mark is next to your name, it wasn't explicitly clear from my notes that you intended to work on that item, but I think it's related to something that was mentioned in the meeting.
 
@@ -60,10 +60,20 @@ TASK: Open the man page for `mv`. Can you give a brief description of what the c
 
 ((Original question 3))
 
-## ((To add: apropos))
+## `apropos`
 
-- `apropos` searches all `man` pages for text. It’s useful when you aren’t sure what commands are relevant to the thing you’re looking for, or can’t remember the proper spelling.
-- `apropos` is often a wrapper for `man -k`. If a system lacks `apropos`, it may still support `man -k`.
+>     /ˌaprəˈpō/
+>     • adverb; adjective; noun:
+>       1. “To the purpose; fitly, opportunely.”
+>       2. "With regard to, in respect of, as suggested by."
+>     ...
+– “Apropos”, *‌Oxford English Dictionary*, Oxford University Press, 2024
+
+`apropos` searches all `man` pages for text. It’s useful when you aren’t sure what commands are relevant to the thing you’re looking for, or can’t remember the proper spelling.
+
+`apropos` is often a wrapper for `man -k`. If a system lacks `apropos`, it may still support `man -k`.
+
+((To add: use apropos to find the appropriate man page without knowing the exact name of the command in question - ls maybe?))
 
 # 2 Filesystem, ls, cd, pwd, find
 
@@ -87,9 +97,12 @@ flowchart TD
     A --> E(...)
 ```
 
-### ((Move ls to support exploring the filesystem))
+### ((Move ls to support exploring the filesystem?))
 
-- ((Or offer a simplified explanation?))
+- ((Offer a simplified explanation?))
+- ((Looking around with ls))
+- ((., .., ~ and /))
+	- ((Relate ., .. and ~ to the vocabulary of expansions/substitutions))
 
 ### Naming Conventions
 
@@ -231,7 +244,7 @@ Now type:
 pwd
 ```
 
-You should see something similar to `/home/yourusername`. To learn more type `man pwd`. (Remember, type `q` to exit when you're done with `man`.)
+You should see something similar to `/home/user` where “`user`” is your username. To learn more type `man pwd`. (Remember, type `q` to exit when you're done with `man`.)
 
 TASK: `cd` into your home directory and then type `ls` and you will see a directory called `follow_Me`. Travel as deep as that folder will go. When you get to the end there is a file whose name is a randomized number. Find that.
 
@@ -316,7 +329,7 @@ Incidentally, some file extensions can refer to the same file type. For instance
 
 ((To add: use find to find a file using the iname option))
 
-How to obscure the file so that searching by iname is non-trivial?
+- ((How to obscure the file so that searching by iname is non-trivial?))
 
 # 3 File manipulation, cat, echo, less, more, nano/pico
 
@@ -348,7 +361,33 @@ TASK: In your home directory there is a folder called `stuff`. Open that up and 
 
 ((To add: use touch to create a file))
 
+Make sure you’re in your home directory. Use `pwd` to check and `cd` if you need to change directories.
+
+Now try:
+
+```sh
+touch foo
+ls -l
+```
+
+You’ll see that there’s a new file named “`foo`”. You can see from `ls` the file is very small - is it really empty? `cat foo` will print its contents if you want to check. Even when a file is empty, it takes a little bit of data to note the existence of the file itself.
+
+((To add: use touch on an existing file to update it))
+
+Notice there’s another file already in your home directory, “`bar`”. Check its contents - it’s not empty. Then: 
+
+```sh
+touch foo
+ls -l
+```
+
+The modification date of “`bar`” has now changed. But you can see that the contents have not changed - it’s not a new file.
+
 ((To add: touch as a script tool))
+
+Why is this useful? There are many other ways to create new files, particularly when saving new data from other programs. But `touch` may be convenient when you only need an empty file.
+
+Then, why does it change the modification date? This is because `touch` is actually more often used as a scripting tool, when processing and organizing files for larger tasks. You may not need to `touch` files manually very often, but chances are you’ll come across its use in a script.
 
 ### `echo`
 
@@ -450,7 +489,12 @@ You can also use the `sort` command to organize files in the shell through the u
 
 Task: Using `ls`, `sort`, and a pipe, organize the files in your home directory in reverse alphabetical order. It should look like:
 
-`[command you want to act as the input] | [command you want to take the input]`
+`[source] | [filter]`
+
+Where
+
+- “`source`” is the `ls` output you want to `sort` and
+- “`filter`” is the `sort` command and relevant options.
 
 ((To add: sort a text file or piped input eg sort a table of IP addresses by a time column))
 
@@ -474,7 +518,7 @@ Some options for `grep` include case insensitivity (`-i`), only print the filena
 
 ((To add: use grep to count the instances of redundant entries from the input used in the exercise for uniq)) - Paul S
 
-((To add: use grep and redirection to compare md5sum hashes without hand-checking)) - Paul S? Richard?
+((To add: use grep and redirection to compare md5sum hashes without hand-checking)) - Julia, Paul S? Richard?
 
 - How might we test these student solutions? Ask specifically for a command formulation, or distinctive grep output?
 
@@ -516,7 +560,7 @@ Back to `fortune`. That fortune we get back is on `fortune`'s STDOUT. And `cowsa
 fortune | cowsay
 ```
 
-You might not use `fortune` or `cowsay` much in your security work, but pipes will be unavoidable.
+You might not use `fortune` or `cowsay` much in your security work, but pipes and filters will be unavoidable.
 
 ## Scripts
 
@@ -524,21 +568,21 @@ What if you wanted to use `fortune | cowsay` again? Imagine it’s not just some
 
 Perhaps you’ve already noticed - on most terminals a shell allows you to repeat commands you’ve typed before by pressing the up key. You can repeatedly press up to see even earlier commands, and press down to go back (until you run out of history.) This is your command history. In the context of the bash shell, it’s often called the bash history, because bash stores it in a hidden file called .bash_history. Other shells might call it something else and store it differently, but most have a similar feature.
 
-Sometimes browsing back in your history just isn’t good enough. As it turns out, the shell is not just a way of interacting with the operating system. It’s designed to also be a programming environment - meaning you can build your own programs with the same utilities you use on the command line. Generally we call these programs shell scripts, and they are a convenient way to make custom commands without needing other tools like compilers or interpreters.
+Sometimes browsing back in your history just isn’t good enough. As it turns out, the shell is not just a way of manually interacting with the operating system. It’s designed to also be a programming environment - meaning you can build your own programs with the same utilities you use on the command line. Generally we call these programs shell scripts, and they are a convenient way to make custom commands without needing other tools like compilers or interpreters.
 
 ### Writing a Command
 
 Let’s assume we want to always receive our fortunes from the `cowsay`er. fortunes are our data source, and `cowsay` is a filter process important to our oracular intelligence workflow. You never use a `fortune` without checking through `cowsay`, so why not replace your general version of `fortune` with one that always does `fortune | cowsay`?
 
-First, put `fortune | cowsay` into a new file named “fortune”. This is just for your own use for now, so be sure to create this file in your home directory.
+First, put `fortune | cowsay` into a new file named “`fortune`”. This is just for your own use for now, so be sure to create this file in your home directory.
 
 ### It’s History
 
-You have many tools capable of creating files now. One way to capture a command is to find it on your command line history, then echo the text to a file with redirection. The text should look like: `echo “fortune | cowsay” > ~/fortune`
+You have many tools capable of creating files now. One way to capture a command is to find it on your command line history, then echo the text to a file with redirection. Your input should look like: `echo “fortune | cowsay” > ~/fortune`
 
-That’s not much more convenient though, is it? Navigating with your arrow keys is helpful just to find something in your history, but not much of a time-saver if you need to edit that command before you run it again.
+That’s not much more convenient though, is it? Navigating with your arrow keys is helpful when all you need is to find something in your history, but not much of a time-saver if you need to edit that command before you run it again.
 
-Turns out, somebody already thought of that! You can type `!!` to substitute the last command in your history. Try:
+Turns out, somebody already thought of that. You can type `!!` to substitute the last command in your history. Try:
 
 ```sh
 fortune | cowsay
@@ -561,11 +605,11 @@ Still no good. And even worse, there’s a new error now! Better change it back.
 
 ### How the Shell Finds Commands
 
-Sorry for the artificial suspense, but the real issue is that your shell is looking in the wrong place to begin with. `fortune` isn’t special - it’s just first in line. The shell already knows where a command named “fortune” is, so it doesn’t bother looking for the file named “fortune” in your home directory.
+Sorry for the artificial suspense, but the real issue is that your shell is looking in the wrong place to begin with. `fortune` isn’t special - it’s just first in line. The shell already knows where a command named “fortune” is, so it doesn’t bother looking for the file named “`fortune`” in your home directory.
 
-When you write `fortune` on the command line - whether you mean the original command or your script you’re asking for - the shell is interpreting that as a path. Think back to the earlier definitions. “fortune” is a relative path. ((Why?? Anchor this to a definition.)) Because it is the same textually as a command the shell can already find, that command takes precedence, and the shell stops checking before it searches for paths relative to your working directory.
+When you write `fortune` on the command line - whether you mean the original command or your script you’re asking for - the shell is interpreting that as a path. Think back to the earlier definitions. “`fortune`” is a relative path. ((Why?? Anchor this to a definition.)) Because it is the same textually as a command the shell can already find, that command takes precedence, and the shell stops checking before it searches for paths relative to your working directory.
 
-We can eliminate the ambiguity by providing an absolute path. There are a few ways you could write this. Any of these would work:
+We can remove the ambiguity by providing an absolute path. There are a few ways you could write this. Any of these would work:
 
 ```sh
 ./fortune
@@ -579,9 +623,11 @@ OK, so `./fortune` or something similar works. Except it doesn’t, does it? You
 
 ### `#!`, or, a Very Special Interlude
 
-Keen minds will remember `chmod`, and maybe have even worked ahead, perhaps by checking the `man` page, to overcome this “permission denied”. But wait! There’s a boring technical detail we can’t teach you with cute examples!
+Perhaps you remember `chmod` - and maybe have even worked ahead - possibly by checking the `man` page - to overcome this “permission denied”. But wait! There’s a boring technical detail we can’t teach you with cute examples!
 
-Remember earlier when we observed that files can look or be named in misleading ways? Sometimes scripts are ambiguous too. You might be using notation specific to your particular shell. On some systems, the shell may even be able to execute files written in languages other than shell script. To tell your shell explicitly that you want this script to be interpreted in shell language, include `#!` as the first line of your “fortune” file. Use your preferred means to edit the file now. ((Ask the student to use cat or more to confirm?))
+Remember earlier when we observed that files can look or be named in misleading ways? Sometimes scripts are ambiguous too. You might be using notation specific to `bash` and not another type of shell. On some systems, the shell may even be able to execute files written in languages other than shell script.
+
+To tell your shell explicitly that you want this script to be interpreted in shell language, include `#!` as the first line of your “fortune” file. Use your preferred means to edit the file now. ((Ask the student to use cat or more to confirm?))
 
 In hacker lingo, `#` is pronounced “hash” - or sometimes “sharp”, though that’s fallen out of favor - and `!` is “bang”. `#!` is informally read as “shebang” as a result. “#!” has some more details related to it, but for now just remember that if you don’t include it, your scripts may work properly on some systems, but could be mistaken for different languages on others. Like specifying an absolute path, the “#!” leaves things unambiguous.
 
@@ -593,23 +639,23 @@ So if you haven’t already, get in there and make your script executable. Don�
 
 ((To add: testing the script))
 
-Maybe you’re in suspense, or maybe you worked ahead. Do `./fortune`. If things went according to plan, you received a revelation from the `cowsay`er. Only one hurdle remains - why can’t we just write `fortune`?
+Maybe you’re in suspense, or maybe you worked ahead. In either case, do `./fortune`. If things went according to plan, you received a revelation from the `cowsay`er. Only one hurdle remains - why can’t we just write `fortune`?
 
 ### `which`
 
-Again, there’s a command for that. We could have mentioned this with regard to the filesystem, but it’s really more specific to using the shell. `which` tells us where the shell is reading to dispatch a particular command. Try `which fortune`. What you’ll see is an absolute path - from the root directory - to the command you’ll get when you type `fortune`. That’s all that remains between you and unlimited `cowsay`.
+Again, there’s a command for that. `which` tells us where the shell is reading to dispatch a particular command. Try `which fortune`. What you’ll see is an absolute path - from the root directory - to the command you’ll get when you type `fortune`. That’s all that remains between you and unlimited `cowsay`.
 
 ### The Shell Follows the `PATH`
 
 Who decides where the shell looks for commands, or `which`? Unsurprisingly, it’s you.
 
-A lot of the behavior of your shell environment can be customized. In our case, to determine where to dispatch a command, the shell looks at “PATH”. “PATH” is what’s known as an environment variable. An easy way to see what’s in it is `echo $PATH`.
+A lot of the behavior of your shell environment can be customized. In our case, to determine where to dispatch a command, the shell looks at “`PATH`”. “`PATH`” is what’s known as an environment variable. An easy way to see what’s in it is `echo $PATH`.
 
 ((Do we teach environment variables here to export PATH=~/:$PATH?))
 
-Why “\$PATH” and not just “PATH”? The “\$” tells the shell that what follows is a parameter expansion, similar to the history expansion earlier. Also like history expansion, parameter expansions can be used many ways. But specifically when “\$” is followed by a string as we’ve shown above, the expansion is replaced with the value of the variable named by the string.
+Why “`\$PATH`” and not just “`PATH`”? The “`\$`” tells the shell that what follows is a parameter expansion, similar to the history expansion earlier. Also like history expansion, parameter expansions can be used many ways. But specifically when “`\$`” is followed by a string as we’ve shown above, the expansion is replaced with the value of the variable named by the string.
 
-So what’s this in PATH? Perhaps you can identify the pattern - PATH is a series of paths delimited by colons. When attempting to resolve a command that looks like a relative path, the shell looks at the directories in PATH in turn and searches for matching filenames relative to each location.
+So what’s this in “`PATH`”? Perhaps you can identify the pattern - “`PATH`” is a series of paths delimited by colons. When attempting to resolve a command that looks like a relative path, the shell looks at the directories in PATH in turn and searches for matching filenames relative to each location.
 
 ((To add: how to set a variable))
 

@@ -2,12 +2,12 @@
 
 ---
 
-Reordered the beginning of the filesystem section, now adding explanation about absolute vs relative paths.
+Gathered new additions from Google doc.
 
 Added names for items I believe other people are working on. Please don't feel that these have been assigned to you though! They're mostly for my reference to prioritize work. If a question mark is next to your name, it wasn't explicitly clear from my notes that you intended to work on that item, but I think it's related to something that was mentioned in the meeting.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240809 165200 GMT
+last edit 20240809 212100 GMT
 
 ---
 
@@ -29,12 +29,11 @@ Use the credentials and IP address provided on the scenario page to SSH into the
 
 ## Using the Terminal Commands in the UNIX shell
 
-When using your computer (Mac, Linux, Windows), you often need to interact with the operating system, e.g. the file system.
-A shell is a program that allows you to interact with the OS in text mode, also called the command line or CLI.
+When using your computer (Mac, Linux, Windows), you often need to interact with the operating system, e.g. the file system. A shell is a program that allows you to interact with the OS in text mode, also called the command line or CLI.
 
-Graphical user interfaces (GUI) are generally designed to not let the user make a mistake. However, they can sometimes restrict the user beyond that requirement. Text-based interfaces often allow you to make more mistakes, but they give you more freedom.
+Graphical user interfaces (GUI) are generally designed to simplify and expedite user interactions. However, they can sometimes restrict the user beyond that requirement. Text-based interfaces are more complex by comparison, but they give you more freedom.
 
-To get into the guts of your computer and really learn how to control it we will learn how to use the command line through a terminal. Learning to use the command line is your first goal in this adventure.
+To get into the guts of your computer and really to control it we will learn how to use the command line through a terminal.
 
 More reasons why you should you learn the command line:
 
@@ -130,7 +129,7 @@ In this case, “`ls`” is the command you’re invoking, and “`/`” is a pa
 
 - ((Define parameter or can we assume students have CS 101 and have been introduced to the function/parameter convention?))
 
-`ls` doesn’t change anything, so you can look around the filesystem freely without worry.
+`ls` doesn’t change anything, so you can look around the filesystem freely without worry. There will be some paths to which you don’t have permission to see, but `ls` can’t cause anything bad to happen.
 
 - ((Or offer a simplified explanation?))
 - ((Looking around with ls))
@@ -145,8 +144,6 @@ In this case, “`ls`” is the command you’re invoking, and “`/`” is a pa
 - `/bin` also contains binary executables, but if you `ls /bin`, you’ll see there are many more in `/usr/bin` than `/bin`. Why? In different UNIX distributions, user-land binaries may be stored in various places. But by convention, `/bin` contains commands that are always loaded, even in low-resource environments such as single-user (“safe”) mode.
 
 There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware. You won’t need to interact with such areas today. For now remember that they’re system critical and not to be changed casually.
-
-### ((Expansions))
 
 ### ((Autocompletion and Filesystem Navigation))
 
@@ -448,6 +445,8 @@ You will see that it was repeated back to you!
 
 ## (To add: pagers) - Paul S?
 
+((Pagers are a category of commands used to present and navigate the output of other commands, etc. in pages, eg human-readable segments. The process of dividing data into pages is sometimes called pagination.))
+
 ### `less`
 
 The command `less` is used to open larger files, page by page. It allows you more tools to read a file in an organized fashion than you might have just by scrolling through your terminal output.
@@ -456,7 +455,54 @@ The command `less` is used to open larger files, page by page. It allows you mor
 
 ### ((To add: `more`)) - Paul S
 
+The `more` command is used to view the contents of a file in a paginated manner. It allows users to scroll through the file one screen at a time, which is particularly useful for viewing large files. Unlike text editors, `more` is read-only - you cannot edit the file while viewing it.
+
+((We should probably select a limited number of tasks and share them among all filters introduced. The rest can be saving for question variations/difficulty levels or subsequent scenarios. Pipe is appropriate here but should be given a brief introduction before the full explanation of redirection in the next section.))
+
+((Tasks:))
+
+1. Use the more command to view a file, for example, `more /etc/passwd`.
+	- Navigate through the file using the spacebar and enter key.
+2. Open a terminal and use `more` to view a large file, such as a log file.
+	- Use the spacebar to scroll through the content.
+	- Press “`b`” to go back one screen.
+	- Use “`/`” followed by a keyword to search for text within the file.
+	- Try searching for a common word and observe how more highlights it.
+3. Use different options with the more command.
+	- Use `more -d /etc/passwd` to view the file and observe the navigation instructions at the bottom.
+	- Use `more -c /etc/passwd and notice how the screen clears before displaying the next page.
+	- Use `more -s /etc/passwd` to see how multiple blank lines are squeezed into one.
+4. Combine `more` with other commands using pipes.
+	- Use a command that generates a lot of output, such as `ls -lR /`, and pipe it to `more` like this: `ls -lR / | more`.
+	- Navigate through the output using the navigation keys.
+
 ### ((To add: `tail`)) - Paul S
+
+The `tail` command is used to display the last part of a file. By default, it shows the last 10 lines, but you can customize its behavior using various options.
+
+- Custom line count: Use the `-n` option to specify the number of lines to display.
+- Real-time monitoring: With the `-f` option, `tail` can follow a file, displaying new lines as they are added. Run this way `tail` will continue even when it reaches the end of the file, waiting to print additional new lines. Press Ctrl+C to stop monitoring and return to the shell.
+
+((These exercises seem to fall on either side of the challenge level we’re looking for. Default behavior is  a little simple, whereas the more engaging tasks use some options, utilities and filesystem locations that are unexplained.))
+
+((Tasks:))
+
+1. Use the `tail` command to view a file, for example, `tail /var/log/syslog`.
+	- Observe the last 10 lines of the file.
+2. Display a custom number of lines from the end of a file.
+	- Use `tail -n 20 /var/log/syslog` to display the last 20 lines of the file.
+	- Experiment with different numbers to see how the output changes.
+3. Monitor a file in real-time as it updates.
+	- Use `tail -f /var/log/syslog` to follow the log file in real-time.
+	- In another terminal, generate some log activity (e.g., by restarting a service).
+	- Observe how `tail` updates the output as new lines are added to the log file.
+4. Display the last specified number of bytes from a file.
+	- Use `tail -c 100 /var/log/syslog` to display the last 100 bytes of the file.
+	- Experiment with different byte counts to see how the output changes.
+5. Combine tail with other commands using pipes.
+	- Use a command that generates output, such as `dmesg`, and pipe it to tail like this: `dmesg | tail -n 15`.
+	- Observe the last 15 lines of the output.
+	- Experiment with different commands and line counts.
 
 ### ((To add: `nano`/`pico`))
 
@@ -526,7 +572,8 @@ find . filename 2>/dev/null
 
 ## Filters
 
-((To add: explain filters)) - Paul S? Winston?
+Filters are a category of commands that take text input, apply some operation to the text and print the result back out to standard output. Some examples of operations could be sorting, searching, or counting.
+
 
 ### `sort`
 
@@ -551,9 +598,15 @@ Where
 
 ### `uniq`
 
-The `uniq` command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with `sort` (using a pipe). It only prints the first instance of the line with duplicates, and does not print any of the duplicates after the first instance. The syntax of the `uniq` command, used with the `sort` command, would look like this: `sort [file] | uniq`
+The `uniq` command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with `sort` (using a pipe). It only prints the first instance of a line, and does not print repetitions of that line that follow after the first instance.
+
+`uniq` doesn’t guarantee to remove all repetitions - just those that follow one another. For that reason, you’ll usually see it used in conjunction with `sort`. The syntax of the `uniq` command, used with `sort`, would look like this: `sort [file] | uniq`.
 
 ((To add: use uniq to remove redundant entries from an especially verbose command, or a prepared data file)) - Winston
+
+((Tasks:))
+
+How many unique combinations of source and destination IP addresses are there in the file ((make static file))?
 
 ### `grep`
 

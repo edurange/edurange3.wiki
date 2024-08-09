@@ -83,7 +83,7 @@ TASK: Open the man page for `mv`. Can you give a brief description of what the c
 UNIX folders and files are arranged in a tree structure, where the root node is the beginning of a path to any file in the entire file system. The root node is written as the slash “`/`”. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
 
 ```mermaid
-diagram TD
+flowchart TD
     A["/"] --> B(/bin)
     A --> C(/home)
     C --> C1(/home/user1)

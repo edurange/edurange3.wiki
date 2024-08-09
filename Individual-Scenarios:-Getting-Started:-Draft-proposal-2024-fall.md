@@ -2,12 +2,12 @@
 
 ---
 
-More reordering, added apropos, touch and some other missing copy.
+Reordered the beginning of the filesystem section, now adding explanation about absolute vs relative paths.
 
 Added names for items I believe other people are working on. Please don't feel that these have been assigned to you though! They're mostly for my reference to prioritize work. If a question mark is next to your name, it wasn't explicitly clear from my notes that you intended to work on that item, but I think it's related to something that was mentioned in the meeting.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240807 192600 GMT
+last edit 20240809 165200 GMT
 
 ---
 
@@ -81,7 +81,7 @@ TASK: Open the man page for `mv`. Can you give a brief description of what the c
 
 ### Hierarchy
 
-UNIX folders and files are arranged a tree structure, where the root node is the beginning of a path to any file in the entire file system. The root node is typed as the slash `/`. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
+UNIX folders and files are arranged in a tree structure, where the root node is the beginning of a path to any file in the entire file system. The root node is written as the slash “`/`”. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
 
 ```mermaid
 flowchart TD
@@ -90,7 +90,7 @@ flowchart TD
     C --> C1(/home/user1)
     C --> C2(/home/user2)
     C --> CElipsis(...)
-    C --> CHomeDir("~ (aka you!)")
+    C --> CHomeDir("~ [aka you!]")
     A --> D(/usr)
     D --> D1(/usr/bin)
     D --> DElipsis(...)
@@ -99,7 +99,40 @@ flowchart TD
 
 ### ((Move ls to support exploring the filesystem?))
 
-- ((Offer a simplified explanation?))
+Due to its tree structure, the locations of files stored in a filesystem are called paths. A path can refer to both a file or a directory.
+
+When logging in, your shell session starts in a directory designated specifically to your account on that system. This is called your home directory.
+
+You can look around the filesystem by typing:
+
+```sh
+ls
+```
+
+and hitting enter. You should see something like this:
+
+```sh
+> ls
+[example output]
+```
+
+These are the contents of your home directory. `ls` shows where the shell session is currently located within the filesystem, also called the “current working directory”.
+
+`ls` can display other parts of the filesystem as well.
+
+Try:
+
+```sh
+ls /
+```
+
+In this case, “`ls`” is the command you’re invoking, and “`/`” is a path. The path is a parameter that’s provided to the command when the shell invokes it. `ls /` shows the contents of the root directory.
+
+- ((Define parameter or can we assume students have CS 101 and have been introduced to the function/parameter convention?))
+
+`ls` doesn’t change anything, so you can look around the filesystem freely without worry.
+
+- ((Or offer a simplified explanation?))
 - ((Looking around with ls))
 - ((., .., ~ and /))
 	- ((Relate ., .. and ~ to the vocabulary of expansions/substitutions))
@@ -111,26 +144,42 @@ flowchart TD
 - `/usr/bin` is where the binary executables in `/usr` are stored specifically.
 - `/bin` also contains binary executables, but if you `ls /bin`, you’ll see there are many more in `/usr/bin` than `/bin`. Why? In different UNIX distributions, user-land binaries may be stored in various places. But by convention, `/bin` contains commands that are always loaded, even in low-resource environments such as single-user (“safe”) mode.
 
-There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware. You won’t need to interact with these areas for this lesson. For now be aware that they’re system critical and not to be changed casually.
+There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware. You won’t need to interact with such areas today. For now remember that they’re system critical and not to be changed casually.
+
+### ((Expansions))
 
 ### ((Autocompletion and Filesystem Navigation))
 
+- ((Move this up further?))
 - ((Explain ~; also . and ..?))
 - ((These topics give some context to the “root” ambiguity below, as well as the case sensitivity discussion, if we choose to keep those))
 
+
+## Technical Points
+
+UNIX is a powerful tool and as a result it has some technical details that may not be intuitive at all times. You won’t be tested on the following points, but they may help you understand subsequent exercises.
+
+### ((To add: tilde expansion))
+
+You can use “`~`” at the beginning of a path to name a location relative to your home directory. You can also use “`~[user]`” to refer to the home directory of another `user`. Are these relative or absolute paths?
+
+Technically a string beginning with “`~`” isn’t a path at all. Before being interpreted as a path, the shell replaces the “`~`” with the absolute path to the relevant home directory, at which point the whole string becomes an absolute path.
+
+This process is called tilde expansion and it’s one of many input processing steps that the shell performs behind the scenes. We’ll introduce a few other expansions later on.
+
+### Case Sensitivity
+
+Case sensitivity means that lower case characters are considered different than their upper case equivalents. Most, but not all, UNIX systems have case-sensitive file systems. If you search for a file called `hiya.docx`, it would not be the same as finding a file, `hiyA.docX`.
+
 ### root Has More Than One Meaning
 
-In a UNIX system, control over the root node is protected by restricting it to a single user. Early systems engineers chose to call this user `root`, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called administrator by default, but its purpose is similar.)
+In a UNIX system, control over the root node is protected by restricting it to a single user. Early systems engineers chose to call this user “`root`”, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called administrator by default, but its purpose is similar.)
 
 With both the root user and root node being important vocabulary for system administration, you'll come across ambiguities sometimes. The root (node), signified by just `/`, is the beginning of all the system's files. But if you were to log in as (the) root (user), your home directory - where you can save files - would be the *folder* `/root`, not the *root node*, `/`. The `/root` folder is not to be confused with the `/`, the beginning of the path to all the files.
 
 ### About root Privleges and Security
 
 A root user is someone who has access to everything on the computer. They could even delete everything on the computer. When setting up your own systems, be aware of how the root user and privileges are configured and controlled. Some systems might not ask to set up credentials initially, leaving the root password set to a default value after install. You won’t be using protected parts of the system in this exercise, but there are many security exploits related to them that you’ll likely encounter in the future.
-
-## Case Sensitivity
-
-Case sensitivity means that lower case characters are considered different than their upper case equivalents. Most, but not all, UNIX systems have case-sensitive file systems. If you search for a file called `hiya.docx`, it would not be the same as finding a file, `hiyA.docX`.
 
 ## Commands
 
@@ -155,7 +204,7 @@ The second command sends you to the root user's home directory, but notice that 
 
 The third command sends you to the default location, your home directory, because no path was specified with the command.
 
-The fourth command sends you backwards (up) a level. Why does it do that? `..`, pronounced "dot-dot", is a special shorthand meaning the parent of the directory at that point on the path. Similarly, `.` means the current directory. (Why would you need that? A full explanation would take too long at this point, but suffice to say that the `.` helps you specify a file that's in your current directory in cases where it would be ambiguous otherwise.)
+The fourth command sends you backwards (up) a level. Why does it do that? “`..`”, pronounced "dot-dot", is a special shorthand meaning the parent of the directory at that point on the path. Similarly, “`.`” means the current directory. (Why would you need that? A full explanation would take too long at this point, but suffice to say that the “`.`” helps you specify a file that's in your current directory in cases where it would be ambiguous otherwise.)
 
 TASK: `cd` to `/bin` then `cd` back to your home directory.
 

@@ -84,6 +84,7 @@ UNIX folders and files are arranged in a tree structure, where the root node is 
 
 ```mermaid
 flowchart TD
+    direction UD
     A["/"] --> B(/bin)
     A --> C(/home)
     C --> C1(/home/user1)

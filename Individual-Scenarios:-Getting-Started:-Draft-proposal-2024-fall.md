@@ -84,17 +84,16 @@ UNIX folders and files are arranged in a tree structure, where the root node is 
 
 ```mermaid
 flowchart TD
-    A["/"] --> [B, C, D, E]
-    B(/bin)
-    C(/home)
-    D(/usr)
-    E(...)
+    A["/"] --> B(/bin)
+    A --> C(/home)
     C --> C1(/home/user1)
     C --> C2(/home/user2)
     C --> CElipsis(...)
     C --> CHomeDir("~ [aka you!]")
+    A --> D(/usr)
     D --> D1(/usr/bin)
     D --> DElipsis(...)
+    A --> E(...)
 ```
 
 ### ((Move ls to support exploring the filesystem?))

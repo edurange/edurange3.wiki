@@ -2,12 +2,12 @@
 
 ---
 
-Inserted more new additions, some edit touches.
+Removed some missed edit marks, filled in more new content.
 
 Added names for items I believe other people are working on. Please don't feel that these have been assigned to you though! They're mostly for my reference to prioritize work. If a question mark is next to your name, it wasn't explicitly clear from my notes that you intended to work on that item, but I think it's related to something that was mentioned in the meeting.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240812 170900 GMT
+last edit 20240812 215600 GMT
 
 ---
 
@@ -17,11 +17,13 @@ last edit 20240812 170900 GMT
 
 # 0 Preamble
 
-## Welcome to Cybersec
+## Welcome to eduRange
 
 ### Your Briefing
 
-Congratulations and welcome to CyberSec. As an intern you will need to complete this training on how to use the command line. You may need to strengthen your command line skills before you can complete the other parts of your training. Remember, this world is being controlled by malicious influences and we must learn to protect ourselves from their invasive attacks. We must protect our data. This is why you are here; to protect yourself, your organization and your community. This is the beginning - it all starts here, with a terminal command prompt.
+Congratulations and welcome to eduRange. You may need to strengthen your command line skills before you can complete the other parts of your training. Malicious influences are a reality in this world and we must learn to protect ourselves from the possibility of invasive attacks. We must protect our data. We must understand the fundamentals of our systems to steward them into the future. This is why you are here; to protect yourself, your coworkers, and your community.
+
+((Security is a narrow framing. Could be improved by speaking to the role of security in the context of workplaces/applications - why is it important to the rest of a company/organization? What exists outside the world of security nodes attacking one another?))
 
 ### How to Connect
 
@@ -31,36 +33,27 @@ Use the credentials and IP address provided on the scenario page to SSH into the
 
 When using your computer (Mac, Linux, Windows), you often need to interact with the operating system, e.g. the file system. A shell is a program that allows you to interact with the OS in text mode, also called the command line or CLI.
 
-Graphical user interfaces (GUI) are generally designed to simplify and expedite user interactions. However, they can sometimes restrict the user beyond that requirement. Text-based interfaces are more complex by comparison, but they give you more freedom.
+Graphical user interfaces (GUI) are generally designed to simplify and expedite user interactions. However, they can sometimes restrict the user beyond that requirement. Text-based interfaces are more complex by comparison, but they allow more freedom.
 
 To get into the guts of your computer and really to control it we will learn how to use the command line through a terminal.
 
-More reasons why you should you learn the command line:
+# 1 `man` and System Documentation
 
-- You gain greater control over the system (computer) because you have more options.
-- You can script repetitive tasks. A GUI interface just doesn't have the option to loop.
-- Just like keyboard shortcuts in a GUI, the command line is quick to use. Anything from starting a program to searching for files is faster and easier through the command line once you are comfortable with it.
-- Creating scripts and having logical control structures like loops provide all the tools you need to create new programs and commands. This isn't just a convenience feature - it allows you handle tasks simultaneously and automatically so that you can concentrate on the big picture.
-- In a GUI, the computer sorts information into windows, menus, buttons, etc. - to make it easier for a human operator to perform certain workflows. The command line takes a much simpler approach - to make it more flexible for a programmer to design new workflows. While there are many commands that do many things, on the command line, everything is controlled and reported by text.
-- Stable design: sometimes it is the only interface you have. The command line has been a part of computing for a long time. It is ubiquitous, even if it is often invisible to the end user. Because so many systems depend on it, it is stable, reliable, fast and lightweight. So lightweight, in fact, that you might be surprised at how many devices you can talk to through the command line. As cybersecurity specialist, it will be an important tool - sometimes the only tool you have.
+## `man` Pages
 
-In summation, it allows you to work faster than a GUI, provides built-in automation, and you'll find it on almost any system.
+“*`man` pages*" is short for “**man**ual” pages. These are text documents with lots of information on things installed on your system. “`man`” is a command for reading the `man` pages. Remember the command we did for listing our files, `ls`? Let's find that `man` page.
 
-# 1 man 
+To exit `man`, just type `q`.
 
-## Man Pages
+Open the ‘man’ page for `mv`. Can you give a brief description of what the command `mv` does?
 
-"Man pages" is short for manual pages. These are text documents with lots of information on commands. Remember the command we did for listing our files, `ls`? Let's find that man page.
-
-### `q`
-
-When in a man page and you need to get out, just type `q`.
-TASK: Open the man page for `mv`. Can you give a brief description of what the command `mv` does?
+((I believe this was a “copy the text” task))
 
 ((Original question 3))
 
 ## `apropos`
 
+>> 
 >     /ˌaprəˈpō/
 >     • adverb; adjective; noun:
 >       1. “To the purpose; fitly, opportunely.”
@@ -68,21 +61,21 @@ TASK: Open the man page for `mv`. Can you give a brief description of what the c
 >     ...
 – “Apropos”, *‌Oxford English Dictionary*, Oxford University Press, 2024
 
-`apropos` searches all `man` pages for text. It’s useful when you aren’t sure what commands are relevant to the thing you’re looking for, or can’t remember the proper spelling.
+“`apropos`” searches all `man` pages for text. It’s useful when you aren’t sure what commands are relevant to the term you’re looking for, or can’t remember the proper spelling.
 
-`apropos` is often a wrapper for `man -k`. If a system lacks `apropos`, it may still support `man -k`.
+`apropos` is often a wrapper for `man -k`. If a system lacks `apropos`, it may still have `man -k`.
 
 `man` pages contain information about many topics, not just shell commands. `apropos` or `man -k` will return information on all `man` contents. To constrain `apropos` to just shell commands, use the option “`-s1`”. “`s`” is short for “**s**ection”. Pages on commands are contained in section one of `man`. You won’t need to refer to any other sections for this scenario.
 
 ((To add: use apropos to find the appropriate man page without knowing the exact name of the command in question - ls maybe?))
 
-# 2 Filesystem, ls, cd, pwd, find
+# 2 The Filesystem and Navigation
 
-## The UNIX Filesystem
+## UNIX Filesystems
 
 ### Hierarchy
 
-UNIX folders and files are arranged in a tree structure, where the root node is the beginning of a path to any file in the entire file system. The root node is written as the slash “`/`”. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
+UNIX folders and files are arranged in a tree structure, where the root “node” is the beginning of a path to any file in the entire file system. The root node (or root directory) of the filesystem is written with the slash character “`/`”. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
 
 ```mermaid
 flowchart TD
@@ -98,11 +91,11 @@ flowchart TD
     A --> E(...)
 ```
 
-### ((Move ls to support exploring the filesystem?))
+### Exploring the Filesystem With `ls`
 
-Due to its tree structure, the locations of files stored in a filesystem are called paths. A path can refer to both a file or a directory.
+Due to its tree structure, the locations of files stored in a filesystem are called paths. A “path” can refer to both a file or a directory.
 
-When logging in, your shell session starts in a directory designated specifically to your account on that system. This is called your home directory.
+When logging in, your shell session starts in a directory designated specifically to your account on that system. This directory that belongs just to you is called your “home directory”.
 
 You can look around the filesystem by typing:
 
@@ -119,7 +112,7 @@ and hitting enter. You should see something like this:
 
 These are the contents of your home directory. `ls` shows where the shell session is currently located within the filesystem, also called the “current working directory”.
 
-`ls` can display other parts of the filesystem as well.
+`ls` is short for “**l**i**s**t” (files) and can display other parts of the filesystem as well.
 
 Try:
 
@@ -133,50 +126,100 @@ In this case, “`ls`” is the command you’re invoking, and “`/`” is a pa
 
 `ls` doesn’t change anything, so you can look around the filesystem freely without worry. There will be some paths to which you don’t have permission to see, but `ls` can’t cause anything bad to happen.
 
-- ((Or offer a simplified explanation?))
-- ((Looking around with ls))
 - ((., .., ~ and /))
 	- ((Relate ., .. and ~ to the vocabulary of expansions/substitutions))
 
 ### Naming Conventions
 
-- `/home` contains the home directories for all users (other than root)
-- `/usr` contains common data for resources provided to all (particularly unprivileged) users, such as libraries and the files that `man` use to deliver documentation. Many commands are stored here as well.
-- `/usr/bin` is where the binary executables in `/usr` are stored specifically.
+- `/`, as mentioned earlier, might be called just “root” or more specifically the “*root node*” or “*root directory*”
+- `/home` contains the “***home***” directories for all users (other than root)
+- `/usr` contains common data for resources provided to all (particularly unprivileged) “***user**s*”, such as libraries and the files that `man` use to deliver documentation. Many commands are stored here as well.
+- `/usr/bin` is where the “***bin**ary*” executables in `/usr` are stored specifically.
 - `/bin` also contains binary executables, but if you `ls /bin`, you’ll see there are many more in `/usr/bin` than `/bin`. Why? In different UNIX distributions, user-land binaries may be stored in various places. But by convention, `/bin` contains commands that are always loaded, even in low-resource environments such as single-user (“safe”) mode.
 
 There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware. You won’t need to interact with such areas today. For now remember that they’re system critical and not to be changed casually.
 
-### ((Autocompletion and Filesystem Navigation))
+### Navigation: Long and Complicated Paths
 
-- ((Move this up further?))
-- ((Explain ~; also . and ..?))
+Typing paths can be cumbersome. Most shells provide shortcuts to help.
+
+A “`.`” (“*dot*”) indicates your “current working directory”. We’ll introduce how to move around the filesystem shortly. For now your current working directory will be the same as your home directory like we talked about earlier; that’s where you start when logging in. If the current working directory is “`/foo/bar`” then “`./baz`” will become “`/foo/bar/baz`” when the shell interprets it.
+
+“`..`” (“*dot-dot*”) then is the parent directory of the current working directory. If the current working directory is “`/foo/bar`” then “`./baz`” will become “`/foo/baz`” when the shell interprets it. “`/..`” is one exception - `/` is the parent of all nodes, so “`/..`” is interpreted as just “`/`”.
+
+`.` and `..` only have these meanings when they are used as directory names by themselves:
+
+- “`/..foo`” means *“the file or directory called* ‘`..foo`’ *in our current location”*.
+- “`../foo`” means *“the file or directory called* ‘`foo`’ *in the parent directory of our current location.*”
+
+Another shortcut is “`~`” (“tilde”). Used by itself, `~` is interpreted as the path to your home directory (admittedly not that useful until you move out of your home directory). Unlike `.` and `..`, `~` has another special meaning - “`~foo`” instead means the path to the home directory of user `foo`. It only has this special meaning at the beginning of a file name; `f~oo` or `foo~` would work like any other string in a path.
+
+((Need a file structure that’s obnoxious to type to demonstrate tab completion))
+
+- ((Move this up further? Or is it easier to explain once we also have cd/pwd available?))
 - ((These topics give some context to the “root” ambiguity below, as well as the case sensitivity discussion, if we choose to keep those))
 
+### Tab Completion
+
+The shell also has an auto-completion feature. Modern auto-correct algorithms share common ancestors with shell “tab completion”.
+
+((Discuss typo correction functions of bash?))
+
+You can hit tab to complete a path on the command line. If the path you’ve typed is ambiguous and there’s more than one possible completion, the shell will prompt you with a list of possibilities. If there are a lot of possibilities (on the order of hundreds) the shell may warn you that it’s about to print a big list. You can to your command input to narrow the available choices.
+
+Tab completion even works for other commands on many shells. Behavior varies according to the command and what parameters have been provided. If the shell doesn’t have a policy for a particular command it will fall back to trying to find paths for tab completion.
 
 ## Technical Points
 
 UNIX is a powerful tool and as a result it has some technical details that may not be intuitive at all times. You won’t be tested on the following points, but they may help you understand subsequent exercises.
 
-### ((To add: tilde expansion))
+### Absolute vs. Relative Paths
 
-You can use “`~`” at the beginning of a path to name a location relative to your home directory. You can also use “`~[user]`” to refer to the home directory of another `user`. Are these relative or absolute paths?
+If you looked at `ls /`, `ls /bin`, etc. earlier, these paths specified the root directory “`/`” or paths starting at `/`.
+
+When you write `ls foo`, however, “`foo`” specifies a directory (or file) in your current working directory.
+
+We call paths that start at the root directory `/` “absolute” paths. If the path does not begin with the root directory, it’s called a “relative” path. They’re mutually exclusive.
+
+### Expansions
+
+You can use “`~`” at the beginning of a path to name a location relative to your home directory. You can also use “`~[foo]`” to refer to the home directory of another user “`foo`”. Are these relative or absolute paths?
+
+In practice, they’re absolute paths, even though they don’t *literally* begin with “`/`”.
 
 Technically a string beginning with “`~`” isn’t a path at all. Before being interpreted as a path, the shell replaces the “`~`” with the absolute path to the relevant home directory, at which point the whole string becomes an absolute path.
 
-This process is called tilde expansion and it’s one of many input processing steps that the shell performs behind the scenes. We’ll introduce a few other expansions later on.
+As an aside, this process is called “tilde expansion” and it’s one of many input processing steps that the shell performs behind the scenes. `.` and `..` are interpreted as a part of “filename expansion”. We’ll introduce a few other expansions later on.
+
+((Ask questions about ambiguous cases? EG ../foo is absolute but foo/.. is relative - can students apply the definition?))
 
 ### Case Sensitivity
 
-Case sensitivity means that lower case characters are considered different than their upper case equivalents. Most, but not all, UNIX systems have case-sensitive file systems. If you search for a file called `hiya.docx`, it would not be the same as finding a file, `hiyA.docX`.
+Case sensitivity means that lower case characters are considered different than their upper case equivalents. If you name a file “`foo.txt`” it would not be the same as ones named “`Foo.txt`” or “`foo.TXT`”. If a path is capitalized incorrectly, it will not work even if what you’re looking for is there with different capitalization.
+
+Paths are case sensitive because it is actually the “filesystem” - the format that defines how files are stored on disk - that specifies case sensitivity. Other parts of commands may or may not be case sensitive. Commands themselves are not. Command parameters that are not paths may or may not be. Flags or single-character options often are. Be mindful of capitalization when reading definitions and examples in `man` pages.
+
+Most UNIX systems are case sensitive, though they can be optionally configured to be case insensitive. Systems in eduRange exercises are case sensitive.
+
+### Whitespace
+
+Whitespace like space characters are allowed in filenames. They have double meaning in shell commands though, because they are used to separate the command and its parameters.
+
+When a filename or other parts of a path have literal spaces in them, you will need to precede each space character with a backslash “`\`”, also known as the *escape character*. `\` tells the shell to interpret the following character as a literal that’s part of the current input parameter rather than reading it as a delimiter between parameters. The alternative is to put the entire parameter in quotes, which also has the effect of telling the shell to read it all as a single parameter.
+
+If you create a file with spaces in its name, then use tab completion to refer to it, you’ll see that the shell inserts escapes before the spaces automatically.
 
 ### root Has More Than One Meaning
 
-In a UNIX system, control over the root node is protected by restricting it to a single user. Early systems engineers chose to call this user “`root`”, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called administrator by default, but its purpose is similar.)
+In a UNIX system, control over the root directory (or root “node”) is protected by restricting it to a single user. Early systems engineers chose to call this user “`root`”, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called “`administrator`” by default, but its role is similar.)
 
-With both the root user and root node being important vocabulary for system administration, you'll come across ambiguities sometimes. The root (node), signified by just `/`, is the beginning of all the system's files. But if you were to log in as (the) root (user), your home directory - where you can save files - would be the *folder* `/root`, not the *root node*, `/`. The `/root` folder is not to be confused with the `/`, the beginning of the path to all the files.
+With both the root user and root node being important vocabulary for system administration, you'll come across ambiguities sometimes. The root (node), signified by just “`/`”, is the beginning of all the system's files. But if you were to log in as (the) root (user), your home directory - where you can save files - would be the *folder* “`/root`”, not the *root node*, “`/`”.
 
-### About root Privleges and Security
+`root`’s home directory “`/root`” is not to be confused with the formal *root directory* “`/`”, the beginning of the path to all the files, even though they both might be read as “root directory” aloud.
+
+It’s considerate to your coworkers to call “`/root`” “*slash-`root`*” or something like “*`root`’s home*”. Reserve “*`root`*” to refer to the path “`/`” or the user “`root`” exclusively, specifying whether you mean a path or user when it isn’t obvious. This is generally how you can expect the terms to be used.
+
+### About root Privileges and Security
 
 A root user is someone who has access to everything on the computer. They could even delete everything on the computer. When setting up your own systems, be aware of how the root user and privileges are configured and controlled. Some systems might not ask to set up credentials initially, leaving the root password set to a default value after install. You won’t be using protected parts of the system in this exercise, but there are many security exploits related to them that you’ll likely encounter in the future.
 
@@ -186,7 +229,7 @@ What is a shell command? Commands are executable programs that you can call from
 
 ### `cd`
 
-`cd` stands for "change directory", meaning to navigate to a new folder.
+`cd` stands for "*c*hange *d*irectory", meaning to navigate to a new folder.
 
 Type each of the following, one at a time, hitting enter after each:
 
@@ -203,15 +246,15 @@ The second command sends you to the root user's home directory, but notice that 
 
 The third command sends you to the default location, your home directory, because no path was specified with the command.
 
-The fourth command sends you backwards (up) a level. Why does it do that? “`..`”, pronounced "dot-dot", is a special shorthand meaning the parent of the directory at that point on the path. Similarly, “`.`” means the current directory. (Why would you need that? A full explanation would take too long at this point, but suffice to say that the “`.`” helps you specify a file that's in your current directory in cases where it would be ambiguous otherwise.)
+The fourth command sends you backwards (up) a level (remember the `..` above).
 
 TASK: `cd` to `/bin` then `cd` back to your home directory.
 
 ((To add: validate understanding of ., .. and /; verify that students can differentiate))
 
-### `ls` and file access control
+### `ls` and File Access Control
 
-`ls` "lists" files and directories.
+As mentioned before, `ls` “*l*i*s*ts" files and directories.
 
 Type:
 
@@ -235,12 +278,16 @@ Then hit enter.
 
 That's a lot of info! What you see are all the files and directories in the directory (folder) where you are currently working.
 
-- The first column is a string of characters indicating the type of file followed by its permissions. A `–` at the beginning means a regular file. `d` is a directory (folder). `l` is a link. The rest of the string is either `-` or `r`, `w`, and `x`. `r` here stands for "read", `w` for "write" and `x` for "execute". `-` in the position of one of the letters means that type of permission is denied. Permissions can be set based for the user owning the file, users in the group owning the file, or all other users, and so the permission string repeats each `rwx` three times. (Even more can be done with permissions, but those details are not displayed by `ls`.)
+- The first column is a string of characters indicating the type of file followed by its permissions.
+	- A `–` at the beginning means a regular file. `d` is a directory (folder). `l` is a link. The rest of the string is either `-` or `r`, `w`, and `x`.
+	- `r` here stands for "read", `w` for "write" and `x` for "execute". `-` in the position of one of the letters means that type of permission is denied.
+	- Permissions can be set based for the user owning the file, users in the group owning the file, or all other users, and so the permission string repeats each `rwx` position three times.
+	- Even more can be done with permissions, but those details are not displayed by `ls`. We’ll discuss what permissions mean and how to control them below.
 - The second column is the number of links or sub-directories in the directory, if this file is a directory. (In UNIX, we tend to think of all things as files; even directories are just a special type of file.)
 - The third column is the user that owns the folder/file.
 - The fourth is the group that owns the folder/file.
 - The fifth is the size of the folder/file.
-- The sixth is the date and time it was last edited (or `touch`ed).
+- The sixth is the date and time it was last edited.
 - And finally, the file name in the seventh column, on the far right.
 
 Type:
@@ -251,22 +298,33 @@ man ls
 
 and hit enter.
 
-Let's learn what `-l` and `-a` mean.
+When we wrote `ls -la`, “`-la`” was a collection of *options*, sometimes also called “flags”. Options are prefixed by a hyphen “`-`” and are used to instruct a command to provide extra or alternative behavior. Options are specified by a single letter and are usually case sensitive. Options like this can be combined without spaces, as with the “`-la`” we used.
+
+((This runs on but seems worth mentioning... somewhere in eduRange))
+
+Some commands support an extended format for option names, called long options. These are prefixed with “`--`” instead and the name of the flag can be of arbitrary length. Because they vary in length, they can’t be combined into a single string like “short” options.
+
+Let's learn what “`l`” and “`a`” mean.
 
 ### Find "-l"
 
-To search inside a man page, you can use `/`; type `/-l` and hit enter. You should see the page move to the first occurrence of `-l` found and that `-l` is highlighted. You can jump to the next matching result by hitting `n` (which stands for "next"). Press `n` until you see `-l` highlighted at the beginning of the line; this is where the option is defined and will be above the line for `-L`. The "long" listing option shows results with details in columns as seen in the earlier exercise.
+To search inside a `man` page, you can use “`/`”; type `/-l` and hit enter. You should see the page move to the first occurrence of `-l` found and that `-l` is highlighted. You can jump to the next matching result by hitting “`n`” (which stands for “**n**ext").
+
+Press `n` until you see `-l` highlighted at the beginning of the line; this is where the option is defined and will be above the line for `-L`. The “**l**ong" listing option shows results with details in columns as seen in the earlier exercise.
+
 If you don't see it highlighted, you may have typed something by mistake, or your console colors may not be set up properly. Try retyping `/-l`.
 
 ### Find "-a"
 
-Type `/-a` and hit enter. Hit `n` till you can't go any further. Now hit `b` (which stands for "back") until you find the entry for `-a` which is above `-A`. The explanation on the man page might be a little terse. Remember when we mentioned that files can be hidden? By default, `ls` ignores file names that start with `.`. The "all" option specifies that files that start with `.` like `.bashrc` (which are typically hidden) should be displayed.
+Type `/-a` and hit enter. Hit `n` till you can't go any further. Now hit `b` (which stands for “**b**ack") until you find the entry for `-a` which is above `-A`. The explanation on the man page might be a little terse. Remember when we mentioned that files can be hidden? By default, `ls` ignores file names that start with `.`. The “**a**ll" option specifies that files that start with `.` like `.bashrc` (which are typically hidden) should be displayed.
+
+((Create a hidden file to point to here))
 
 ((To add: search man pages for a sorting option))
 
-#### globbing with `ls`
+#### Globbing With `ls`
 
-If there are a lot of files in a directory, it can be useful to restrict what `ls` looks at to a subset that match a pattern. This is called globbing. For example, if you are only interested in files with the extension `.jpg`, you can use:
+If there are a lot of files in a directory, it can be useful to restrict what `ls` looks at to a subset of those files. The shell allows you to do that with paths that describe a pattern. This is called “globbing”. For example, if you are only interested in files with the extension `.jpg`, you can use:
 
 ```sh
 ls *.jpg
@@ -274,17 +332,13 @@ ls *.jpg
 
 This will be discussed in detail below.
 
+((To add: basic glob syntax?))
+
 ((To add: use ls to find a file meeting several qualities, eg find a hidden file larger than 1KB))
-
-### Tip: command and file name completion
-
-If you are typing a long filename or path, you can hit tab, and the shell will try to complete it. If the completion is not unique, the shell will only complete to the point of ambiguity. And unlike auto-correct, tab completion only happens when you ask for it.
-
-A note on filenames: Using spaces in a filename does not play well with the shell because the shell will try to interpret space-separated strings as separate names or command parameters. There are various solutions to handle this, including tab completion, but it is better not to create the problem in the first place.
 
 ### `pwd`
 
-`pwd` stands for "print working directory" - it will tell you where you are within the filesystem.
+`pwd` stands for "**p**rint **w**orking **d**irectory" - it will tell you where you are within the filesystem.
 
 Now type:
 
@@ -292,41 +346,51 @@ Now type:
 pwd
 ```
 
-You should see something similar to `/home/user` where “`user`” is your username. To learn more type `man pwd`. (Remember, type `q` to exit when you're done with `man`.)
+You should see something similar to `/home/foo` where “`foo`” is your username. To learn more type `man pwd`. (Remember, type `q` to exit when you're done with `man`.)
 
-TASK: `cd` into your home directory and then type `ls` and you will see a directory called `follow_Me`. Travel as deep as that folder will go. When you get to the end there is a file whose name is a randomized number. Find that.
+((To add: new file navigation task))
 
 ### `mv`
 
-`mv` is used to move a file from one location to another, or to rename a file. Type `man mv` to learn more.
+`mv` is used to “**m**o**v**e” a file from one location to another, or to rename a file. Type `man mv` to learn more.
 
 You can use `mv` to move the filename and not just the directory it’s in, so there is no separate command to “rename” a file - renaming is the same as `mv`ing it from one name to another in the same directory.
 
 ### `cp`
 
-`cp` is used to copy a file to a new location. Type `man cp` to learn more.
+`cp` is used to “**c**o**p**y” a file to a new location. Type `man cp` to learn more.
 
-### ((To add: mkdir)) - Taylor
+### `mkdir`
+
+`mkdir` is short for “**m**a**k**e **dir**ectory” and does just what you’d think. Type `man mkdir` to learn more.
 
 ### ((To add: basics of chmod, an example of toggling read or write access on one’s own files)) - Taylor
 
 ### `sudo`
 
-Access to some commands and files may need to be restricted, but as we said logging in as root gives the user permissions to do anything. The way to manage this safely is with sudo (which stands for "superuser do"). This gives unprivileged users access to privileged commands. The use of `sudo` is usually restricted to a small number of users referred to as superusers.
+Access to some commands and files may need to be restricted, but as we said logging in as root gives the user permissions to do anything. The way to manage this safely is with “`sudo`” (which stands for “**s**ubstitute **u**ser **do**”.
+
+`sudo` can be used to run commands as any other user, but in practice it’s mostly useful for accessing privileged commands. The use of `sudo` is usually restricted to a small number of users referred to as “superusers”.
+
+You may also see the related command `su`, which changes the user identity and privileges of the current shell, whereas `sudo` runs the commands given as input and then returns to the normal shell environment.
 
 ## File Types
 
-Not all files appear as they really are. Just because you see a file named `imanimage.png` does not mean that there is PNG image data inside. It could be a text file, or even contain harmful executable code! File extensions are a convention for keeping things organized - not an enforced rule or a promise about what the file actually is. Whoever creates the file chooses its name and extension, however they like. So, how can you get more information on what a file actually contains? One way is with the `file` command!
+Not all files appear as they really are. Just because you see a file named `foo.png` does not mean that there is PNG image data inside. It could be a text file, or even contain harmful executable code! File extensions are a convention for keeping things organized - not an enforced rule or a promise about what the file actually is. Whoever creates the file chooses its name and extension, however they like. So, how can you get more information on what a file actually contains? One way is with the `file` command!
 
 ### `file`
 
-To find out what a file really is regardless of its extension, you could examine the bytes, but `file` can often do this for us automatically. Check out the man page using `man file`. What type of options are there with `file`? Now let's test it. Type `q` to get out of the man page.
+To find out what a file really is regardless of its extension, you could examine the bytes, but `file` can often do this for us automatically. Check out the man page using `man file`. What type of options are there for `file`? Now let's test it. Type `q` to get out of the man page.
 
 There are two files in a directory called `toLearn`, under your home directory. One is called `cat.jpg` and the other is `dog.jpg`.
 
 Both look like JPEG images, right? But if you type in `ls -l` you will notice that one is a lot larger in size than the other. One is about 25,000 bytes whereas the other is only about 20. Let's see what is really going on.
 
-Type:```sh\nfile dog.jpg\n```
+Type:
+
+```sh
+file dog.jpg
+```
 
 You'll see something like:
 
@@ -596,7 +660,7 @@ find . filename 2>/dev/null
 
 There’s a little magic going on here. The “`2`” is short for `STDERR`. Like `STDIN` and `STDOUT`, `STDERR` is a sort of file that the shell and shell commands use to communicate text. Normally `STDERR` prints to the same place as `STDOUT`, but we’re sending it some place else so we don’t see it on `STDOUT` here. Why “`2`” instead of `STDERR`? You won’t need the details for this lesson, but it’s called a “file descriptor” and discussion can be found in `man bash` and related `man` pages.
 
-Similarly you won’t need to know much about the contents of `/dev` here, but for the curious, `/dev/null` is a special file that is always empty. It never changes, never stores data written to it, and contains only the end-of-file character when read. Unlike an invalid path, reading and writing to `/dev/null` always succeeds, so it’s used as a shortcut when you a path is required to call some operation but you don’t need the results and would discard them anyways.
+Similarly you won’t need to know much about the contents of `/dev` here, but for the curious, `/dev/null` is a special file that is always empty. It never changes, never stores data written to it, and contains only the end-of-file character when read. Unlike an invalid path, reading and writing to `/dev/null` always succeeds, so it’s used as a shortcut when you a path is required to call some operation but you don’t need the results and would discard them anyways. Because it can’t be changed, `/dev/null` is a rare exception to the rule of `/dev` being a sensitive area.
 
 ## Filters
 

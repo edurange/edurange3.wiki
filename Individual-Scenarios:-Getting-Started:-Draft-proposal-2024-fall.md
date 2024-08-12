@@ -2,12 +2,12 @@
 
 ---
 
-Gathered new additions from Google doc.
+Inserted more new additions, some edit touches.
 
 Added names for items I believe other people are working on. Please don't feel that these have been assigned to you though! They're mostly for my reference to prioritize work. If a question mark is next to your name, it wasn't explicitly clear from my notes that you intended to work on that item, but I think it's related to something that was mentioned in the meeting.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240809 212100 GMT
+last edit 20240812 170900 GMT
 
 ---
 
@@ -71,6 +71,8 @@ TASK: Open the man page for `mv`. Can you give a brief description of what the c
 `apropos` searches all `man` pages for text. It’s useful when you aren’t sure what commands are relevant to the thing you’re looking for, or can’t remember the proper spelling.
 
 `apropos` is often a wrapper for `man -k`. If a system lacks `apropos`, it may still support `man -k`.
+
+`man` pages contain information about many topics, not just shell commands. `apropos` or `man -k` will return information on all `man` contents. To constrain `apropos` to just shell commands, use the option “`-s1`”. “`s`” is short for “**s**ection”. Pages on commands are contained in section one of `man`. You won’t need to refer to any other sections for this scenario.
 
 ((To add: use apropos to find the appropriate man page without knowing the exact name of the command in question - ls maybe?))
 
@@ -180,7 +182,7 @@ A root user is someone who has access to everything on the computer. They could 
 
 ## Commands
 
-What is a shell command? Commands are executable programs that you can call from your command line terminal. A common place to find shell commands is the `/usr/bin` folder, but remember that some critical ones are in `/bin` too. You can get a sense of all the commands available on your system with `apropos .` (or `man -k .`) but there are quite a lot even on simple systems. Let's narrow it down to a few that you need to work with the filesystem.
+What is a shell command? Commands are executable programs that you can call from your command line terminal. A common place to find shell commands is the `/usr/bin` folder, but remember that some critical ones are in `/bin` too. You can get a sense of all the commands available on your system with `apropos -s1 .` (or `man -k -s1 .`) but there are quite a lot even on simple systems. Let's narrow it down to a few that you need to work with the filesystem.
 
 ### `cd`
 
@@ -506,7 +508,29 @@ The `tail` command is used to display the last part of a file. By default, it sh
 
 ### ((To add: `nano`/`pico`))
 
-### ((To add: `md5sum`)) - Richard
+### `md5sum`
+
+`md5sum` is way to determine whether a file has been modified. 
+
+This is the integrity property.
+
+((What is the integrity property? Determining if a file has been modified? Modified how?))
+
+Since it is only a function of the file contents, it can also be used to check whether two files have the same contents. 
+
+`md5sum` is called a 'cryptographic hash functions' because it maps a large set of values (all possible files) to a smaller set of values of a fixed size (128 bits) in such a way that it is hard to construct an input that maps to a given output. 
+
+((This explanation blurs the properties of hash functions in general and hash functions with desirable cryptographic properties, should probably be distinguished))
+
+This type of function also includes SHA256 and others in the SHA family.
+
+((Why should new students recognize these algorithms by name alone? Without context this reads like a technical detail to be remembered, not background information.))
+
+You can pipe the result of `md5sum` into `grep` to make it easier to verify.
+
+((Hand check first, return to grep as a convenience method - better emphasizes the different roles of the two commands))
+
+Try that.
 
 ((To add: manually compare a file’s hash against a known hash))
 
@@ -564,24 +588,28 @@ Optionally, for an extra challenge, there are ways to accomplish this in one lin
 
 ### Tip: Use Redirection to Filter Output Streams
 
-One useful trick you can do with redirection operators is suppress error messages. Say you have a command that produces lots of output, like searching through every sub-directory a big directory with `find`, and sometimes that command produces errors, for example when `find` tries to search a directory for which you don't have permissions. If you want to just focus on the normal output, and suppress all errors that may result, add '2>/dev/null' to the end of your command. For example:
+One useful trick you can do with redirection operators is suppress error messages. Say you have a command that produces lots of output (like searching through every sub-directory a big directory with `find`) and sometimes that command produces errors (for instance when `find` tries to search a directory for which you don't have permissions). If you want to just focus on the normal output and suppress the error messages that may result, you can add '2>/dev/null' to your command. For example:
 
 ```sh
 find . filename 2>/dev/null
 ```
 
+There’s a little magic going on here. The “`2`” is short for `STDERR`. Like `STDIN` and `STDOUT`, `STDERR` is a sort of file that the shell and shell commands use to communicate text. Normally `STDERR` prints to the same place as `STDOUT`, but we’re sending it some place else so we don’t see it on `STDOUT` here. Why “`2`” instead of `STDERR`? You won’t need the details for this lesson, but it’s called a “file descriptor” and discussion can be found in `man bash` and related `man` pages.
+
+Similarly you won’t need to know much about the contents of `/dev` here, but for the curious, `/dev/null` is a special file that is always empty. It never changes, never stores data written to it, and contains only the end-of-file character when read. Unlike an invalid path, reading and writing to `/dev/null` always succeeds, so it’s used as a shortcut when you a path is required to call some operation but you don’t need the results and would discard them anyways.
+
 ## Filters
 
-Filters are a category of commands that take text input, apply some operation to the text and print the result back out to standard output. Some examples of operations could be sorting, searching, or counting.
+Filters are a category of commands that take input (generally text), apply some operation to the input and then print the result back out to standard output. Some examples of operations could be sorting, searching or counting.
 
 
 ### `sort`
 
-The `sort` command is a tool that is used to sort lines of text. It is very handy for sorting lists that are out of order. It can sort specific columns or entire lines alphabetically, numerically, or even in reverse order. There are many more uses for `sort` that you can discover through the `man` page, but for now we will be focusing on the simple features.
+The `sort` command is a tool that is used to sort lines of text. It’s handy for sorting lists that are out of order. It can sort specific columns or entire lines alphabetically, numerically, or even in reverse order. There are more uses for `sort` that you can discover through the `man` page, but for now we will focus on the simple features.
 
-`sort` on its own will, by default, sort the list in alphabetical order according to the first letter of each line. Lowercase characters are listed before uppercase letters. The option -r sorts the list in reverse order, and the option -n will sort the list numerically. You can sort a specific column using the option -k and a numeric parameter.
+`sort` by default will sort the list in alphabetical order according to the first letter of each line. Lowercase characters are listed before uppercase letters. The option `-r` sorts the list in reverse order, and the option `-n` will sort the list numerically. You can sort a specific column using the option `-k` and a numeric parameter.
 
-You can also use the `sort` command to organize files in the shell through the use of a pipe!
+One use for the `sort` command is to the output of a shell command, such as `ls`, through the use of a pipe!
 
 Task: Using `ls`, `sort`, and a pipe, organize the files in your home directory in reverse alphabetical order. It should look like:
 
@@ -600,7 +628,7 @@ Where
 
 The `uniq` command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with `sort` (using a pipe). It only prints the first instance of a line, and does not print repetitions of that line that follow after the first instance.
 
-`uniq` doesn’t guarantee to remove all repetitions - just those that follow one another. For that reason, you’ll usually see it used in conjunction with `sort`. The syntax of the `uniq` command, used with `sort`, would look like this: `sort [file] | uniq`.
+`uniq` doesn’t guarantee to remove all repetitions - just those that follow one another. For that reason, you’ll usually see it used in conjunction with `sort`. The syntax of the `uniq` command, used with `sort`, would look like this: `sort [file ...] | uniq`.
 
 ((To add: use uniq to remove redundant entries from an especially verbose command, or a prepared data file)) - Winston
 
@@ -610,11 +638,11 @@ How many unique combinations of source and destination IP addresses are there in
 
 ### `grep`
 
-The `grep` command is very similar to `find`, however, instead of searching for files, `grep` searches for lines within files that contain the string you specify. `grep` stands for Globally search for a Regular Expression and Print it out. The general syntax of the command is:
+The `grep` command is very similar to `find`, however, instead of searching for files, `grep` searches for lines within files that contain the string pattern you specify. `grep` stands for **g**lobal / **r**egular **e**xpression search / and **p**rint. The general syntax of the command is:
 
-`grep [string] [filename(s)]`
+`grep [pattern] [file ...]`
 
-Some options for `grep` include case insensitivity (`-i`), only print the filename that contains the string (`-l`), print out line numbers along with the matching criteria (`-n`), and print lines that do not match the criteria (`-v`).
+Some options for `grep` include case insensitivity (`-i`), only print the filename that contains the pattern (`-l`), print out line numbers along with the matching criteria (`-n`), and print lines that do not match the criteria (`-v`).
 
 ((To add: use grep to find instances of a pattern in long output)) - Paul S
 
@@ -731,7 +759,7 @@ Remember earlier when we observed that files can look or be named in misleading 
 
 To tell your shell explicitly that you want this script to be interpreted in shell language, include `#!` as the first line of your “fortune” file. Use your preferred means to edit the file now. ((Ask the student to use cat or more to confirm?))
 
-In hacker lingo, `#` is pronounced “hash” - or sometimes “sharp”, though that’s fallen out of favor - and `!` is “bang”. `#!` is informally read as “shebang” as a result. “#!” has some more details related to it, but for now just remember that if you don’t include it, your scripts may work properly on some systems, but could be mistaken for different languages on others. Like specifying an absolute path, the “#!” leaves things unambiguous.
+In hacker lingo, “`#`” is pronounced “hash” - or sometimes “sharp”, though that’s fallen out of favor - and “`!`” is “bang”. “`#!`” is informally read as “shebang” as a result. `#!` has some more details related to it - you can provide a path after it to your preferred shell or interpreter, if you know where it’s stored. For now just remember that if you don’t include `!#`, your scripts may work properly on some systems, but could be mistaken for different languages on others. Like specifying an absolute path, the “#!” leaves things unambiguous.
 
 ### Give Yourself Permission
 
@@ -747,6 +775,8 @@ Maybe you’re in suspense, or maybe you worked ahead. In either case, do `./for
 
 Again, there’s a command for that. `which` tells us where the shell is reading to dispatch a particular command. Try `which fortune`. What you’ll see is an absolute path - from the root directory - to the command you’ll get when you type `fortune`. That’s all that remains between you and unlimited `cowsay`.
 
+Did you notice that `chmod u+x fortune` worked without needing an absolute path? The shell found the one in your working directory without help. The shell (and `which`) look for things differently when they’re a command as opposed to a regular file. When “`fortune`” is in the position of a command at the front of the input, the shell uses different rules to interpret it than when it occurs as a parameter (after a command).
+
 ### The Shell Follows the `PATH`
 
 Who decides where the shell looks for commands, or `which`? Unsurprisingly, it’s you.
@@ -758,6 +788,8 @@ A lot of the behavior of your shell environment can be customized. In our case, 
 Why “`\$PATH`” and not just “`PATH`”? The “`\$`” tells the shell that what follows is a parameter expansion, similar to the history expansion earlier. Also like history expansion, parameter expansions can be used many ways. But specifically when “`\$`” is followed by a string as we’ve shown above, the expansion is replaced with the value of the variable named by the string.
 
 So what’s this in “`PATH`”? Perhaps you can identify the pattern - “`PATH`” is a series of paths delimited by colons. When attempting to resolve a command that looks like a relative path, the shell looks at the directories in PATH in turn and searches for matching filenames relative to each location.
+
+((Should we break down the priority of the default PATH configuration and/or mention that the working directory comes at the end - also am I remembering that right?))
 
 ((To add: how to set a variable))
 

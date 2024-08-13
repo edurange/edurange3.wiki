@@ -2,12 +2,12 @@
 
 ---
 
-Removed some missed edit marks, filled in more new content.
+Inserted original question text. More new content.
 
 Added names for items I believe other people are working on. Please don't feel that these have been assigned to you though! They're mostly for my reference to prioritize work. If a question mark is next to your name, it wasn't explicitly clear from my notes that you intended to work on that item, but I think it's related to something that was mentioned in the meeting.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240812 215600 GMT
+last edit 20240813 202400 GMT
 
 ---
 
@@ -49,7 +49,7 @@ Open the ‘man’ page for `mv`. Can you give a brief description of what the c
 
 ((I believe this was a “copy the text” task))
 
-((Original question 3))
+((Original question 3: What does the line below NAME on the man page for the "file" command say?))
 
 ## `apropos`
 
@@ -262,9 +262,9 @@ Type:
 ls
 ```
 
-((Original question 1))
+((Original question 1: How many subdirectories are in your home directory? (Not including hidden directories)))
 
-((Original question 2))
+((Original question 2: In your home directory there is subdirectory named followMe. Travel into the directory as far as you can go. At the end there is a file. What is the name of the file?))
 
 There are parameters and options you can give a command to change how it behaves. What if you wanted to both list the permissions of a file and find hidden files? (Yes, there are hidden files!)
 
@@ -382,6 +382,8 @@ Not all files appear as they really are. Just because you see a file named `foo.
 
 To find out what a file really is regardless of its extension, you could examine the bytes, but `file` can often do this for us automatically. Check out the man page using `man file`. What type of options are there for `file`? Now let's test it. Type `q` to get out of the man page.
 
+((Recreate this file structure possibly with different names))
+
 There are two files in a directory called `toLearn`, under your home directory. One is called `cat.jpg` and the other is `dog.jpg`.
 
 Both look like JPEG images, right? But if you type in `ls -l` you will notice that one is a lot larger in size than the other. One is about 25,000 bytes whereas the other is only about 20. Let's see what is really going on.
@@ -396,7 +398,7 @@ You'll see something like:
 
 ```sh
 user@GettingStarted$ file dog.jpg
-dog.jpg: ASCIItext
+dog.jpg: ASCII text
 ```
 
 Now type:
@@ -412,30 +414,34 @@ user@GettingStarted$ file cat.jpg
 cat.jpg: JPEG image data, Exif standard: TIFF image data, ... etc.
 ```
 
-... etc.
+`file` tells you about the format of a file, and can sometimes even identify the data encodings used within that format.
 
 ## `find`
 
-Another command that can use globbing is `find`. `find` is a very helpful tool that you can use to find things on your computer. Take a moment to peruse the man page for `find`. (`man find`) Get an idea of how it is used.
+`find` does just what it sounds like - helps you `find` files on the filesystem. `find` takes different qualities that define what you’re looking for, and does the repetitive work of searching each directory in the tree work for you.
+
+If you look at `man find` you’ll see that there’s a lot going on. `find` has options that control the order in which the filesystem tree is searched as well as how and what it reports back when it `find`s something. Many of 
 
 An example as discussed earlier:
 
 ```sh
-find . -type f -iname *spekter*
+find . *foo*
 ```
 
-What you see is the command `find`.
+- First the “`.`” parameter is a path that tells `find` where to start the search; in this case it's the current working directory. (Remember the dot is shorthand for the directory where you are. We could also type a relative path like `bar` or an absolute path from the root `/`. Whatever you’d like to search within.)
+- Second, we provide an expression for a filename. Here we’ve provided a glob pattern, “`*foo*`” The `*`s on either side mean that we want everything with `foo` in the name, regardless of what is around it. The `*` can be any string, including an empty string, so “`foo`”, “`myfoo`”, “`foobar`” and “`favorite foods.txt`” would all be valid matches.
 
-- The `.` parameter is a path that tells `find` where to start the search; in this case it's the current working directory. (Remember the dot is shorthand for the directory where you are. We could also type in `/Documents` or a full path from the root `/`. Wherever you need to search.)
-- The parameter `-type` tell `find` that you want to find a specific type of object. In this case, the following parameter `f` stands for a regular file.
-- `-iname` is telling `find` to search based on the name of the file we are looking for. You can also use `-name` but `-iname` is case insensitive. We touched on case sensitivity earlier. A case insensitive search for `spekter` will return results for 'SPEKTER' and 'SpeKter' as well as just 'spekter'.
-- Lastly, the `*`s on either side again tell `find` that we want everything with `spekter` in it, regardless of what is around it. If I did not add that, my `find` might pull up nothing. Note that this pattern is a glob, not a regex.
+Maybe you noticed on the `man` page - `find` has lots of options. Many of them are related to how the search is performed and reported. `find` additionally takes special kinds of arguments that it calls “expressions”. These expressions are specific to `find`, but they might look like command options at first glance. The `man` page is difficult to read as a result.
+
+We’ll demonstrate the expressions you’ll need for these exercises. But if you’d like more information on everything possible, it might be helpful to look at `man find` and begin by searching for the “examples” section near the bottom of the page, or checking the definition of expressions (which are collections of “primaries” and “operands”).
 
 TASK: Hidden throughout your home directory are six image files with the text `edurange` in their names. Use your skills to find all six. Create a new file in your home directory and put the location and type of each image in that file. Remember there are many types of image file formats: PNG, JPEG, and GIF to name some common ones.
 
+((Replace find exercise items))
+
 Incidentally, some file extensions can refer to the same file type. For instance, JPEG files may appear with a `.jpg` suffix as well as `.jpeg`. At one time, some operating systems having limits on the length of file extensions, but today most systems can recognize both long and short file extensions.
 
-((Original question 6))
+((Original question 6: What are the filenames (with extensions) of the six image files hidden in your home directory that contain edurange in the name? Please enter the filesnames as a comma separated list, e.g. ("file1.jpg, file2.png, file3.gif").))
 
 ((To add: use find to locate a file hidden outside the user’s home directory))
 
@@ -463,7 +469,7 @@ meow I am a doggo
 
 TASK: In your home directory there is a folder called `stuff`. Open that up and find out what file types are in there. One is a text file (ASCII). `cat` that and find the secret code inside.
 
-((Original question 4))
+((Original question 4: What is the secret code in the text file in the stuff directory? (If you try and read a non-ASCII text file, something WILL break!!)))
 
 ## `touch`, `echo`, `less`, etc.
 
@@ -648,7 +654,7 @@ The tip below is _not_ required but only if you want a harder task!
 Optionally, for an extra challenge, there are ways to accomplish this in one line. Here is a hint for one way to do it. Type:
 `echo "one"; echo "two"; echo "three"`
 
-((Original question 5))
+((Original question 5?: What command or list of commands did you use to create a file with the contents of the three files in the textfiles directory? (Endless approaches, this question will not be graded automatically)))
 
 ### Tip: Use Redirection to Filter Output Streams
 
@@ -890,4 +896,4 @@ Here at CyberSec you have been well trained, recruit. Now let's put your trainin
 
 TASK: Our intelligence indicates that somewhere in your computer is an image file that is vital to our organization. This image has a weird name - we know for certain that it contains the word `cowFJS` in it. The file is somewhere on this system, but it is _not_ in your home directory. Through our sources we also know that there is another crucial file in that folder. Copy _both_ the image and second file to a new folder in your home directory, called `final-mission`. Finally, create a new file called `cowsay.file` in the folder, `final-mission`, with the contents of the `cowsay` man file in it.
 
-((Original question 7))
+((Original question 7: What is the absolute path of the directory containing the file that has 'cowFJS' in its name? (Just the path to the directory, no filename)))

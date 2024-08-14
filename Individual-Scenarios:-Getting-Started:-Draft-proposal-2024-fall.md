@@ -2,12 +2,12 @@
 
 ---
 
-Inserted original question text. More new content.
+A few minor reorderings. Almost done with new content, only a few items remain that are not questions or task prompts.
 
 Added names for items I believe other people are working on. Please don't feel that these have been assigned to you though! They're mostly for my reference to prioritize work. If a question mark is next to your name, it wasn't explicitly clear from my notes that you intended to work on that item, but I think it's related to something that was mentioned in the meeting.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240813 202400 GMT
+last edit 20240814 214300 GMT
 
 ---
 
@@ -29,11 +29,11 @@ Congratulations and welcome to eduRange. You may need to strengthen your command
 
 Use the credentials and IP address provided on the scenario page to SSH into the exercise. SSH is an important network protocol that is used in most of our scenarios, so you need some minimal knowledge on how to use it on your OS.
 
-## Using the Terminal Commands in the UNIX shell
+## Using the Terminal Commands in the Unix shell
 
-When using your computer (Mac, Linux, Windows), you often need to interact with the operating system, e.g. the file system. A shell is a program that allows you to interact with the OS in text mode, also called the command line or CLI.
+When using your computer (Mac, Linux, Windows), you often need to interact with the operating system to access shared resources like disk storage or external hardware. A shell is a program that allows you to interact with the OS in text mode, also called a “**c**ommand **l**ine **i**nterface” or CLI.
 
-Graphical user interfaces (GUI) are generally designed to simplify and expedite user interactions. However, they can sometimes restrict the user beyond that requirement. Text-based interfaces are more complex by comparison, but they allow more freedom.
+**G**raphical **u**ser **i**nterfaces (GUI) are generally designed to simplify and expedite user interactions. However, they can sometimes restrict the user beyond that requirement. Text-based interfaces are more complex by comparison, but they allow more freedom.
 
 To get into the guts of your computer and really to control it we will learn how to use the command line through a terminal.
 
@@ -53,15 +53,7 @@ Open the ‘man’ page for `mv`. Can you give a brief description of what the c
 
 ## `apropos`
 
->> 
->     /ˌaprəˈpō/
->     • adverb; adjective; noun:
->       1. “To the purpose; fitly, opportunely.”
->       2. "With regard to, in respect of, as suggested by."
->     ...
-– “Apropos”, *‌Oxford English Dictionary*, Oxford University Press, 2024
-
-“`apropos`” searches all `man` pages for text. It’s useful when you aren’t sure what commands are relevant to the term you’re looking for, or can’t remember the proper spelling.
+“`apropos`” (“To the purpose; fitly, opportunely.”) searches all `man` pages for text. It’s useful when you aren’t sure what commands are relevant to the term you’re looking for, or can’t remember the proper spelling.
 
 `apropos` is often a wrapper for `man -k`. If a system lacks `apropos`, it may still have `man -k`.
 
@@ -71,11 +63,11 @@ Open the ‘man’ page for `mv`. Can you give a brief description of what the c
 
 # 2 The Filesystem and Navigation
 
-## UNIX Filesystems
+## Unix Filesystems
 
 ### Hierarchy
 
-UNIX folders and files are arranged in a tree structure, where the root “node” is the beginning of a path to any file in the entire file system. The root node (or root directory) of the filesystem is written with the slash character “`/`”. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
+Unix folders and files are arranged in a tree structure, where the root “node” is the beginning of a path to any file in the entire file system. The root node (or root directory) of the filesystem is written with the slash character “`/`”. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
 
 ```mermaid
 flowchart TD
@@ -135,7 +127,7 @@ In this case, “`ls`” is the command you’re invoking, and “`/`” is a pa
 - `/home` contains the “***home***” directories for all users (other than root)
 - `/usr` contains common data for resources provided to all (particularly unprivileged) “***user**s*”, such as libraries and the files that `man` use to deliver documentation. Many commands are stored here as well.
 - `/usr/bin` is where the “***bin**ary*” executables in `/usr` are stored specifically.
-- `/bin` also contains binary executables, but if you `ls /bin`, you’ll see there are many more in `/usr/bin` than `/bin`. Why? In different UNIX distributions, user-land binaries may be stored in various places. But by convention, `/bin` contains commands that are always loaded, even in low-resource environments such as single-user (“safe”) mode.
+- `/bin` also contains binary executables, but if you `ls /bin`, you’ll see there are many more in `/usr/bin` than `/bin`. Why? In different Unix distributions, user-land binaries may be stored in various places. But by convention, `/bin` contains commands that are always loaded, even in low-resource environments such as single-user (“safe”) mode.
 
 There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware. You won’t need to interact with such areas today. For now remember that they’re system critical and not to be changed casually.
 
@@ -171,7 +163,7 @@ Tab completion even works for other commands on many shells. Behavior varies acc
 
 ## Technical Points
 
-UNIX is a powerful tool and as a result it has some technical details that may not be intuitive at all times. You won’t be tested on the following points, but they may help you understand subsequent exercises.
+Unix is a powerful tool and as a result it has some technical details that may not be intuitive at all times. You won’t be tested on the following points, but they may help you understand subsequent exercises.
 
 ### Absolute vs. Relative Paths
 
@@ -199,7 +191,7 @@ Case sensitivity means that lower case characters are considered different than 
 
 Paths are case sensitive because it is actually the “filesystem” - the format that defines how files are stored on disk - that specifies case sensitivity. Other parts of commands may or may not be case sensitive. Commands themselves are not. Command parameters that are not paths may or may not be. Flags or single-character options often are. Be mindful of capitalization when reading definitions and examples in `man` pages.
 
-Most UNIX systems are case sensitive, though they can be optionally configured to be case insensitive. Systems in eduRange exercises are case sensitive.
+Most Unix systems are case sensitive, though they can be optionally configured to be case insensitive. Systems in eduRange exercises are case sensitive.
 
 ### Whitespace
 
@@ -211,7 +203,7 @@ If you create a file with spaces in its name, then use tab completion to refer t
 
 ### root Has More Than One Meaning
 
-In a UNIX system, control over the root directory (or root “node”) is protected by restricting it to a single user. Early systems engineers chose to call this user “`root`”, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called “`administrator`” by default, but its role is similar.)
+In a Unix system, control over the root directory (or root “node”) is protected by restricting it to a single user. Early systems engineers chose to call this user “`root`”, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (On Windows, this user is instead called “`administrator`” by default, but its role is similar.)
 
 With both the root user and root node being important vocabulary for system administration, you'll come across ambiguities sometimes. The root (node), signified by just “`/`”, is the beginning of all the system's files. But if you were to log in as (the) root (user), your home directory - where you can save files - would be the *folder* “`/root`”, not the *root node*, “`/`”.
 
@@ -283,7 +275,7 @@ That's a lot of info! What you see are all the files and directories in the dire
 	- `r` here stands for "read", `w` for "write" and `x` for "execute". `-` in the position of one of the letters means that type of permission is denied.
 	- Permissions can be set based for the user owning the file, users in the group owning the file, or all other users, and so the permission string repeats each `rwx` position three times.
 	- Even more can be done with permissions, but those details are not displayed by `ls`. We’ll discuss what permissions mean and how to control them below.
-- The second column is the number of links or sub-directories in the directory, if this file is a directory. (In UNIX, we tend to think of all things as files; even directories are just a special type of file.)
+- The second column is the number of links or sub-directories in the directory, if this file is a directory. (In Unix, we tend to think of all things as files; even directories are just a special type of file.)
 - The third column is the user that owns the folder/file.
 - The fourth is the group that owns the folder/file.
 - The fifth is the size of the folder/file.
@@ -306,7 +298,7 @@ Some commands support an extended format for option names, called long options. 
 
 Let's learn what “`l`” and “`a`” mean.
 
-### Find "-l"
+#### Find "-l"
 
 To search inside a `man` page, you can use “`/`”; type `/-l` and hit enter. You should see the page move to the first occurrence of `-l` found and that `-l` is highlighted. You can jump to the next matching result by hitting “`n`” (which stands for “**n**ext").
 
@@ -314,7 +306,7 @@ Press `n` until you see `-l` highlighted at the beginning of the line; this is w
 
 If you don't see it highlighted, you may have typed something by mistake, or your console colors may not be set up properly. Try retyping `/-l`.
 
-### Find "-a"
+#### Find "-a"
 
 Type `/-a` and hit enter. Hit `n` till you can't go any further. Now hit `b` (which stands for “**b**ack") until you find the entry for `-a` which is above `-A`. The explanation on the man page might be a little terse. Remember when we mentioned that files can be hidden? By default, `ls` ignores file names that start with `.`. The “**a**ll" option specifies that files that start with `.` like `.bashrc` (which are typically hidden) should be displayed.
 
@@ -374,7 +366,7 @@ Access to some commands and files may need to be restricted, but as we said logg
 
 You may also see the related command `su`, which changes the user identity and privileges of the current shell, whereas `sudo` runs the commands given as input and then returns to the normal shell environment.
 
-## File Types
+### Background: File Types
 
 Not all files appear as they really are. Just because you see a file named `foo.png` does not mean that there is PNG image data inside. It could be a text file, or even contain harmful executable code! File extensions are a convention for keeping things organized - not an enforced rule or a promise about what the file actually is. Whoever creates the file chooses its name and extension, however they like. So, how can you get more information on what a file actually contains? One way is with the `file` command!
 
@@ -416,7 +408,7 @@ cat.jpg: JPEG image data, Exif standard: TIFF image data, ... etc.
 
 `file` tells you about the format of a file, and can sometimes even identify the data encodings used within that format.
 
-## `find`
+### `find`
 
 `find` does just what it sounds like - helps you `find` files on the filesystem. `find` takes different qualities that define what you’re looking for, and does the repetitive work of searching each directory in the tree work for you.
 
@@ -449,9 +441,11 @@ Incidentally, some file extensions can refer to the same file type. For instance
 
 - ((How to obscure the file so that searching by iname is non-trivial?))
 
-# 3 File manipulation, cat, echo, less, more, nano/pico
+# 3 File manipulation
 
-## `cat`
+## Utilities 
+
+### `cat`
 
 Now let's learn a new command, `cat`. `cat` prints out the text from a file.
 
@@ -470,8 +464,6 @@ meow I am a doggo
 TASK: In your home directory there is a folder called `stuff`. Open that up and find out what file types are in there. One is a text file (ASCII). `cat` that and find the secret code inside.
 
 ((Original question 4: What is the secret code in the text file in the stuff directory? (If you try and read a non-ASCII text file, something WILL break!!)))
-
-## `touch`, `echo`, `less`, etc.
 
 ### `touch`
 
@@ -501,8 +493,6 @@ ls -l
 
 The modification date of “`bar`” has now changed. But you can see that the contents have not changed - it’s not a new file.
 
-((To add: touch as a script tool))
-
 Why is this useful? There are many other ways to create new files, particularly when saving new data from other programs. But `touch` may be convenient when you only need an empty file.
 
 Then, why does it change the modification date? This is because `touch` is actually more often used as a scripting tool, when processing and organizing files for larger tasks. You may not need to `touch` files manually very often, but chances are you’ll come across its use in a script.
@@ -515,76 +505,13 @@ Type:```sh\necho "This is echoed"\n```
 
 You will see that it was repeated back to you!
 
-## (To add: pagers) - Paul S?
-
-((Pagers are a category of commands used to present and navigate the output of other commands, etc. in pages, eg human-readable segments. The process of dividing data into pages is sometimes called pagination.))
-
-### `less`
-
-The command `less` is used to open larger files, page by page. It allows you more tools to read a file in an organized fashion than you might have just by scrolling through your terminal output.
-
-`less` and other "pager" programs like it date back to time when memory for terminal scroll back was limited or not available at all. `less` remains a useful tool when working with files on the command line. It happens that many of its advanced search features are similar to those found in `vim`.
-
-### ((To add: `more`)) - Paul S
-
-The `more` command is used to view the contents of a file in a paginated manner. It allows users to scroll through the file one screen at a time, which is particularly useful for viewing large files. Unlike text editors, `more` is read-only - you cannot edit the file while viewing it.
-
-((We should probably select a limited number of tasks and share them among all filters introduced. The rest can be saving for question variations/difficulty levels or subsequent scenarios. Pipe is appropriate here but should be given a brief introduction before the full explanation of redirection in the next section.))
-
-((Tasks:))
-
-1. Use the more command to view a file, for example, `more /etc/passwd`.
-	- Navigate through the file using the spacebar and enter key.
-2. Open a terminal and use `more` to view a large file, such as a log file.
-	- Use the spacebar to scroll through the content.
-	- Press “`b`” to go back one screen.
-	- Use “`/`” followed by a keyword to search for text within the file.
-	- Try searching for a common word and observe how more highlights it.
-3. Use different options with the more command.
-	- Use `more -d /etc/passwd` to view the file and observe the navigation instructions at the bottom.
-	- Use `more -c /etc/passwd and notice how the screen clears before displaying the next page.
-	- Use `more -s /etc/passwd` to see how multiple blank lines are squeezed into one.
-4. Combine `more` with other commands using pipes.
-	- Use a command that generates a lot of output, such as `ls -lR /`, and pipe it to `more` like this: `ls -lR / | more`.
-	- Navigate through the output using the navigation keys.
-
-### ((To add: `tail`)) - Paul S
-
-The `tail` command is used to display the last part of a file. By default, it shows the last 10 lines, but you can customize its behavior using various options.
-
-- Custom line count: Use the `-n` option to specify the number of lines to display.
-- Real-time monitoring: With the `-f` option, `tail` can follow a file, displaying new lines as they are added. Run this way `tail` will continue even when it reaches the end of the file, waiting to print additional new lines. Press Ctrl+C to stop monitoring and return to the shell.
-
-((These exercises seem to fall on either side of the challenge level we’re looking for. Default behavior is  a little simple, whereas the more engaging tasks use some options, utilities and filesystem locations that are unexplained.))
-
-((Tasks:))
-
-1. Use the `tail` command to view a file, for example, `tail /var/log/syslog`.
-	- Observe the last 10 lines of the file.
-2. Display a custom number of lines from the end of a file.
-	- Use `tail -n 20 /var/log/syslog` to display the last 20 lines of the file.
-	- Experiment with different numbers to see how the output changes.
-3. Monitor a file in real-time as it updates.
-	- Use `tail -f /var/log/syslog` to follow the log file in real-time.
-	- In another terminal, generate some log activity (e.g., by restarting a service).
-	- Observe how `tail` updates the output as new lines are added to the log file.
-4. Display the last specified number of bytes from a file.
-	- Use `tail -c 100 /var/log/syslog` to display the last 100 bytes of the file.
-	- Experiment with different byte counts to see how the output changes.
-5. Combine tail with other commands using pipes.
-	- Use a command that generates output, such as `dmesg`, and pipe it to tail like this: `dmesg | tail -n 15`.
-	- Observe the last 15 lines of the output.
-	- Experiment with different commands and line counts.
-
-### ((To add: `nano`/`pico`))
-
 ### `md5sum`
 
 `md5sum` is way to determine whether a file has been modified. 
 
 This is the integrity property.
 
-((What is the integrity property? Determining if a file has been modified? Modified how?))
+((What is the integrity property? Determining if a file has been modified? Modified how? Reference intelligence/security triangle))
 
 Since it is only a function of the file contents, it can also be used to check whether two files have the same contents. 
 
@@ -606,13 +533,132 @@ Try that.
 
 ((To add: make a file, check its hash, copy the file, make a specific edit, and check the resulting hash))
 
+## Pager Utilities
+
+“Pagers” are a group of command line utilities that allows users to view text one page at a time. This is particularly useful when dealing with output that is too large to fit on a single screen, as it prevents the information from scrolling past too quickly to read. The most commonly used pagers in Unix-like systems are “`less`”, “`more`” and “`tail`”.
+
+Pagers give you an adjustable view of a file like a text editor, but pagers are read-only - you cannot edit the file while viewing it.
+
+### `less`
+
+The command `less` is used to open larger files, page by page. It allows you more tools to read a file in an organized fashion than you might have just by scrolling through your terminal output.
+
+`less` and other "pager" programs like it date back to time when memory for terminal scrollback was limited or not available at all. `less` remains a useful tool when working with files on the command line.
+
+It happens that many of its advanced search features are similar to those found in common Unix text editors, which we’ll introduce shortly.
+
+### `more`
+
+The `more` command is used to view the contents of a file in a paginated manner. It allows users to scroll through the file one screen at a time, which is particularly useful for viewing large files.
+
+Counterintuitively, `more` actually has fewer features than `less`. `less` is a newer and more flexible pager. `more` doesn’t have search features, and can’t read a file that’s being written to at the same time. But you may see `more` because it’s included in a many system installations for compatibility.
+
+((We should probably select a limited number of tasks and share them among all filters introduced. The rest can be saving for question variations/difficulty levels or subsequent scenarios. Pipe is appropriate here but should be given a brief introduction before the full explanation of redirection in the next section.))
+
+((Tasks:))
+
+1. Use the more command to view a file, for example, `more /etc/passwd`.
+	- Navigate through the file using the spacebar and enter key.
+2. Open a terminal and use `more` to view a large file, such as a log file.
+	- Use the spacebar to scroll through the content.
+	- Press “`b`” to go back one screen.
+	- Use “`/`” followed by a keyword to search for text within the file.
+	- Try searching for a common word and observe how more highlights it.
+3. Use different options with the more command.
+	- Use `more -d /etc/passwd` to view the file and observe the navigation instructions at the bottom.
+	- Use `more -c /etc/passwd and notice how the screen clears before displaying the next page.
+	- Use `more -s /etc/passwd` to see how multiple blank lines are squeezed into one.
+4. Combine `more` with other commands using pipes.
+	- Use a command that generates a lot of output, such as `ls -lR /`, and pipe it to `more` like this: `ls -lR / | more`.
+	- Navigate through the output using the navigation keys.
+
+### `tail`
+
+The `tail` command is used to display the last part of a file. By default, it shows the last ten lines, but you can customize its behavior using various options.
+
+- Custom line count: Use the `-n` option to specify the number of lines to display.
+- Real-time monitoring: With the `-f` option, `tail` can follow a file, displaying new lines as they are added. Run this way `tail` will continue even when it reaches the end of the file, waiting to print additional new lines. Press ^C to stop monitoring and return to the shell.
+
+((Introduce modifier key conventions earlier; reinforce here))
+
+`tail` is convenient when you don’t need or want to scroll manually. `less` can follow the tail of a file too, but it takes a few more keystrokes.
+
+((These exercises seem to fall on either side of the challenge level we’re looking for. Default behavior is a little simple, whereas the more engaging tasks use some options, utilities and filesystem locations that are unexplained.))
+
+((Tasks:))
+
+1. Use the `tail` command to view a file, for example, `tail /var/log/syslog`.
+	- Observe the last ten lines of the file.
+2. Display a custom number of lines from the end of a file.
+	- Use `tail -n 20 /var/log/syslog` to display the last 20 lines of the file.
+	- Experiment with different numbers to see how the output changes.
+3. Monitor a file in real-time as it updates.
+	- Use `tail -f /var/log/syslog` to follow the log file in real-time.
+	- In another terminal, generate some log activity (e.g., by restarting a service).
+	- Observe how `tail` updates the output as new lines are added to the log file.
+4. Display the last specified number of bytes from a file.
+	- Use `tail -c 100 /var/log/syslog` to display the last 100 bytes of the file.
+	- Experiment with different byte counts to see how the output changes.
+5. Combine tail with other commands using pipes.
+	- Use a command that generates output, such as `dmesg`, and pipe it to tail like this: `dmesg | tail -n 15`.
+	- Observe the last 15 lines of the output.
+	- Experiment with different commands and line counts.
+
+## Text Editors
+
+There are many ways to create and modify text files on the command line. When you need all the features of an interactive text editor, there are a number of choices.
+
+We use the minimal editor “`nano`” for most examples in eduRange unless otherwise stated. In these exercises, `nano` is all you’ll need, but we’ll introduce a few common alternatives so you know them when you see them.
+
+Often the convention in Unix-like systems is for tools to change data without asking. `nano` and other command line editors don’t change files until you save, and many of them offer conveniences like undo histories. It may seem like a small thing coming from graphical desktop environments, but editors are somewhat special in that they allow you to check your changes before committing them to disk.
+
+### `nano`
+
+Like the name implies, `nano` is a minimal text editor. Called with no arguments, it opens an editor session for an unnamed file; when you go to save, it will allow you to specify a path to write out to. Called with an argument, `nano` attempts to open and read the file at the path provided. If no file exists, a new one will be created when saving.
+
+As with `man` or `less`, once `nano` starts, it is controlled differently than the shell. If you type, your text will be entered into the file. Text is inserted at the blinking cursor, which can be moved around with arrow keys. At the bottom of the screen is a summary of command keystrokes. (Remember, “`^`” is shorthand for the Control key modifier.)
+
+The most important are:
+
+- `^O` to “write **o**ut”
+- `^X` to “e**x**it”
+- `^G` to “**g**et help” if you’re curious about the others
+
+The keystrokes are case-insensitive.
+
+### `pico`
+
+Kind of like `less` is to `more`, `nano` is to `pico`. `pico` was developed at the University of Washington and `nano` is a clone by the GNU Project that was produced to succeed it.
+
+Unlike `less` and `more`, the controls and capabilities of `pico` are near identical to `nano` above.
+
+The motivation for GNU to produce `nano` was that originally, the open source status of `pico` was unclear. UW has since moved newer versions of `pico` to a different license and continued development (whereas `more` which became a relic). Today, both `nano` and `pico` have open licenses and are commonly present together on many systems.
+
+### `vim` and `vi`
+
+You’ll probably come across references to `vim` or its predecessor `vi`. These have powerful tools related to searching and batch editing files, but we won’t have use for those features in this exercise.
+
+Many power users prefer `vim` (which stands for “`vi` I**m**proved”) - however `vi` is more likely to be preinstalled on most Unix or Linux distributions.
+
+`vi` has different control modes for navigating a file as opposed to editing it, so it can be confusing for beginners, which is why we favor `nano` here. But it’s interesting to note that the keystroke conventions for browsing files with `less` are shared by `vi` (and `vim`).
+
+### `emacs`
+
+You might also hear mention of `emacs`, another editor associated with the GNU Project. `emacs` has many features and reaches clear outside the realm of a simple text editor. If you program in other languages on the command line, you may come back to `emacs` as part of your development environment.
+
 # 4 Redirection, pipes, filters and composition 
 
 ## Input/Output Redirection
 
-Redirection operators, which are binary operators, are written with angle brackets as `>`, `>>`, `<` and `<<` are used to automatically write the output of a command to a file or a file to standard input (STDIN) of a command. They have many uses. `>` will replace a file with what is output by the left hand side (LHS). If the file already exists, `>` will replace the file with what you sent it, in effect deleting the previous content. In contrast if you use `>>`, this will append what you sent to the bottom of the file, leaving the rest of the file intact. Let's give it a try.
+Redirection operators - written with angle brackets like `>` and `<` - are used to write the output of a command to a file or a file to the input of a command. They have many uses.
 
-Type:
+((Introduce STDIN/STDOUT))
+
+### Output Redirection With `>` and `>>`
+
+`[command] > [path]` will write a file to “`path`” with what is output by the “`command`” on the left hand side. If the file already exists, `>` will replace the file with what you sent it, in effect deleting the previous content. In contrast if you use `>>`, it will append what you sent to the end of the file, leaving the existing data intact.
+
+Let's give it a try. Type:
 
 ```sh
 echo "This is cool" > newfile
@@ -647,12 +693,31 @@ cat secondfile
 
 You can see the contents of `newfile` appended to the end of `secondfile` whereas if you `cat newfile` it will still only have what we wrote to it earlier.
 
+### Input Redirection With `<`
+
+The “`<`” operator redirects input into a command from a file - the opposite of `>`. The command still comes first, followed by the operator and then the file (input) path. A command that reads keyboard input will then receive the contents of the input file rather than interacting with your terminal session.
+
+“`<<`” and even “`<<<`” have related meanings, but we won’t use input redirection here. Briefly, `<<` and `<<<` allow you to provide strings instead of proper files as input. These particular expressions are also called “here” statement, so for more information on `<<` you can search for “here documents” and for `<<<` “here strings”.
+
+Remember, `man bash` (or your particular shell) has the documentation on shell language features like redirection.
+
+### Input and Output Redirection With Pipes `|`
+
+`<` and `>` and their relatives help get data to and from the command line to the filesystem. The “pipe” operator, written as “`|`”, takes the output of one command and provides it as the input to another command. This allows you to combine the functionality of two commands in a single statement, without needing to save the intermediate data to file.
+
+We’ll practice using pipes a lot, as they’re widely used. Before that, here’s a couple notes related to finding information on pipes.
+
+First, when they appear as a redirect operator, the “`|`” is usually read as “pipe”, but be aware that you may see it used as punctuation or as an operator in other languages. It can also be read as “bar” and “vertical bar” and in other languages may represent logical “or”.
+
+Second, there’s a related term called a “named pipe”. Named pipes are special types of files. They are also for moving data from place to place, so they’re conceptually similar to these pipes, but named pipes are not redirection operators. We won’t use them today - just don’t confuse them with redirections.
+
+((Refer to relevant section of `man bash` because redirections are not a command nor sys call per se))
+
 TASK: There is a directory in your home called `textfiles`. Inside are three files; append them all to a new file called `alltogether.txt` in your home directory.
 
-The tip below is _not_ required but only if you want a harder task!
+The following tip is *not* required, but if you want an extra challenge, there are ways to accomplish this task in one line. Here is one way: `echo "one"; echo "two"; echo "three"`
 
-Optionally, for an extra challenge, there are ways to accomplish this in one line. Here is a hint for one way to do it. Type:
-`echo "one"; echo "two"; echo "three"`
+((We never introduce ; so this is a poor example))
 
 ((Original question 5?: What command or list of commands did you use to create a file with the contents of the three files in the textfiles directory? (Endless approaches, this question will not be graded automatically)))
 
@@ -664,18 +729,20 @@ One useful trick you can do with redirection operators is suppress error message
 find . filename 2>/dev/null
 ```
 
-There’s a little magic going on here. The “`2`” is short for `STDERR`. Like `STDIN` and `STDOUT`, `STDERR` is a sort of file that the shell and shell commands use to communicate text. Normally `STDERR` prints to the same place as `STDOUT`, but we’re sending it some place else so we don’t see it on `STDOUT` here. Why “`2`” instead of `STDERR`? You won’t need the details for this lesson, but it’s called a “file descriptor” and discussion can be found in `man bash` and related `man` pages.
+There’s a little magic going on here. The “`2`” is short for “`STDERR`”. Like `STDIN` and `STDOUT`, `STDERR` is a sort of file that the shell and shell commands use to communicate text. Normally `STDERR` prints to the same place as `STDOUT`, but we’re sending it some place else so we don’t see it on `STDOUT` here. Why “`2`” instead of `STDERR`? You won’t need the details for this lesson, but the numeric representation is called a “file descriptor” and discussion can be found in `man bash` and related `man` pages.
 
-Similarly you won’t need to know much about the contents of `/dev` here, but for the curious, `/dev/null` is a special file that is always empty. It never changes, never stores data written to it, and contains only the end-of-file character when read. Unlike an invalid path, reading and writing to `/dev/null` always succeeds, so it’s used as a shortcut when you a path is required to call some operation but you don’t need the results and would discard them anyways. Because it can’t be changed, `/dev/null` is a rare exception to the rule of `/dev` being a sensitive area.
+Similarly you won’t need to know much about the contents of `/dev` here, but for the curious, `/dev/null` is a special file that is always empty. It never changes, never stores data written to it, and contains only the end-of-file character when read.
+
+Unlike an invalid path, reading and writing to `/dev/null` always succeeds, so it’s used as a shortcut when a path is a required argument for some operation but you don’t need the results and would discard them anyways. Because it can’t be changed, `/dev/null` is a rare exception to the rule of `/dev` being a sensitive area.
 
 ## Filters
 
-Filters are a category of commands that take input (generally text), apply some operation to the input and then print the result back out to standard output. Some examples of operations could be sorting, searching or counting.
+“*Filters*” are a category of commands that take input (generally text), apply some operation to the input and then print the result back out to standard output. Some examples of operations could be sorting, searching or counting.
 
 
 ### `sort`
 
-The `sort` command is a tool that is used to sort lines of text. It’s handy for sorting lists that are out of order. It can sort specific columns or entire lines alphabetically, numerically, or even in reverse order. There are more uses for `sort` that you can discover through the `man` page, but for now we will focus on the simple features.
+The `sort` command is a tool that is used to **sort** lines of text. It’s handy for sorting lists that are out of order. It can sort specific columns or entire lines alphabetically, numerically, or even in reverse order. There are more uses for `sort` that you can discover through the `man` page, but for now we will focus on the simple features.
 
 `sort` by default will sort the list in alphabetical order according to the first letter of each line. Lowercase characters are listed before uppercase letters. The option `-r` sorts the list in reverse order, and the option `-n` will sort the list numerically. You can sort a specific column using the option `-k` and a numeric parameter.
 
@@ -696,9 +763,27 @@ Where
 
 ### `uniq`
 
-The `uniq` command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with `sort` (using a pipe). It only prints the first instance of a line, and does not print repetitions of that line that follow after the first instance.
+The `uniq` command is used to reduce the number of repeated lines that are printed while viewing a file, and, as a result, it is very often used with `sort` (using a pipe). It only prints the first instance of a line, and does not print repetitions of that line that follow after that instance. Though it’s called “**`uniq`ue**”, `uniq` doesn’t guarantee to remove all repetitions - just those that follow one another. 
 
-`uniq` doesn’t guarantee to remove all repetitions - just those that follow one another. For that reason, you’ll usually see it used in conjunction with `sort`. The syntax of the `uniq` command, used with `sort`, would look like this: `sort [file ...] | uniq`.
+Run on the input:
+
+```sh
+A
+A
+B
+A
+A
+```
+
+`uniq` alone would produce:
+
+```sh
+A
+B
+A
+```
+
+`uniq` only compares against the most recent line it has seen. For that reason, you’ll usually see it used in conjunction with `sort`. The syntax of the `uniq` command, used with `sort`, would look like this: `sort [file ...] | uniq`. This would give you actual **unique** lines.
 
 ((To add: use uniq to remove redundant entries from an especially verbose command, or a prepared data file)) - Winston
 
@@ -708,11 +793,13 @@ How many unique combinations of source and destination IP addresses are there in
 
 ### `grep`
 
-The `grep` command is very similar to `find`, however, instead of searching for files, `grep` searches for lines within files that contain the string pattern you specify. `grep` stands for **g**lobal / **r**egular **e**xpression search / and **p**rint. The general syntax of the command is:
+The `grep` command is very similar to `find`, however, instead of searching for files, `grep` searches for lines within files that contain the string pattern you specify. `grep` stands for “**g**lobal / **r**egular **e**xpression search / and **p**rint” - originally it was a series of commands in an editor, but was so useful someone turned it into a utility of its own. The general syntax of the command is:
 
 `grep [pattern] [file ...]`
 
 Some options for `grep` include case insensitivity (`-i`), only print the filename that contains the pattern (`-l`), print out line numbers along with the matching criteria (`-n`), and print lines that do not match the criteria (`-v`).
+
+((Explain regular expressions))
 
 ((To add: use grep to find instances of a pattern in long output)) - Paul S
 
@@ -744,17 +831,19 @@ fortune
 cowsay "this is fun”
 ```
 
+`cowsay` is not just a (silly) command, but also an instance of a filter command: it transforms input data and then prints it to the standard output.
+
 ((To add: check man pages))
 
 ### Piping
 
 Can you see where we're going with this? 
 
-When you give input to a command, that data passes through something called the standard input (STDIN). Remember in UNIX everything is a file - so the command can read the input from STDIN just like it would read any other file. Similarly, when you see something printed out back to you, the command is communicating to your shell on the standard output (STDOUT).
+When you give input to a command, that data passes through the standard input. In Unix everything is a file - so the command can read the input from STDIN just like it would read any other file. Similarly, when you see something printed out back to you, the command is communicating to your shell on the standard output.
 
-A pipe, written `|`, takes the STDOUT from the command to its left, and sends that to the STDIN of the command to its right. Pipes allow us to connect one command to another without redirecting to files in between.
+A pipe, written `|`, takes the STDOUT from the command to its left, and sends that to the STDIN of the command to its right. This connects one command to another without redirecting to files.
 
-Back to `fortune`. That fortune we get back is on `fortune`'s STDOUT. And `cowsay` needs us to type something for the cow to say, which comes to it on its STDIN. So now we can put them together by doing:
+Back to `fortune`. That quotation we get back is on `fortune`'s STDOUT. And `cowsay` needs us to type something for the `cowsay`er to say, which comes to it on its STDIN. We can put them together with:
 
 ```sh
 fortune | cowsay
@@ -764,15 +853,15 @@ You might not use `fortune` or `cowsay` much in your security work, but pipes an
 
 ## Scripts
 
-What if you wanted to use `fortune | cowsay` again? Imagine it’s not just something goofy, but a pretty specific sequence of commands you use for an important workflow. You might not want to type that all the time; it could take too much time, or the commands might be sensitive enough that you can’t afford to risk the consequences of a typo.
+What if you wanted to use `fortune | cowsay` again? Imagine it’s not just something goofy, but a pretty specific sequence of commands you use for an important workflow. You might not want to type that all the time; it could take too much time, or the commands might be sensitive enough that you can’t afford to risk  a typo.
 
-Perhaps you’ve already noticed - on most terminals a shell allows you to repeat commands you’ve typed before by pressing the up key. You can repeatedly press up to see even earlier commands, and press down to go back (until you run out of history.) This is your command history. In the context of the bash shell, it’s often called the bash history, because bash stores it in a hidden file called .bash_history. Other shells might call it something else and store it differently, but most have a similar feature.
+Perhaps you’ve already noticed - on most terminals a shell allows you to repeat commands you’ve typed before by pressing the up key. You can repeatedly press up to see even earlier commands, and press down to go back (until you run out of history.) This is your command history. In the context of the bash shell, it’s often called the “*bash history*”, because bash stores it in a hidden file called “`.bash_history`”. Other shells might call it something else and store it differently, but most have a similar feature.
 
-Sometimes browsing back in your history just isn’t good enough. As it turns out, the shell is not just a way of manually interacting with the operating system. It’s designed to also be a programming environment - meaning you can build your own programs with the same utilities you use on the command line. Generally we call these programs shell scripts, and they are a convenient way to make custom commands without needing other tools like compilers or interpreters.
+Sometimes browsing back in your history just isn’t good enough. As it turns out, the shell is not just a way of manually interacting with the operating system. It’s designed to also be a programming environment - meaning you can build your own programs with the same utilities you use on the command line. Generally we call these programs “*shell scripts*”, and they are a convenient way to make custom commands without needing other tools like compilers or interpreters.
 
 ### Writing a Command
 
-Let’s assume we want to always receive our fortunes from the `cowsay`er. fortunes are our data source, and `cowsay` is a filter process important to our oracular intelligence workflow. You never use a `fortune` without checking through `cowsay`, so why not replace your general version of `fortune` with one that always does `fortune | cowsay`?
+Let’s assume we want to always receive our `fortune`s from the `cowsay`er. `fortune`s are our data source, and `cowsay` is a filter process important to our oracular intelligence workflow. Our workers must never use a `fortune` without checking through `cowsay`, so why not replace your general version of `fortune` with one that always does `fortune | cowsay`?
 
 First, put `fortune | cowsay` into a new file named “`fortune`”. This is just for your own use for now, so be sure to create this file in your home directory.
 
@@ -791,23 +880,27 @@ echo "!!"
 
 Not only does `echo` see the text of your `fortune | cowsay` command - if you use up to check your history, you’ll see that your history now contains the `echo` command as it appeared after the line from your history was substituted.
 
-The `!!` is called a history expansion, and they provide lots of ways to retrieve your history in shorthand. For starters: `!!-1` is equivalent to `!!`. `!!-2` then refers to the second-to-last line in your history, `!!-3` refers to the third and so on.
+The `!!` is called a “*history expansion*”, and they provide lots of ways to retrieve your history in shorthand. For starters: `!!-1` is equivalent to `!!`. `!!-2` then refers to the second-to-last line in your history, `!!-3` refers to the third and so on.
 
-Like other advanced shell features, some history expansion operators differ depending on which shell you use. Since we’re using `bash` here, you can search `man bash` for “history expansion” to get the details specific to this environment.
+Like other advanced shell features, some history expansion operators differ depending on which shell you use. Since we’re using `bash` here, you can search `man bash` for “`history expansion`” to get the details specific to this environment.
 
 ### Running Your Script
 
 So you’ve got a file with a command you want to run. If you `bash fortune` then `bash` does read the file and run the commands within. You could also `bash < fortune`, which opens a shell and sends the commands on STDIN, but that’s not exactly what we’re looking for either.
 
-If you just write `fortune`, you get the `fortune` installed on the main system. The shell doesn’t know that you’re talking about the “fortune” file you made. Is this because the `fortune` command is special? Change the name of your file to “foo” and then run `foo`. (Remember, in UNIX, renaming a file is the same as `mv`ing it.)
+If you just write `fortune`, you get the `fortune` installed on the main system. The shell doesn’t know that you’re talking about the “fortune” file you made. Is this because the `fortune` command is special? Change the name of your file to “foo” and then run `foo`. (Recall that in Unix, renaming a file is the same as `mv`ing it.)
 
 Still no good. And even worse, there’s a new error now! Better change it back. What would the `cowsay`er think?
 
 ### How the Shell Finds Commands
 
-Sorry for the artificial suspense, but the real issue is that your shell is looking in the wrong place to begin with. `fortune` isn’t special - it’s just first in line. The shell already knows where a command named “fortune” is, so it doesn’t bother looking for the file named “`fortune`” in your home directory.
+Sorry for the artificial suspense, but the real issue is that your shell is looking in the wrong place to begin with. `fortune` isn’t special - it’s just first in line. The shell finds where the command “`fortune`” is first, so it doesn’t bother looking further for the script file named “`fortune`” in your working directory. There was no “`foo`” command, so when you changed the script to that name it did attempt to run but did not succeed.
 
-When you write `fortune` on the command line - whether you mean the original command or your script you’re asking for - the shell is interpreting that as a path. Think back to the earlier definitions. “`fortune`” is a relative path. ((Why?? Anchor this to a definition.)) Because it is the same textually as a command the shell can already find, that command takes precedence, and the shell stops checking before it searches for paths relative to your working directory.
+When you write “`fortune`” on the command line - whether you mean the original command or your script you’re asking for - the shell is interpreting that as a path. Think back to the earlier definitions.
+
+“`fortune`” is a relative path - it doesn’t specify where the root `/` is, so the shell looks relative to your working directory.
+
+Because it is the same textually as a command the shell can already find, that command takes precedence, and the shell stops checking before it searches for paths relative to your working directory.
 
 We can remove the ambiguity by providing an absolute path. There are a few ways you could write this. Any of these would work:
 
@@ -819,17 +912,21 @@ We can remove the ambiguity by providing an absolute path. There are a few ways 
 
 Do you agree or disagree that these are all absolute paths? Why or why not?
 
-OK, so `./fortune` or something similar works. Except it doesn’t, does it? You’re not getting the original `fortune` anymore. That’s an obstacle out of the way, at least. Keen eyes will note that the command is now failing with the same error as when we tried to call it `foo`.
+OK, so `./fortune` or something similar works. Except it doesn’t, does it? We still get an error.
+
+You’re not getting the original `fortune` anymore, however. That’s an obstacle out of the way at least. Keen eyes will note that the command is now failing with the same error as when we tried to call it `foo`.
 
 ### `#!`, or, a Very Special Interlude
 
-Perhaps you remember `chmod` - and maybe have even worked ahead - possibly by checking the `man` page - to overcome this “permission denied”. But wait! There’s a boring technical detail we can’t teach you with cute examples!
+Perhaps you remember `chmod` - and maybe have even worked ahead - possibly by checking the `man` pages - to overcome this “permission denied” error. But wait! There’s a boring technical detail we can’t teach you with cute examples!
 
-Remember earlier when we observed that files can look or be named in misleading ways? Sometimes scripts are ambiguous too. You might be using notation specific to `bash` and not another type of shell. On some systems, the shell may even be able to execute files written in languages other than shell script.
+Remember earlier when we observed that files can look or be named in misleading ways? Sometimes scripts are hard to identify too. You might be using notation specific to `bash` and not another type of shell. On some systems, the shell may even be able to execute files written in languages other than shell script.
 
-To tell your shell explicitly that you want this script to be interpreted in shell language, include `#!` as the first line of your “fortune” file. Use your preferred means to edit the file now. ((Ask the student to use cat or more to confirm?))
+To tell your shell explicitly that you want this script to be interpreted as shell language, include `#!` as the first line of your “`fortune`” file. Use your preferred means to edit the file now. ((Ask the student to use cat or more to confirm?))
 
-In hacker lingo, “`#`” is pronounced “hash” - or sometimes “sharp”, though that’s fallen out of favor - and “`!`” is “bang”. “`#!`” is informally read as “shebang” as a result. `#!` has some more details related to it - you can provide a path after it to your preferred shell or interpreter, if you know where it’s stored. For now just remember that if you don’t include `!#`, your scripts may work properly on some systems, but could be mistaken for different languages on others. Like specifying an absolute path, the “#!” leaves things unambiguous.
+In hacker lingo, “`#`” is pronounced “hash” - or sometimes “sharp”, though that’s fallen out of favor - and “`!`” is “bang”. “`#!`” is informally read as “*shebang*” as a result. `#!` has some more details related to it - you can provide a path after it to your preferred shell or interpreter, if you know where it’s stored.
+
+For now just remember that if you don’t include `!#`, your scripts may work properly on some systems, but could be mistaken for different languages on others. Like specifying an absolute path, the “#!” leaves things unambiguous.
 
 ### Give Yourself Permission
 
@@ -843,9 +940,9 @@ Maybe you’re in suspense, or maybe you worked ahead. In either case, do `./for
 
 ### `which`
 
-Again, there’s a command for that. `which` tells us where the shell is reading to dispatch a particular command. Try `which fortune`. What you’ll see is an absolute path - from the root directory - to the command you’ll get when you type `fortune`. That’s all that remains between you and unlimited `cowsay`.
+Again, there’s a command for that. `which` tells us where the shell is reading to dispatch a particular command. Try `which fortune`. What you’ll see is an absolute path (from the root directory) to the command you’ll get when you type `fortune`. That’s all that remains between you and unlimited `cowsay`.
 
-Did you notice that `chmod u+x fortune` worked without needing an absolute path? The shell found the one in your working directory without help. The shell (and `which`) look for things differently when they’re a command as opposed to a regular file. When “`fortune`” is in the position of a command at the front of the input, the shell uses different rules to interpret it than when it occurs as a parameter (after a command).
+Did you notice that `chmod u+x fortune` worked without needing an absolute path? The shell found the one in your working directory without help. The shell (and `which`) look for things differently when they’re a command as opposed to a regular file. When “`fortune`” is in the position of a command at the front of the input, the shell uses separate rules to interpret it than when it occurs as a parameter (after a command).
 
 ### The Shell Follows the `PATH`
 
@@ -853,21 +950,49 @@ Who decides where the shell looks for commands, or `which`? Unsurprisingly, it�
 
 A lot of the behavior of your shell environment can be customized. In our case, to determine where to dispatch a command, the shell looks at “`PATH`”. “`PATH`” is what’s known as an environment variable. An easy way to see what’s in it is `echo $PATH`.
 
-((Do we teach environment variables here to export PATH=~/:$PATH?))
+Why “`$PATH`” and not just “`PATH`”? The “`$`” tells the shell that what follows is a “*parameter expansion*”, similar to the history expansion earlier. Also like history expansion, parameter expansions can be used many ways. In this case when “`$`” is followed by a string as we’ve shown above, the expansion is replaced with the value of the variable named by the string.
 
-Why “`\$PATH`” and not just “`PATH`”? The “`\$`” tells the shell that what follows is a parameter expansion, similar to the history expansion earlier. Also like history expansion, parameter expansions can be used many ways. But specifically when “`\$`” is followed by a string as we’ve shown above, the expansion is replaced with the value of the variable named by the string.
+So what’s this in “`PATH`”? Perhaps you can identify the pattern.
 
-So what’s this in “`PATH`”? Perhaps you can identify the pattern - “`PATH`” is a series of paths delimited by colons. When attempting to resolve a command that looks like a relative path, the shell looks at the directories in PATH in turn and searches for matching filenames relative to each location.
+“`PATH`” isn’t a single “**path**”. “`PATH`” is a list of paths - specifically to directories - delimited by colons.
 
-((Should we break down the priority of the default PATH configuration and/or mention that the working directory comes at the end - also am I remembering that right?))
+When attempting to resolve a command that looks like a relative path, the shell looks at the directories in PATH in turn and searches for matching filenames relative to each location. Every directory in `PATH` is checked, in order, before the shell tries your working directory.
 
-((To add: how to set a variable))
+“`./fortune`” works where “`fortune`” did not because “`/home/[username]/fortune`” can’t match any other path found while looking through `PATH`.
 
-- ((Optionally, make a ~/bin and put the script in there))
+### Shell Variables
 
-((To add: how to export a variable and why))
+You can change a shell variable with the equals sign “`=`”. Formally this is called “*assignment*”.
 
-((To add: how to make the PATH configuration persistent with .bashrc))
+`PATH=~/:$PATH` does three things:
+
+- Expansions transform “`~/`” into the path to your home directory and “`$PATH`” into your current `PATH` value
+- The shell appends the expansion results together with the “`:`” in between
+- The shell then assigns the new results of the above operations into `PATH`, overwriting the original value
+
+Try `fortune` again. What did you get? The shell now looks in your home directory first!
+
+### Shell Variables and `export`
+
+Ordinarily, shell variables will go back to pre-specified values  when a new shell starts, such as if you start a new `bash` command within your current `bash` session. Some other shell features not discussed here also start new shell sessions as part of their operation.
+
+The “`export`” command allows you to make value changes available to other shells that your session creates. `export PATH=~/:$PATH` will add your home directory to `PATH` not just for you, but also for scripts you invoke or other programs that try to resolve command names through the shell. ((There has to be a better way to word that last clause))
+
+You’ll often see it related to the environment because of their useful functions, but `export` works with any shell variable, not just environment variables. It can be used to pass values between scripts in any number of ways.
+
+### Persistent Configuration
+
+Once your shell session ends - by logout or system shutdown - shell variables are forgotten just like variables in most other programming environments.
+
+The “default” behavior of your environment variables are determined largely by the operating system, the server that hosts the terminal/SSH session, and your shell. Much of the values aren’t default as much as they are specified by other parts of the system configuration.
+
+“*RC files*”, short for “**r**un **c**ommand” files, conventionally refer to configuration files that are run at the start of some process, often services like servers and shells. It’s sometimes written without capitalization as “rc files”, and also as “`.rc` files” because RC files are almost always hidden files.
+
+In `bash`, “`.bashrc`” is the RC file run at the beginning of a `bash` shell session. If you wanted the modified `PATH` above to be available any time you start `bash`, you could `echo “export PATH=~/:$PATH” >> ~/.bashrc”` to add a line containing the `export` to your RC file.
+
+RC files are just scripts, so the order of lines is only important insofar as the order of execution of the individual commands. Different situations might call for certain types of organization. Here we’re starting with a fresh file, so there’s only one place for `export` to go.
+
+In practice, you probably wouldn’t put your whole home directory on your `PATH` - then all your files would risk shadowing command names. Realistically you’d create a subdirectory like “`~/bin`” and keep your callable scripts there.
 
 # *Orphaned items:
 

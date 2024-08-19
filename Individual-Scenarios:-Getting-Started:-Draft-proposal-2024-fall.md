@@ -2,16 +2,14 @@
 
 ---
 
-Verifying content and finishing new content additions.
-
-Added names for items I believe other people are working on. Please don't feel that these have been assigned to you though! They're mostly for my reference to prioritize work. If a question mark is next to your name, it wasn't explicitly clear from my notes that you intended to work on that item, but I think it's related to something that was mentioned in the meeting.
+Rewriting questions. Annotating cut points, tasks prompts and questions.
 
 - @jwgranville 20240803 220500 GMT <br>
-last edit 20240815 185400 GMT
+last edit 20240819 230600 GMT
 
 ---
 
-**Currently this draft is being re-ordered. Please refrain from directly editing it. I hope to complete the reorder by 20240816. In the mean time, please coordinate contributions on this Google doc provided by @cookjackc:** [https://docs.google.com/document/d/1xuS_zjVVraxyxbNCk8t0Xyz05k3sWr2zxFg4UnSgOFY](https://docs.google.com/document/d/1xuS_zjVVraxyxbNCk8t0Xyz05k3sWr2zxFg4UnSgOFY)
+**Please refrain from deleting or overwriting in the draft copy. It would be helpful if new content was inserted in double parenthesis or under a bullet point (begin line with "- ") to make it easily identifiable while editing. Consider coordinating contributions on this Google doc provided by @cookjackc:** [https://docs.google.com/document/d/1xuS_zjVVraxyxbNCk8t0Xyz05k3sWr2zxFg4UnSgOFY](https://docs.google.com/document/d/1xuS_zjVVraxyxbNCk8t0Xyz05k3sWr2zxFg4UnSgOFY)
 
 ---
 

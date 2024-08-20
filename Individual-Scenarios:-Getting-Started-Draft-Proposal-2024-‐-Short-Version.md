@@ -1,3 +1,9 @@
+Still working on cuts in sections four and five. This version cuts about 20% of the sentences and 25% words/estimated reading time, though the reading time estimate is dubious due to the presence of code quotes and other diagrammatic information.
+
+- @jwgranville 20240820 200200 GMT
+
+---
+
 **This version is for editorial review only and not to be used directly in the scenario file. Please ask Jack or Joe for details.**
 
 ---

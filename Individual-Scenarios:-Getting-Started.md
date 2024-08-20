@@ -7,6 +7,7 @@ Sub-pages:
 - [Summer 2023 edit](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started:-Legacy-edit-Summer-2023)
 - [Summer 2024 edit aka Getting Started 2.0](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started:-Legacy-edit-Summer-2024-aka-Getting-Started-2.0)
 - [Fall 2024 draft proposal](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started:-Draft-proposal-2024-fall) ***Currently in progress**
+- [Fall 2024 draft proposal - short version](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started-Draft-Proposal-2024-%E2%80%90-Short-Version) **Review only, don't use/edit**
 
 Topics in this page:
 - [Current Work](#Current-Work)

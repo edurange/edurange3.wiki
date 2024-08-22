@@ -1,3 +1,7 @@
+[Back to [Getting Started](https://github.com/edurange/edurange3/wiki/Individual-Scenarios:-Getting-Started)]
+
+---
+
 Still working on cuts in sections four and five. This version cuts about 20% of the sentences and 25% words/estimated reading time, though the reading time estimate is dubious due to the presence of code quotes and other diagrammatic information.
 
 - @jwgranville 20240820 200200 GMT

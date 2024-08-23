@@ -5,15 +5,15 @@
 ---
 
 Index:
-- Level 1: the new Getting Started
+- [Level 1: the new Getting Started](#level-1)
   - In the fashion of the original with minimal repetition of tasks
   - Intention is to present students with new information and verify acquisition
   - Introduces shell concepts, man and apropos, filesystem navigation, filename expansion, glob patterns, pwd, cd, ls, mv, cp, mkdir, chmod, sudo, file, find, cat, touch, echo, md5sum, less, more, tail, nano/pico, STDIO, redirection, sort, uniq, grep, regular expressions
-- Level 2: the new File Wrangler
+- [Level 2: the new File Wrangler](#level-2)
   - Uses the same subject matter as Getting Started with questions/tasks at a higher level
   - Assumes students don't need definitions and background; guide content is limited to questions, tasks and necessary context
   - Intention is to have students apply and extend existing knowledge
-- Level 3: new scripting exercise
+- [Level 3: new scripting exercise](#level-3)
   - Integrates commands introduced above
   - Intention is to walk students through an integrative activity
   - Applies concepts: redirection, filter utilities, shell expansions

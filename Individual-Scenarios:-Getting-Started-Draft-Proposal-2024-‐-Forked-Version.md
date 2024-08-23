@@ -5,6 +5,7 @@
 **New version to be forked into three shorter scenarios. Currently making some content edits based on reviews, and making continuity checks for references to materials that will be separate in the forked version.**
 
 - @jwgranville 20240823 155700 GMT
+  last edited 20240823 172200 GMT
 
 ---
 
@@ -105,7 +106,7 @@ Means the literal text “`example`”, followed by a space, followed by an argu
 
 You would not write “`example argument`” based on this description. Instead, “`argument`” is a name for text you should replace. Why? Because generally commands follow this pattern:
 
-```sh
+```
 <command name> <argument 1> <argument 2> ... <argument N>
 ```
 
@@ -151,7 +152,7 @@ Angle brackets might be used where whitespace is not available: “`/home/<usern
 
 In some places where there might be ambiguities or command line syntax otherwise doesn’t apply, angle brackets “`<>`” may also be used to indicate metatextual substitution. An example of such as used previously:
 
-```sh
+```
 <command name> <argument 1> <argument 2> ... <argument N>
 ```
 
@@ -368,7 +369,7 @@ You can hit tab to complete a path on the command line. If the path you’ve typ
 
 </short>
 
-Tab completion even works for other commands on many shells. Behavior varies according to the command and what parameters have been provided. If the shell doesn’t have a policy for a particular command it will fall back to trying to find paths for tab completion.
+Tab completion even works for other commands on many shells. Behavior varies according to the command and what arguments have been provided. If the shell doesn’t have a policy for a particular command it will fall back to trying to find paths for tab completion.
 
 <short>
 
@@ -418,7 +419,7 @@ Explain your answers.
 
 </short>
 
-Paths are case sensitive because it is actually the “*filesystem*” - the data format that defines how files are physically stored on disk - that specifies case sensitivity. Other parts of commands may or may not be case sensitive. Commands themselves are not. Command parameters that are not paths may or may not be. Flags or single-character options often are. Be mindful of capitalization when reading definitions and examples in `man` pages.
+Paths are case sensitive because it is actually the “*filesystem*” - the data format that defines how files are physically stored on disk - that specifies case sensitivity. Other parts of commands may or may not be case sensitive. Commands themselves are not. Command arguments that are not paths may or may not be. Flags or single-character options often are. Be mindful of capitalization when reading definitions and examples in `man` pages.
 
 Most Unix systems have case sensitive filesystems, though they can be optionally configured to be case insensitive. Systems in eduRange exercises are case sensitive.
 
@@ -428,7 +429,7 @@ Most Unix systems have case sensitive filesystems, though they can be optionally
 
 Whitespace characters like spaces are allowed in filenames. They have double meaning in shell commands though, because they are used to separate the command and its arguments.
 
-When a filename or other parts of a path have literal spaces in them, you will need to precede each space character with a backslash “`\`”, also known as the “*escape character*”. `\` tells the shell to interpret the following character as a literal that’s part of the current input parameter rather than reading it as a delimiter between parameters. The alternative is to put the entire parameter in quotes, which also has the effect of telling the shell to read it all as a single parameter.
+When a filename or other parts of a path have literal spaces in them, you will need to precede each space character with a backslash “`\`”, also known as the “*escape character*”. `\` tells the shell to interpret the following character as a literal that’s part of the current input argument rather than reading it as a delimiter between arguments. The alternative is to put the entire string in quotes, which also has the effect of telling the shell to read it all as a single argument.
 
 If you have a file with spaces in its name, then use tab completion to refer to it, you’ll see that the shell inserts escapes before the spaces automatically.
 
@@ -754,7 +755,7 @@ An example as discussed earlier:
 find . *foo*
 ```
 
-- First the “`.`” parameter is a path that tells `find` where to start the search; in this case it's the current working directory. (Remember the dot is shorthand for the directory where you are. We could also give a relative path like “`bar`” or an absolute path from the root “`/`”. Wherever you’d like to search from.)
+- First the “`.`” argument is a path that tells `find` where to start the search; in this case it's the current working directory. (Remember the dot is shorthand for the directory where you are. We could also give a relative path like “`bar`” or an absolute path from the root “`/`”. Wherever you’d like to search from.)
 - Second, we provide an expression for a filename. Here we’ve provided a glob pattern, “`*foo*`”. The `*`s on either side mean that we want everything with `foo` in the name, regardless of what is around it. The `*` can be any string, including an empty string, so “`foo`”, “`myfoo`”, “`foobar`” and “`event food vendors.txt`” would all be valid matches.
 
 Maybe you noticed on the `man` page - `find` has lots of options. Many of them are related to how the search is performed and reported.
@@ -1173,9 +1174,9 @@ The “`sort`” command is a tool that is used to **sort** lines of text. It’
 
 - The option `-r` sorts the list in reverse order.
 - The option `-n` will sort the list numerically.
-- You can sort a specific column using the option `-k` and a numeric parameter.
+- You can sort a specific column using the option `-k` and a numeric argument.
 
-One use for the `sort` command is to the output of a shell command, such as `ls`, through the use of a pipe.
+One use for the `sort` command is to reorder the output of a shell command, such as `ls`, through the use of a pipe.
 
 <task>
 
@@ -1360,7 +1361,7 @@ Sometimes browsing back in your history just isn’t good enough. As it turns ou
 
 ## When You Need Your Own Command
 
-Let’s assume we want to always receive our `fortune`s from the `cowsay`er. `fortune`s are our data source, and `cowsay` is a filter process important to our oracular cyberintelligence workflow. Our workers must never use a `fortune` without checking through `cowsay`, so why not replace the general version of `fortune` with one that always does `fortune | cowsay`?
+Let’s assume we want to always receive our `fortune`s from the `cowsay`er. `fortune`s are our data source, and `cowsay` is a filter process important to our oracular cyberintelligence workflow. Our technicians must never use a `fortune` without checking through `cowsay`, so why not replace the general version of `fortune` with one that always does `fortune | cowsay`?
 
 ### Create a Script File
 
@@ -1397,9 +1398,9 @@ So you’ve got a file with shell commands in it and you want it to run. If you 
 
 If you just write “`fortune`” on the command line, you get the `fortune` command installed on the main system. The shell doesn’t know that you’re talking about the “`fortune`” script file you made. Is the other `fortune` special because it is a command?
 
-Change the name of your file to “foo” and then run `foo`. (Recall that in Unix, renaming a file is achieved by `mv`ing it.)
+Change the name of your file to “`foo`” and then try to run it as `foo`. (Recall that in Unix, renaming a file is achieved by `mv`ing it.)
 
-Still no good. And even worse, there’s a new error now! Better change it back. What would the `cowsay`er think?
+Still no good. Even worse, there’s a new error now! Better change it back. What would the `cowsay`er think?
 
 ### How the Shell Locates Commands
 
@@ -1407,7 +1408,9 @@ Sorry for the artificial suspense, but the real issue is that your shell is look
 
 The `fortune` command isn’t special - it’s just first in line. The shell finds where the command “`fortune`” is first, so it doesn’t bother looking further for the script file named “`fortune`” in your working directory.
 
-There was no “`foo`” command, so when you changed the script to that name it did actually attempt to run, but did not succeed in starting because you weren’t allowed to run your file.
+There was no “`foo`” command, So when you changed the script to that name and called it, the shell did actually attempt to run it. But the shell did not succeed in starting it because you weren’t allowed to run that file.
+
+So there are actually two obstacles here: the shell is calling the original “`fortune`” command instead of our script, and also we don’t have the permissions (“*privileges*”) to execute our script file.
 
 ### Commands Are Found Using Paths
 
@@ -1417,19 +1420,23 @@ When you write “`fortune`” on the command line - whether you mean the origin
 
 Because it is the same textually as a command the shell can already find, that command takes precedence, and the shell stops checking before it searches for paths relative to your working directory.
 
-We can remove the ambiguity by providing an absolute path. There are a few ways you could write this. Any of these would work:
+We can remove the ambiguity by providing a path that can’t be mistaken for the path to the original “`fortune`” command by the shell - a path that leads only to our script file.
+
+There are a few ways you could write this.
+
+- You can provide an absolute path all the way from `/`.
+- You can provide a path that gets evaluated to an absolute path by filename or tilde expansion.
+- You can also rename your script so that it doesn’t shadow the name of another command, but here our intention is to do exactly that.
+
+Any of these would work:
 
 ```sh
+/home/[username]/fortune
 ./fortune
 ~/fortune
-/home/[username]/fortune
 ```
 
-<question>
-
-Do you agree or disagree that these are all absolute paths? Why or why not?
-
-</question>
+In practice, you’ll see people using a dot prefix like “`./fortune`” a lot, because it essentially means “*the ‘`fortune`’ file in my current working directory*”.
 
 OK, so “`./fortune`” or something similar gets the right file. Except it still doesn’t work, does it? We still get an error.
 
@@ -1441,7 +1448,15 @@ Perhaps you remember `chmod` - and maybe have even worked ahead - possibly by ch
 
 Sometimes scripts are hard to identify. You might be using notation specific to `bash` and not another type of shell. On some systems, the shell may even be able to execute files written in languages other than shell script.
 
-To tell your shell explicitly that you want a script to be interpreted as shell language, include `#!` as the first line of your “`fortune`” file. Use your preferred means to edit the file now.
+To tell your shell explicitly that you want a script to be interpreted as shell language, include “`#!`” as the first line. You need to specify the absolute path to the shell the script is intended for after the `#!`.
+
+How do you find the absolute path of your shell? In eduRange we use `bash`, so an easy way is to use `which bash`. `which` tells us where the shell found the executable used when calling a particular command.
+
+<task>
+
+Try it. Now that you’ve confirmed precisely where `bash` is installed, add “`#!`” and the `bash` path to your “`fortune`” script. Whitespace is optional, so both “`#!<path>`” and “`#! <path>`” will work.
+
+Use your preferred means to edit the script file now.
 
 ((Ask the student to use cat or more to confirm?))
 
@@ -1453,25 +1468,25 @@ For now just remember that if you don’t include `#!`, your scripts may work pr
 
 So if you haven’t already, get in there and make your script executable. Don’t know what that means? `man chmod` - we believe in you! We trust you to verify your understanding, but do note that you can `chmod u+x fortune` to make it quick.
 
-((Discuss absolute/numeric vs symbolic input modes?)) - Taylor?
-
 ((To add: testing the script))
 
 Maybe you’re in suspense, or maybe you worked ahead. In either case, do `./fortune`. If things went according to plan, you received a revelation from the `cowsay`er. Only one hurdle remains - why can’t we just write `fortune`?
 
-### `which`
+### `which fortune` Is It?
 
-Again, there’s a command for that. `which` tells us where the shell found the executable used when calling a particular command. Try `which fortune`. What you’ll see is an absolute path (from the root directory) to the command you’ll get when you type `fortune`. That’s all that remains between you and unlimited `cowsay`.
+Try `which fortune`. What you’ll see is an absolute path (from the root directory) to the command you’ll get when you type `fortune`. That’s all that remains between you and unlimited `cowsay`.
 
 ((Could compare commands that are in /bin vs /usr/bin here but it seems like a digression))
 
-Did you notice that `chmod u+x fortune` worked without needing an absolute path? The shell found the one in your working directory without help. The shell (and `which`) look for things differently when they’re a command as opposed to a regular file. When “`fortune`” is in the position of a command at the front of the input, the shell uses separate rules to interpret it than when it occurs as a parameter (after a command).
+Did you notice that `chmod u+x fortune` worked without needing an absolute path? The shell found the one in your working directory without help. The shell (and `which`) look for things differently when they’re a command as opposed to a regular path argument.
+
+When “`fortune`” is in the position of a command at the front of the input, the shell uses separate rules to interpret it than when it occurs as an argument (after a command).
 
 ### The Shell Follows `PATH`
 
 Who decides where the shell looks for commands, or `which`? Unsurprisingly, it’s you.
 
-A lot of the behavior of your shell environment can be customized. In our case, to determine where to dispatch a command, the shell looks at “`PATH`”. “`PATH`” is what’s known as an environment variable. An easy way to see what’s in it is `echo $PATH`.
+A lot of the behavior of your shell environment can be customized. In our case, to determine where to dispatch a command, the shell looks at “`PATH`”. “`PATH`” is what’s known as an environment variable. An easy way to see what’s in it is to `echo $PATH`.
 
 Why “`$PATH`” and not just “`PATH`”? The “`$`” tells the shell that what follows is a “*parameter expansion*”, similar to the history expansion earlier. Also like history expansion, parameter expansions can be used many ways. In this case when “`$`” is followed by a string as we’ve shown above, the expansion is replaced with the value of the variable named by the string.
 
@@ -1479,7 +1494,7 @@ So what’s this in “`PATH`”? Perhaps you can identify the pattern.
 
 “`PATH`” isn’t a single “**path**”. “`PATH`” is a list of paths - specifically to directories - delimited by colons.
 
-When attempting to resolve a command that looks like a relative path, the shell looks at the directories in PATH in turn and searches for matching filenames relative to each location. Every directory in `PATH` is checked, in order, before the shell tries your working directory.
+When attempting to resolve a command that looks like a relative path, the shell looks at the directories in `PATH` in turn and searches for matching filenames relative to each location. Every directory in `PATH` is checked, in order, before the shell tries your working directory.
 
 “`./fortune`” works where “`fortune`” did not because “`/home/[username]/fortune`” can’t match any other path found while looking through `PATH`.
 
@@ -1489,31 +1504,38 @@ You can change a shell variable with the equals sign “`=`”. Formally this is
 
 `PATH=~/:$PATH` does three things:
 
-- Expansions transforms “`~/`” into the path to your home directory and “`$PATH`” into your current `PATH` value
+- Expansions transform “`~/`” into the path to your home directory and “`$PATH`” into your current `PATH` value
 - The shell appends the expansion results together with the “`:`” in between
 - The shell then assigns the new results of the above operations into `PATH`, overwriting the original value
 
-Try `fortune` again. What did you get? The shell now looks in your home directory first!
+Assign the `PATH` variable and try `fortune` again.
+
+```sh
+PATH=~/:$PATH
+fortune
+```
+
+What did you get? The shell should now look in your home directory first.
 
 ### Shell Variables and `export`
 
-Ordinarily, shell variables will go back to pre-specified values  when a new shell starts, such as if you start a new `bash` command within your current `bash` session. Some other shell features not discussed here also start new shell sessions as part of their operation.
+Ordinarily, shell variables will go back to pre-specified values when a new shell starts, such as if you started a new `bash` command within your current `bash` session. Some other shell features not discussed here also start new shell sessions as part of their operation.
 
-The “`export`” command allows you to make value changes available to other shells that your session creates. `export PATH=~/:$PATH` will add your home directory to `PATH` not just for you, but also for scripts you invoke or other programs that try to resolve command names through the shell. ((There has to be a better way to word that last clause))
+The “`export`” command allows you to make value changes available to other shells that your session creates. `export PATH=~/:$PATH` will add your home directory to `PATH` not just for you, but also for scripts you invoke or other programs that check the `PATH` variable through the shell. ((There has to be a better way to word that last clause))
 
 You’ll often see it related to the environment because of their useful functions, but `export` works with any shell variable, not just environment variables. It can be used to pass values between scripts in any number of ways.
 
 ## Persistent Configuration
 
-Once your shell session ends - by logout or system shutdown - shell variables are forgotten just like variables in most other programming environments.
+Just like variables in most other programming environments, once your shell session ends - by logout or system shutdown - shell variables are forgotten.
 
-The “default” behavior of your environment variables are determined largely by the operating system, the server that hosts the terminal/SSH session, and your shell. Much of the values aren’t default as much as they are specified by other parts of the system configuration.
+The “default” behavior of your environment variables are determined largely by the operating system, the server that hosts the terminal/SSH session, and your shell. The values aren’t default as much as they are specified by other parts of the system configuration.
 
 You can provide the shell with information on how you’d like your environment configured, and it will be layered on top of the defaults.
 
 ### `.profile` and Run Command Files
 
-“*RC files*”, short for “**r**un **c**ommand” files, conventionally refer to configuration files that are run at the start of some process; for instance, services like servers and shells. They’re sometimes referred to without capitalization as “rc files”, and also as “`.rc` files” because RC files are almost always hidden files.
+“*RC files*”, short for “**r**un **c**ommand” files, conventionally refer to configuration files that are run at the start of some process; for instance, services like servers and shells. They’re sometimes written without capitalization as “rc files”, and also as “`.rc` files” because RC files are almost always hidden files.
 
 “`.profile`” is a standard RC file that shells run at the beginning of a shell session. If you wanted the modified `PATH` above to be available any time you start `bash`, you could `echo “export PATH=~/:$PATH” >> ~/.profile”` to add a line containing the `export` to your RC file.
 

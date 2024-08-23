@@ -4,8 +4,8 @@
 
 **New version to be forked into three shorter scenarios. Currently making some content edits based on reviews, and making continuity checks for references to materials that will be separate in the forked version.**
 
-- @jwgranville 20240823 155700 GMT
-  last edited 20240823 172200 GMT
+- @jwgranville 20240823 155700 GMT <br>
+last edited 20240823 172200 GMT
 
 ---
 

@@ -18,6 +18,7 @@ Index:
   - Uses the same subject matter as Getting Started with questions/tasks at a higher level
   - Assumes students don't need definitions and background; guide content is limited to questions, tasks and necessary context
   - Intention is to have students apply and extend existing knowledge
+  - Filesystem/environment should be similar/identical to level 1
 - [Level 3: new scripting exercise](#level-3)
   - Integrates commands introduced above
   - Intention is to walk students through an integrative activity

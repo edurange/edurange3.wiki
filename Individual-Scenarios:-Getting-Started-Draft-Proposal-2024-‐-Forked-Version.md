@@ -2,6 +2,10 @@
 
 ---
 
+**New version to be forked into three shorter scenarios. Currently making some content edits based on reviews, and making continuity checks for references to materials that will be separate in the forked version.**
+
+- @jwgranville 20240823 155700 GMT
+
 ---
 
 Index:

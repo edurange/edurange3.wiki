@@ -1243,10 +1243,6 @@ TASK: There is a directory in your home called `textfiles`. Inside are three fil
 
 </short>
 
-The following tip is not required, but if you want an extra challenge, there are ways to accomplish this task in one line. Here is one way: `echo "one"; echo "two"; echo "three"`
-
-((We never introduce ; so this is a poor example))
-
 ((Original question 5?: What command or list of commands did you use to create a file with the contents of the three files in the textfiles directory? (Endless approaches, this question will not be graded automatically)))
 
 ### Tip: Use Redirection to Filter Output Streams

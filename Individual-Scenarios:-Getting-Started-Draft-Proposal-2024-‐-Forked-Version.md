@@ -48,6 +48,10 @@ Index:
 	- How to read and write files
 	- How to identify different types of file data
 - Redirection and Command Composition: the Shell as a Programming Environment
+	- I/O redirection
+	- Composing commands with pipes
+	- Filters
+	- Regexes
 
 ((Correct absolute/relative path discussion))
 
@@ -55,35 +59,45 @@ Index:
 
 ### Your Briefing
 
-Welcome to eduRange. Malicious influences are a reality in this world. In computing, we must learn to protect ourselves from the possibility of invasive and covert attacks. We must protect our data. We must understand the fundamentals of our systems in order to steward them into the future.
+Welcome to eduRange.
 
-Before you can complete the other parts of your training you may need to strengthen your command line skills. That’s what we’ll work on here.
+Malicious influences are a reality in this world. In computing, we have to protect ourselves from the possibility of invasive and covert actions by bad actors. To safeguard ourselves and others from attack, we must first understand the fundamentals of the systems we steward.
 
-((Security is a narrow framing. Could be improved by speaking to the role of security in the context of workplaces/applications - why is it important to the rest of a company/organization? What exists outside the world of security nodes attacking one another?))
+Before you can complete the other parts of your training you may need to strengthen your command line skills. That’s what we’ll focus on here.
 
 ### How to Connect
 
-Use the credentials and IP address provided on the scenario page to SSH into the exercise. SSH, short for “**S**ecure **Sh**ell Protocol”, is an important communication standard that is used in most of our scenarios, so you need some minimal knowledge on how to use it on your OS. Please be sure that you have a working SSH terminal client and are able to connect to the eduRange sessions SSH address before proceeding.
+SSH, short for “**S**ecure **Sh**ell Protocol”, is an important communication standard that is used broadly in cybersecurity applications and appears in near all of our scenarios.
+
+- You’ll need a basic familiarity with connecting to SSH hosts using your preferred OS to use eduRange.
+- Please be sure that you have a working SSH terminal client and are able to connect to the eduRange sessions SSH address before proceeding.
+
+Use the credentials and IP address provided on the scenario page to SSH into the exercise.
 
 ## Using the Terminal Commands in the Unix shell
 
-When using your computer (Mac, Linux, Windows), you often need to interact with the operating system to access shared resources like disk storage or external hardware. A “*shell*” is a program that allows you to interact with the OS in text mode, also called a “***c**ommand **l**ine **i**nterface*” or CLI.
+When using your computer (Mac, Linux, Windows), you often need to interact with the operating system to access shared resources like disk storage or external hardware.
+
+- A “*shell*” is a program that allows you to interact with the OS in text mode, also called a “***c**ommand **l**ine **i**nterface*” or CLI.
 
 “***G**raphical **u**ser **i**nterfaces*” (GUI) are generally designed to simplify and expedite user interactions. However, they can sometimes restrict the user beyond that requirement. Text-based interfaces are more complex by comparison, but they allow more freedom.
 
-To get into the guts of your computer and really to control it we will learn how to use the command line. The device and/or software that connects you to the command line can sometimes be called a “*terminal*”. The software that provides the command line interface itself on the host computer is called the “*shell*” because it wraps around the operating system.
+To get into the guts of your computer and really to control it we will learn how to use the command line.
+
+- The device and/or software that connects you to the command line can sometimes be called a “*terminal*”.
+- The software that provides the command line interface itself on the host computer is called the “*shell*” because it wraps around the operating system.
 
 </short>
 
 ### `bash` and Other Shells
 
-In eduRange we use the “***B**ourne **A**gain **Sh**ell*”, “`bash`”. `bash` owes its name to one of the first shells, the “*Bourne **Sh**ell*” “`sh`”, originally by Bell Laboratories. `bash` was created by the GNU Project and Free Software Foundation as part of the open source movement.
+In eduRange we use the “***B**ourne **A**gain **Sh**ell*”, “`bash`”.
 
-There are other shells, though. Many common Unix-like operating systems come with more than one installed. When working outside of eduRange, remember that you may not always be presented with a `bash` shell by default.
+`bash` owes its name to one of the first shells, the “*Bourne **Sh**ell*” “`sh`”, originally by Bell Laboratories. `bash` was created by the GNU Project and Free Software Foundation as part of the open source movement.
 
-Shells and many other programs on the command line have different and alternative versions. It helps to check documentation regularly, because there are too many details to remember practically.
+- There are other shells, though. Many common Unix-like operating systems come with more than one installed. When working outside of eduRange, remember that you may not always be presented with a `bash` shell by default.
 
-((Should we direct them to echo $$ to check their shell? We don’t cover expansions like $$ at all, just variables))
+Shells and many other programs on the command line have different and alternative versions. It helps to check documentation when in doubt, because there are too many details to remember practically.
 
 <short>
 
@@ -103,7 +117,8 @@ If that command takes “*arguments*” after it, those arguments are separated 
 example argument
 ```
 
-Means the literal text “`example`”, followed by a space, followed by an argument. Here I’ve called that argument “*argument*” just to introduce the idea, but in practice people will try to use descriptive names to indicate the use or meaning of the argument.
+- The above means the literal text “`example`”, followed by a space, followed by an argument.
+- Here I’ve called that argument “*argument*” just to introduce the idea, but in practice people will try to use descriptive names to indicate the use or meaning of the argument.
 
 You would not write “`example argument`” based on this description. Instead, “`argument`” is a name for text you should replace. Why? Because generally commands follow this pattern:
 
@@ -111,7 +126,8 @@ You would not write “`example argument`” based on this description. Instead,
 <command name> <argument 1> <argument 2> ... <argument N>
 ```
 
-The command receives the arguments as a list according to the order you specified them. So when you’re talking about the command line input “`example argument`” you know “`argument`” is shorthand for whatever came after the command name.
+- The command receives the arguments as a list according to the order you specified them.
+- So when you’re talking about the command line input “`example argument`” you know “`argument`” is shorthand for whatever came after the command named “`example`”.
 
 “`ls`” is a command that’s used for viewing files in a directory. By itself, it looks at the directory you are currently working in. But it can be given *arguments* to change where it looks and how it displays what it finds.
 
@@ -121,13 +137,17 @@ You might see the use of `ls` described like this:
 ls [argument ...]
 ```
 
-In the above statement, “`ls`” is the literal text you’d enter, followed by a space.
+- In the above statement, “`ls`” is the literal text you’d enter, followed by a space.
 
-What about the square brackets “`[]`”, then? Square brackets indicate an argument that is not required but can be provided for alternative or extra behavior.
+What about the square brackets “`[]`”, then?
 
-The “`...`” indicates that you can give as many arguments as you like. Inside the square brackets “`[]`” their meanings combine: “`[argument ...]`” means “*zero or more arguments*”.
+- Square brackets indicate an argument that is not required but can be provided for alternative or extra behavior.
+- Additionally, the “`...`” indicates that you can give as many arguments as you like.
+- With “`...`” inside the square brackets “`[]`” their meanings combine: “`[argument ...]`” means “*zero or more arguments*”.
 
-In this case, you can give `ls` *paths* - the locations of directories or files. If the path is a directory, `ls` will list the files inside it. If you provide more than one path, `ls` will list each in turn. Some paths you might try are “`.`”, “`/`”, “`~`”, “`/bin`” and “`/home`”
+In this case, you can give `ls` *paths* - the locations of directories or files. If the path is a directory, `ls` will list the files inside it. If you provide more than one path, `ls` will list each in turn. 
+
+Some paths you might try are “`.`”, “`/`”, “`~`”, “`/bin`” and “`/home`”
 
 <task>
 
@@ -147,23 +167,27 @@ Code quote blocks like this indicate a prompt you should type in, or something y
 
 When new definitions are introduced, “quotes *with italics*” will be used.
 
-Usually we’ll be discussing text as it appears on the command line. As such, the above conventions describing commands and their arguments will generally be observed.
+Usually we’ll be discussing text as it appears on the command line. As such, the earlier conventions describing commands and their arguments will generally be observed.
 
 Angle brackets might be used where whitespace is not available: “`/home/<username>`” means the string “`/home/`” followed immediately by a user name, with no space in between.
 
-In some places where there might be ambiguities or command line syntax otherwise doesn’t apply, angle brackets “`<>`” may also be used to indicate metatextual substitution. An example of such as used previously:
+- In some places where there might be ambiguities or command line syntax otherwise doesn’t apply, angle brackets “`<>`” may also be used to indicate metatextual substitution.
+
+An example of such as used previously:
 
 ```
 <command name> <argument 1> <argument 2> ... <argument N>
 ```
 
-- “`<command name>`” indicates a location where the text of a command would be
-- “`<argument 1`”, “`<argument 2>`” indicate the position of arguments
-- “`...`” indicates logical/mathematical repetition
+- “`<command name>`” indicates a location where the text of a command would be.
+- “`<argument 1`”, “`<argument 2>`” indicate the position of arguments.
+- “`...`” indicates logical/mathematical repetition.
 
 ## `man` Pages
 
-“*`man` pages*" is short for “**man**ual” pages. These are text documents with lots of information on things installed on your system. “`man`” is a command for reading the `man` pages. Remember the command we did for listing our files, `ls`? Let's find that `man` page.
+“*`man` pages*" is short for “**man**ual” pages. These are text documents with lots of information on things installed on your system. “`man`” is a command for reading the `man` pages.
+
+Remember the command we did earlier, `ls`? Let's find that `man` page.
 
 <task>
 
@@ -173,35 +197,47 @@ Type:
 man ls
 ```
 
-To exit `man`, just type `q`.
+To exit `man`, just type “`q`” to “***q**uit*”.
 
 <question>
 
-Open the `man` page for `cp`. What option would provide verbose output? It’s worth noting that many commands provide this option, not just `cp`.
+Open the `man` page for `cp`. What option would provide verbose output? It’s worth noting that many commands provide an option with this name, not just `cp`.
 
 </question>
 
-`man` pages are an important resource because they are specific to the software actually installed on the system you’re currently using. Some commands have different behavior depending on their version.
+- `man` pages are an important resource because they are specific to the software actually installed on the system you’re currently using.
+- Some commands have different behavior depending on their version.
+- An online resource may or may not have information specific to your system, but `man` always contains documentation for what you have installed.
 
 </short>
 
-There are even entirely different implementations of some programs - even shells, as mentioned earlier. When it comes to shell information remember to ask `man` about the right shell. In eduRange that will be `man bash`, but the default shell on your own systems might vary.
+There are even entirely different implementations of some programs - including shells, as mentioned earlier. When it comes to shell information remember to ask `man` about the right shell. In eduRange that will be `man bash`, but the default shell on your own systems might vary.
 
 <short>
 
 ### `man` Page Key Points: SYNOPSIS and EXAMPLES
 
-For many commands, there’s an overwhelming amount of information  in the `man` pages.
+For many commands, there’s an overwhelming amount of information in the `man` pages. The pages are divided up into sections.
 
-The pages are divided up into sections. Most every `man` page includes two particularly useful sections: a *synopsis* showing how the command is written in the format discussed earlier, and a series of *examples* showing exact instances of the command in particular uses.
+Most every `man` page includes two particularly useful sections:
 
-When in a `man` page, you can type a slash “`/`” to search for text. The headers are in all capitals, so after opening up a particular page, to search for the synopsis you’d type:
+- A *synopsis* showing how the command is written in the format discussed earlier, and 
+- A series of *examples* showing exact instances of the command in particular uses.
+
+When in a `man` page, you can type a slash “`/`” to search for text.
+
+The headers are in all capitals, so after opening up a particular page, to search for the synopsis you’d type:
 
 ```sh
 /SYNOPSIS
 ```
 
-and then hit enter. `man` will highlight all instances of the text “`SYNOPSIS`”. Typing “`n`” will bring you to the “**n**ext” search result, and “`b`” will take you “**b**ack”. Remember, “`q`” to “**q**uit”.
+and then hit enter.
+
+- `man` will highlight all instances of the text “`SYNOPSIS`”.
+- Typing “`n`” will bring you to the “**n**ext” search result.
+- “`b`” will take you “**b**ack”.
+- Remember, “`q`” to “**q**uit” when you’re done.
 
 <task>
 
@@ -218,7 +254,7 @@ man ls
 
 `man` pages describe some pretty complicated features, and the explanations of how they’re used are dense. There’s some shorthand you should know.
 
-An argument prefixed with a hyphen “`-`” is called an “*option*”. Options are indicated by a single character, so they can be combined into one string after the “`-`”.
+- An argument prefixed with a hyphen “`-`” is called an “*option*”. Options are indicated by a single character, so they can be combined into one string after the “`-`”.
 
 Options are used when commands have many alternate modes that can be combined. Imagine a `man` page with this command synopsis:
 
@@ -226,9 +262,11 @@ Options are used when commands have many alternate modes that can be combined. I
 example [-abc]
 ```
 
-The above text would suggest that the command “`example`” can receive any combination of the options “`-a`”, “`-b`” or “`-c`”.
+- The above text would suggest that the command “`example`” can receive any combination of the options “`-a`”, “`-b`” or “`-c`”.
 
-Some commands may have extra rules about how options are specified or used - for now, just try to remember that options are a special type of argument. One key difference is that options can often come in any order, because they have specific names. Arguments without specified names can only be distinguished by their order.
+Some commands may have extra rules about how options are specified or used - for now, just try to remember that options are a special type of argument.
+
+One key difference is that options can often come in any order, because they have specific names. Arguments without specified names can only be distinguished by their relative position.
 
 A vertical bar “`|`” should be read like a logical “or” in a command synopsis. ((Simplest real example?))
 
@@ -236,7 +274,7 @@ A vertical bar “`|`” should be read like a logical “or” in a command syn
 example [-a | -b]
 ```
 
-The above would indicate that `example` can take options “`-a`” or “`-b`” alone, but not both at the same time, in exception to the general convention that options can be combined arbitrarily.
+- The above would indicate that `example` can take options “`-a`” or “`-b`” alone, but not both at the same time - an exception to the general convention that options can be combined arbitrarily.
 
 Options can sometimes be followed by their own arguments.
 
@@ -246,23 +284,25 @@ example [-a] [-b optionarg] argument
 
 The above means:
 
-- `example` must be given an argument
+- `example` must be given an `argument` in any use
 - `example` can take an option “`-a`”
-- `example` can also take an option “`-b`” but it must be followed by an argument (which would be referred to here as “`optionarg`” if this description had any more to tell about it)
+- `example` can also take an option “`-b`” but it must be followed by its own argument (which would be referred to as “`optionarg`” in `man` page text)
 
 <short>
 
 ## `apropos`
 
-“`apropos`” searches all `man` pages for some given text (meaning “*to the purpose; fitly, opportunely*”, from “***aprop**riate*”).
+“`apropos`” searches all `man` pages for some given text - meaning “*to the purpose; fitly, opportunely*”, from “***aprop**riate*”.
 
-It’s useful when you aren’t sure what commands are relevant to the term you’re looking for, or can’t remember the proper spelling.
+- It’s useful when you aren’t sure what commands are relevant to the term you’re looking for, or can’t remember the proper spelling.
 
 `apropos` is often a wrapper for `man -k`. If a system lacks `apropos`, it may still have `man -k`.
 
 </short>
 
-`man` pages contain information about many topics, not just shell commands. `apropos` or `man -k` will return information on all `man` contents. To constrain `apropos` to just shell commands, use the option “`-s1`”. “`s`” is short for “**s**ection”. Pages on commands are contained in section one of `man`. You won’t need to refer to any other sections for this scenario.
+`man` pages contain information about many topics, not just shell commands. `apropos` or `man -k` will return information on all `man` contents, including things you can’t do on the shell.
+
+To constrain `apropos` to just shell commands, use the option “`-s1`”. “`s`” is short for “**s**ection”. Pages on commands are contained in section one of `man`. You won’t need to refer to any other sections for this scenario.
 
 <short>
 
@@ -282,7 +322,11 @@ Check the `man` pages to figure out which command is used to “rename” a file
 
 ### Hierarchy
 
-Unix folders and files are arranged in a tree structure, where the root node is the beginning of a path to any file in the entire file system. The “*root node*” (or “*root directory*”) of the filesystem is written with the slash character “`/`”. The leaves of the tree are the individual files. This means that if you want to search the entire file system, you need to start at `/`.
+Unix folders and files are arranged in a tree structure, where the root node is the beginning of a path to any file in the entire file system.
+
+- The “*root node*” (or “*root directory*”) of the filesystem is written with the slash character “`/`”.
+- The leaves of the tree are the individual files.
+- This means that if you want to search the entire file system, you need to start at `/`.
 
 ```mermaid
 flowchart TD
@@ -300,9 +344,11 @@ flowchart TD
 
 ### Exploring the Filesystem With `ls`
 
-Due to its tree structure, the locations of files stored in a filesystem are called paths. A “*path*” can refer to both a file or a directory.
+Due to its tree structure, the locations of files stored in a filesystem are called paths.
 
-When logging in, your shell session starts in a directory designated specifically to your account on that system. This directory that belongs just to you is called your “*home directory*”.
+- A “*path*” can refer to both a file or a directory.
+
+When logging in, your shell session starts in a directory designated specifically to your account on that system. This directory - which belongs just to you - is called your “*home directory*”.
 
 <task>
 
@@ -319,39 +365,52 @@ and hitting enter. You should see something like this:
 [example output]
 ```
 
-These are the contents of your home directory. `ls` shows where the shell session is currently located within the filesystem, also called the “*current working directory*”.
+These are the contents of your home directory.
+
+- `ls` shows where the shell session is currently located within the filesystem, also called the “*current working directory*”.
 
 `ls` is short for “***l**i**s**t*” (files) and can display other parts of the filesystem as well.
 
 <task>
 
-Try:
+If you didn’t earlier, try:
 
 ```sh
 ls /
 ```
 
-In this case, “`ls`” is the command you’re invoking, and “`/`” is a path. The path is an argument that’s provided to the command when the shell invokes it. “`ls /`” shows the contents of the root directory “`/`”.
+- In this case, “`ls`” is the command you’re invoking, and 
+- “`/`” is a path.
+- The path is an argument that’s provided to the command when the shell invokes it.
 
-`ls` doesn’t change anything, so you are free to look around the filesystem without worry. There will be some paths to which you don’t have permission to see, but `ls` can’t cause anything bad to happen.
+“`ls /`” shows the contents of the root directory “`/`”.
+
+`ls` doesn’t change anything, so you are free to look around the filesystem without worry. There will be some paths for which you don’t have permission to see, but `ls` can’t cause anything bad to happen.
 
 ### Naming Conventions
 
-- `/`, as mentioned earlier, might be called just “root” or more specifically the “*root node*” or “*root directory*”.
+- `/`, as mentioned earlier, might be called just “*root*” or more specifically the “*root node*” or “*root directory*”.
 - `/home` contains the “***home***” directories for all users, other than root. (On Mac OS, desktop users’ homes are in `/Users` instead.)
-- `/usr` contains common data for resources provided to all (particularly unprivileged) “***user**s*”, such as libraries and the files that `man` use to deliver documentation. Many commands are stored here as well.
+- `/usr` contains common data for resources provided to all (particularly unprivileged) “***us**e**r**s*”, such as libraries and the files that `man` uses to deliver documentation. Many commands are stored here as well.
 - `/usr/bin` is where the “***bin**ary*” executables in `/usr` are stored specifically.
 - `/bin` also contains binary executables, but if you `ls /bin`, you’ll see there are many more in `/usr/bin` than `/bin`. Why? In different Unix distributions, user-land binaries may be stored in various places. But by convention, `/bin` contains commands that are always loaded, even in low-resource environments such as single-user (“safe”) mode.
 
-There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware. You won’t need to interact with such areas today. For now remember that they’re system critical and not to be changed casually.
+There are a number of other top-level directories related to system operation that are outside the scope of this first lesson. `/etc` stores shared data like configuration files; `/dev` and `/mnt` are related to how the operating system manages hardware.
+
+You won’t need to interact with these other areas today. For now be aware that they’re system critical and not to be changed casually.
 
 ### Navigation: Long and Complicated Paths
 
-Typing paths can be cumbersome. Most shells provide shortcuts to help.
+Typing paths can be cumbersome. Shells provide shortcuts to help.
 
-A “`.`” (“*dot*”) is short for your “*current working directory*”. We’ll introduce how to move around the filesystem shortly. For now your current working directory will be the same as your home directory like we talked about earlier; that’s where you start when logging in. If the current working directory is “`/foo/bar`” then “`./baz`” will become “`/foo/bar/baz`” when the shell interprets it.
+A “`.`” (“*dot*”) is short for your “*current working directory*”. We’ll introduce how to move around the filesystem shortly. For now your current working directory will be the same as your home directory like we talked about earlier; that’s where you start when logging in.
 
-“`..`” (“*dot-dot*”) then is the parent directory of the current working directory. If the current working directory is “`/foo/bar`” then “`./baz`” will become “`/foo/baz`” when the shell interprets it. “`/..`” is one exception - `/` is the root of all nodes, including itself, so “`/..`” is interpreted as just “`/`”.
+- If the current working directory is “`/foo/bar`” then “`./baz`” will become “`/foo/bar/baz`” when the shell interprets it.
+
+“`..`” (“*dot-dot*”) then is the parent directory of the current working directory.
+
+- If the current working directory is “`/foo/bar`” then “`./baz`” will become “`/foo/baz`” when the shell interprets it.
+- “`/..`” is one exception - `/` is the root of all nodes, including itself, so “`/..`” is interpreted as just “`/`”.
 
 `.` and `..` only have these meanings when they are used as directory names by themselves:
 
@@ -388,7 +447,9 @@ If you looked at `ls /`, `ls /bin`, etc. earlier, these paths specified the root
 
 When you write `ls foo`, however, “`foo`” specifies a directory (or file) in your current working directory.
 
-We call paths that start at the root directory `/` “*absolute*” paths. Paths that do not begin with the root directory are called “*relative*” paths. They’re mutually exclusive.
+- We call paths that start at the root directory `/` “*absolute*” paths.
+- Paths that do not begin with the root directory are called “*relative*” paths.
+- They’re mutually exclusive.
 
 The shell and OS interpret absolute paths differently than relative paths, so it’s important to be able to distinguish them.
 
@@ -396,33 +457,27 @@ The shell and OS interpret absolute paths differently than relative paths, so it
 
 You can use “`~`” at the beginning of a path to name a location relative to your home directory. Is such a path relative or absolute?
 
-((Filename expansion correction))
+Technically it is a relative path, because it does not begin with “`/`”. However, it always points uniquely to your home directory, and can be used in the place of an absolute path. Why?
 
-In practice, it’s an absolute path, even though it doesn’t *literally* begin with “`/`”.
+Before being interpreted as a path, the shell replaces the “`~`” with the absolute path to the relevant home directory, at which point the whole string becomes an absolute path.
 
-Technically a string beginning with “`~`” isn’t a path at all. Before being interpreted as a path, the shell replaces the “`~`” with the absolute path to the relevant home directory, at which point the whole string becomes an absolute path.
-
-As an aside, this process is called “*tilde expansion*” and it’s one of many input processing steps that the shell performs behind the scenes. `.` and `..` are interpreted as a part of “*filename expansion*”. We’ll introduce a few other expansions later on.
-
-<question>
-
-Consider the path “`../foo`”. Is this path relative or absolute?
-
-What about “`foo/..`”? Is this path relative or absolute?
-
-Explain your answers.
-
-</question>
+- This process is called “*tilde expansion*” and it’s one of many input processing steps that the shell performs behind the scenes.
+- `.` and `..` are interpreted as a part of “*filename expansion*”.
+- We’ll introduce a few other expansions later on.
 
 ### Case Sensitivity
 
-“*Case sensitivity*” means that lower case characters are considered different than their upper case equivalents. If you name a file “`foo.txt`” it would not be the same as ones named “`Foo.txt`” or “`foo.TXT`”. If a path is capitalized incorrectly, it will not work even if what you’re looking for is there with different capitalization.
+“*Case sensitivity*” means that lower case characters are considered different than their upper case equivalents.
+
+- If you name a file “`foo.txt`” it would not be the same as ones named “`Foo.txt`” or “`foo.TXT`”.
+- If a path is capitalized incorrectly, it will not work even if what you’re looking for is there with different capitalization.
 
 </short>
 
 Paths are case sensitive because it is actually the “*filesystem*” - the data format that defines how files are physically stored on disk - that specifies case sensitivity. Other parts of commands may or may not be case sensitive. Commands themselves are not. Command arguments that are not paths may or may not be. Flags or single-character options often are. Be mindful of capitalization when reading definitions and examples in `man` pages.
 
-Most Unix systems have case sensitive filesystems, though they can be optionally configured to be case insensitive. Systems in eduRange exercises are case sensitive.
+- Most Unix systems have case sensitive filesystems, though they can be optionally configured to be case insensitive.
+- Filesystems in eduRange exercises are case sensitive.
 
 <short>
 
@@ -430,7 +485,10 @@ Most Unix systems have case sensitive filesystems, though they can be optionally
 
 Whitespace characters like spaces are allowed in filenames. They have double meaning in shell commands though, because they are used to separate the command and its arguments.
 
-When a filename or other parts of a path have literal spaces in them, you will need to precede each space character with a backslash “`\`”, also known as the “*escape character*”. `\` tells the shell to interpret the following character as a literal that’s part of the current input argument rather than reading it as a delimiter between arguments. The alternative is to put the entire string in quotes, which also has the effect of telling the shell to read it all as a single argument.
+When a filename or other parts of a path have literal spaces in them, you will need to precede each space character with a backslash “`\`”, also known as the “*escape character*”.
+
+- `\` tells the shell to interpret the following character as a literal that’s part of the current input argument rather than reading it as a delimiter between arguments.
+- The alternative is to put the entire string in quotes, which has a similar effect of telling the shell to read the whole quotation as a single argument.
 
 If you have a file with spaces in its name, then use tab completion to refer to it, you’ll see that the shell inserts escapes before the spaces automatically.
 
@@ -442,21 +500,33 @@ If you have a file with spaces in its name, then use tab completion to refer to 
 
 In a Unix system, control over the root directory (or root “node”) is protected by restricting it to a single user. Early systems engineers chose to call this user “`root`”, which became a convention. Because this user has control of the root node, and thus anything stored on the system at all, the root user became the de facto authority over most things security-related. (In Windows, this user is instead called “`administrator`” by default, but its role is similar.)
 
-With both the root user and root node being important vocabulary for system administration, you'll come across ambiguities sometimes. The root (node), signified by just “`/`”, is the beginning of all the system's files. But if you were to log in as (the) root (user), your home directory - where you can save files - would be the *folder* “`/root`”, not the *root node*, “`/`”.
+With both the root user and root node being important vocabulary for system administration, you'll come across ambiguities sometimes.
 
-`root`’s home directory “`/root`” is not to be confused with the formal *root directory* “`/`”, the beginning of the path to all the files, even though they both might be casually read as “root directory” aloud.
+- The “root” (node), signified by just “`/`”, is the beginning of all the system's files.
+- But if you were to log in as (the) “`root`” (user), your home directory - where you can save files - would be the *folder* “`/root`”, not the *root node*, “`/`”.
+- `root`’s home directory “`/root`” is not to be confused with the formal *root directory* “`/`”, the beginning of the path to all the files, even though they both might be casually read as “root directory” aloud.
 
-It’s considerate to your coworkers to call “`/root`” “*slash-`root`*” or something like “*`root`’s home*”. Reserve “*`root`*” to refer to the path “`/`” or the user “`root`” exclusively, specifying whether you mean a path or user when it isn’t obvious. This is generally how you can expect the terms to be used.
+It’s considerate to your coworkers to call “`/root`” “*slash-`root`*” or something like “*`root`’s home*”.
+
+- Reserve “*`root`*” to refer to the path “`/`” or the user “`root`” exclusively, specifying whether you mean a path or user when it isn’t obvious - this is generally how you can expect the terms to be used.
 
 ### About root Privileges and Security
 
-A root user is someone who has access to everything on the computer. They could even delete everything on the computer. When setting up your own systems, be aware of how the root user and privileges are configured and controlled. Some systems might not ask to set up credentials initially, leaving the password for root set to a default value after install. You won’t be using protected parts of the system in this exercise, but there are many security exploits related to them that you’ll likely encounter in the future.
+A root user is someone who has access to everything on the computer. They could even delete everything on the computer.
+
+When setting up your own systems, be aware of how the root user and privileges are configured and controlled. Some systems might not ask to set up credentials initially, leaving the password for root set to a default value after install.
+
+You won’t be using protected parts of the system in this exercise, but there are many security exploits related to them that you’ll likely encounter in the future.
 
 <short>
 
 ## Commands
 
-What is a shell command? Commands are executable programs that you can call from your command line terminal. A common place to find shell commands is the `/usr/bin` folder, but remember that some critical ones will be in `/bin` instead.
+What is a shell command?
+
+- Commands are executable programs that you can call from your command line terminal.
+
+A common place to find shell commands is the `/usr/bin` folder, but remember that some critical ones will be in `/bin` instead.
 
 There are quite a lot of commands, even on simple systems. The list would be impractically long but if you wanted to you could get a sense of all the commands available on your system with `apropos -s1 .` (or `man -k -s1 .`).
 
@@ -474,7 +544,9 @@ Now type:
 pwd
 ```
 
-You should see something similar to `/home/<foo>` where “`foo`” is your username. To learn more type `man pwd`. (Remember, type `q` to exit when you're done with `man`.)
+You should see something similar to `/home/<foo>` where “`foo`” is your username.
+
+To learn more type `man pwd`. (Remember, type `q` to exit when you're done with `man`.)
 
 ((Substitute actual username))
 
@@ -484,7 +556,7 @@ You should see something similar to `/home/<foo>` where “`foo`” is your user
 
 <task>
 
-Type each of the following, one at a time, hitting enter after each. If you use `ls` after each, you’ll see that your working directory is changing from your home directory:
+Enter each of the following, one at a time. If you use `ls` after each, you’ll see that your working directory is changing:
 
 ```sh
 cd /
@@ -504,7 +576,7 @@ cd ../
 
 As mentioned before, “`ls`” “***l**i**s**ts*” files and directories.
 
-We’ve already seen a little of what `ls` can do. But as we mentioned earlier, there are arguments and options you can give a command to change how it behaves.
+- We’ve already seen a little of what `ls` can do. But as we mentioned earlier, there are arguments and options you can give a command to change how it behaves.
 
 <task>
 
@@ -520,7 +592,9 @@ Try:
 ls -la
 ```
 
-That's a lot of info! What you see are all the files and directories in the directory (folder) where you are currently working, including files that were hidden before! There’s also a lot more information, so rather than a list of filenames, we get a whole table with one file per row and columns with additional information about each.
+That's a lot of info! What you see are all the files and directories in the directory (folder) where you are currently working, including files that were hidden before!
+
+There’s also a lot more information, so rather than a list of filenames, we get a whole table with one file per row and columns with additional information about each.
 
 </short>
 
@@ -548,9 +622,13 @@ man ls
 
 and hit enter.
 
-When we wrote `ls -la`, “`-la`” was a collection of *options*, sometimes also called “flags”
+When we wrote `ls -la`, “`-la`” was a collection of *options*, sometimes also called “flags” informally.
 
-Recall: options are prefixed by a hyphen “`-`” and are used to instruct a command to provide extra or alternative behavior. Options are specified by a single letter and are usually case sensitive. Options like this can be combined without spaces, as with the “`-la`” we used.
+Recall:
+
+- Options are prefixed by a hyphen “`-`” and are used to instruct a command to provide extra or alternative behavior.
+- Options are specified by a single letter and are usually case sensitive.
+- Options like this can be combined without spaces, as with the “`-la`” we used.
 
 </short>
 
@@ -560,21 +638,46 @@ Let's learn what “`l`” and “`a`” mean.
 
 <task>
 
-Remember that to search inside a `man` page, you can use “`/`”; type `/-l` and hit enter. You should see the page move to the first occurrence of `-l` found and that `-l` is highlighted. You can jump to the next matching result by hitting “`n`” (for “**n**ext").
+Remember that to search inside a `man` page, you can use “`/`”.
 
-Press `n` until you see `-l` highlighted at the beginning of the line; this is where the option is defined and will be above the line for `-L`. The “**l**ong" listing option shows results with details in columns as seen in the earlier exercise.
+Type:
+
+```sh
+/-l
+```
+
+and hit enter.
+
+- You should see the page move to the first occurrence of “`-l`” found and that “`-l`” is highlighted.
+- You can jump to the next matching result by hitting “`n`” (for “***n**ext*”).
+
+Press “`n`” until you see “`-l`” highlighted at the beginning of the line; this is where the option is defined and will be above the line for “`-L`”.
+
+The “***l**ong*” listing option shows results with details in columns as seen in the earlier exercise.
 
 #### Locate Option "-a"
 
 <task>
 
-Type `/-a` and hit enter. Hit `n` till you can't go any further. Now hit `b` (which stands for “**b**ack") until you find the entry for `-a` which is above `-A`. The explanation on the `man` page might be a little terse.
+Type:
 
-Remember when we mentioned that files can be hidden? By default, `ls` ignores file names that start with `.`. The “**a**ll" option specifies that hidden files, which start with `.` like `.profile`, ((insert a specific reference)) should be displayed.
+```sh
+/-a
+```
 
-Hidden files aren’t hidden in the “secret” sense as much as they are just “hidden from view” to reduce visual clutter. Hidden files are often used to store configuration and other information that might repeat in many places and would be distracting if it showed up all the time.
+and hit enter.
 
-Use `q` to exit the `man` page when you’re finished looking.
+- Hit “`n`” till you can't go any further.
+- Now hit “`b`” (which stands for “***b**ack*”) until you find the entry for “`-a`” (which is above “`-A`”).
+- The explanation on the `man` page might be a little terse.
+
+Remember when we mentioned that files can be hidden? By default, `ls` ignores file names that start with `.`.
+
+- The “***a**ll*” option specifies that hidden files, which start with `.` like `.profile`, ((insert a specific reference)) should be displayed.
+
+Hidden files aren’t hidden in the “secret” sense as much as they are just “*hidden from view*” to reduce visual clutter. Hidden files are often used to store configuration and other information that might repeat in many places and would be distracting if it showed up all the time.
+
+Use “`q`” to exit the `man` page when you’re finished reading.
 
 ((Create a hidden file to point to here))
 
@@ -582,7 +685,7 @@ Use `q` to exit the `man` page when you’re finished looking.
 
 #### Globbing With `ls`
 
-If there are a lot of files in a directory, it can be useful to restrict what `ls` looks at to a subset of those files. The shell allows you to do that with paths that describe a pattern. This is called “*globbing*”. For example, if you are only interested in files with the extension `.jpg`, you can use:
+If there are a lot of files in a directory, it can be useful to restrict what `ls` looks at to a subset of those files. The shell allows you to do that with paths that describe a pattern. This is called “*globbing*”. For example, if you are only interested in files with the extension “`.jpg`”, you can use:
 
 ```sh
 ls *.jpg
@@ -610,7 +713,7 @@ Use `ls -la` on ((choose a path)) and look at the files inside. Which file is bo
 
 ### `mv`
 
-`mv` is used to “**m**o**v**e” a file from one location to another, or to rename a file. Type `man mv` to learn more. Maybe it’s familiar?
+`mv` is used to “**m**o**v**e” a file from one location to another, or to rename a file. Type `man mv` to learn more. Maybe you’ve seen it before?
 
 You can use `mv` to move the filename and not just the directory it’s in, so there is no separate command to “rename” a file - renaming is the same as `mv`ing it from one name to another in the same directory.
 
@@ -624,7 +727,11 @@ You can use `mv` to move the filename and not just the directory it’s in, so t
 
 ### `chmod`
 
-`chmod` comes from “***ch**ange **mod**e*” and alters the *permissions* of files and directories. “*Permissions*”, mentioned earlier with regard to `ls -l`, are the settings on each file which determine who can use that file and how.
+`chmod` comes from “***ch**ange **mod**e*” and alters the *permissions* of files and directories.
+
+- “*Permissions*”, mentioned earlier with regard to `ls -l`, are the settings on each file which determine who can use that file and how.
+
+`chmod` can be used in many ways so it takes a little more explaining than earlier commands.
 
 </short>
 
@@ -648,19 +755,19 @@ If you look at `man chmod` you’ll see that `chmod` accepts several different t
 
 </short>
 
-So:
+Some example uses:
 
 ```sh
 chmod g=r foo
 ```
 
-sets the permissions “`foo`” to read-only for groups.
+sets the permissions on “`foo`” to read-only for groups.
 
 ```sh
 chmod u=rwx foo
 ```
 
-sets the permissions “`foo`” to read, write and execute for the owner.
+sets the permissions on “`foo`” to read, write and execute for the owner.
 
 ```sh
 chmod o-wx foo
@@ -688,7 +795,7 @@ In actuality, most modern Unixes support even more customizable permissions than
 
 Access to some commands and files may need to be restricted, but as we said logging in as `root` gives the user permissions to do anything. The way to manage this safely is with “`sudo`” (which stands for “**s**ubstitute **u**ser **do**”.
 
-`sudo` can be used to run commands as any other user, but in practice it’s mostly useful for accessing privileged commands. The use of `sudo` is usually restricted to a small number of users referred to as “*superusers*”.
+- `sudo` can be used to run commands as any other user, but in practice it’s mostly useful for accessing privileged commands. The use of `sudo` is usually restricted to a small number of users referred to as “*superusers*”.
 
 You may also come across the related command “`su`”, which changes the user identity and privileges of the current shell, whereas `sudo` runs the commands given as input and then returns to the normal shell environment.
 
@@ -698,11 +805,13 @@ You may also come across the related command “`su`”, which changes the user 
 
 Not all files appear as they really are. Just because you see a file named “`foo.png`” does not mean that there is PNG image data inside. It could be a text file hiding a secret message, or contain harmful executable code, or have been named by mistake.
 
-File extensions are a convention for keeping things organized - not an enforced rule or a promise about what the file actually is. Whoever creates the file chooses its name and extension, however they like. So, how can you get more information on what a file actually contains? One way is with the `file` command!
+- File extensions are a convention for keeping things organized - not an enforced rule or a promise about what the file actually is. Whoever creates the file chooses its name and extension, however they like.
+
+So, how can you get more information on what a file actually contains? One way is with the “`file`” command!
 
 ### `file`
 
-To find out what a file really is regardless of its extension, you could examine the byte data inside, but `file` can often do this for us automatically.
+To find out what a **file** really is regardless of its extension, you could examine the byte data inside, but `file` can often do this for us automatically.
 
 ((Recreate this file structure possibly with different names))
 
@@ -710,7 +819,7 @@ To find out what a file really is regardless of its extension, you could examine
 
 There are two files in a directory called “`toLearn`” within your home. One is called “`cat.jpg`” and the other is “`dog.jpg`”.
 
-Both look like JPEG images, right? But using `ls -l` you can see that one is a lot larger in size than the other - over a thousand times larger! One is about 25,000 bytes whereas the other is only about 20. Let's see what’s really going on.
+Both look like JPEG images, right? But using `ls -l` you can see that one is a lot larger in size than the other - over a thousand times larger! One is about 25,000 bytes whereas the other is only about 20. Let's find out what’s really going on.
 
 </short>
 
@@ -750,14 +859,14 @@ cat.jpg: JPEG image data, Exif standard: TIFF image data, ... etc.
 
 “`find`” does just what it sounds like - helps you “***find***” files on the filesystem. `find` takes different qualities that define what you’re looking for, and does the repetitive work of searching each directory in the tree work for you.
 
-An example as discussed earlier:
+An example:
 
 ```sh
 find . *foo*
 ```
 
 - First the “`.`” argument is a path that tells `find` where to start the search; in this case it's the current working directory. (Remember the dot is shorthand for the directory where you are. We could also give a relative path like “`bar`” or an absolute path from the root “`/`”. Wherever you’d like to search from.)
-- Second, we provide an expression for a filename. Here we’ve provided a glob pattern, “`*foo*`”. The `*`s on either side mean that we want everything with `foo` in the name, regardless of what is around it. The `*` can be any string, including an empty string, so “`foo`”, “`myfoo`”, “`foobar`” and “`event food vendors.txt`” would all be valid matches.
+- Second, we provide an expression for a filename. Here we’ve provided a glob pattern, “`*foo*`”. The `*`s on either side mean that we want everything with `foo` in the name, regardless of what is around it. The `*` can be any string, including an empty string, so “`foo`”, “`myfoo`”, “`foobar`” and “`space food vendors.txt`” would all be valid matches.
 
 Maybe you noticed on the `man` page - `find` has lots of options. Many of them are related to how the search is performed and reported.
 
@@ -1063,27 +1172,25 @@ Redirection operators - written with angle brackets like “`>`” and “`<`”
 
 ### Output Redirection With `>` and `>>`
 
-The “`>`” “*redirects output*” to a file. `<command> > <path>` will write a file to “`path`” with what is output by the “`command`” on the left hand side. If the file already exists, `>` will replace the file with what you sent it, in effect deleting the previous content. In contrast if you use `>>`, it will append what you sent to the end of the file, leaving the existing data intact.
+The “`>`” “*redirects output*” to a file. `<command> > <path>` will write a file to “`path`” with what is output by the “`command`” on the left hand side. If the file already exists, `>` will overwrite the file with what you sent it, in effect deleting the previous content. In contrast if you use `>>`, it will append what you sent to the end of the file, leaving the existing data intact.
 
 <task>
 
-Let's give it a try. Type:
+Let's give it a try. Try:
 
 ```sh
 echo "This is cool" > newfile
 cat newfile
 ```
 
-Now type:
+Next type:
 
 ```sh
 echo "This is cool too" > newfile
 cat newfile
 ```
 
-You can see that `>` will replace any text with what you send it, while `>>` will append to a file.
-
-Type:
+You can see that `>` will replace any text with what you send it, while `>>` will append to a file. Enter the following:
 
 ```sh
 echo "This is another thing" >> secondfile
@@ -1091,9 +1198,9 @@ echo "Hello World" >> secondfile
 cat secondfile
 ```
 
-Now let's combine the two files.
+By using `>>`, both lines were saved to `secondfile`.
 
-Type:
+Now let's use `>>` to combine the two files. Type:
 
 ```sh
 cat newfile >> secondfile
@@ -1108,7 +1215,7 @@ The “`<`” operator “*redirects input*” into a command from a file - the 
 
 </short>
 
-“`<<`” and even “`<<<`” have related meanings, but we won’t use input redirection here. Briefly, `<<` and `<<<` allow you to provide strings instead of proper files as input. These particular expressions are also called “*here*” statements, so for more information on `<<` you can search for “*here documents*” and for `<<<` “*here strings*”.
+“`<<`” and even “`<<<`” have related meanings, but we won’t use input redirection here. Briefly, `<<` and `<<<` allow you to provide text strings instead of proper files as input. These particular expressions are also called “*here*” statements, so for more information on `<<` you can search for “*here documents*” and for `<<<` “*here strings*”.
 
 <short>
 
@@ -1214,7 +1321,7 @@ B
 A
 ```
 
-`uniq` only compares against the most recent line it has seen. For that reason, you’ll usually find it used in conjunction with `sort`. The syntax of the `uniq` command, used with `sort`, would look like this: `sort [file ...] | uniq`. This would give you actual *unique* lines.
+`uniq` only compares against the most recent line it has seen. For that reason, you’ll usually find it used in conjunction with `sort`. The syntax of the `uniq` command, used with `sort`, would look like this: `sort [file ...] | uniq`. This would give you lines *unique* to the entire file. But they must be sorted in some way, alphabetical or otherwise, so that repeated lines are all adjacent.
 
 <task>
 
@@ -1228,7 +1335,9 @@ How many unique combinations of source and destination IP addresses are there in
 
 ### `grep`
 
-The “`grep`” command is very similar to `find`, however, instead of searching for files, `grep` searches for lines within files that contain the string pattern you specify. `grep` stands for “**g**lobal / **r**egular **e**xpression search / and **p**rint” - originally it was a series of commands in an editor, but was so useful someone turned it into a utility of its own. The general syntax of the command is:
+The “`grep`” command has a similar use to `find`, however, instead of searching for files, `grep` searches within files for lines that contain a string you specify. Unlike the *glob patterns* used by `find`, `grep` uses a convention called *regular expressions*.
+
+“`grep`” stands for “**g**lobal / **r**egular **e**xpression search / and **p**rint” - originally it was a series of commands in an editor, but was so useful someone turned it into a utility of its own. The general syntax of the command is:
 
 `grep [pattern] [file ...]`
 
@@ -1243,11 +1352,11 @@ Some options for `grep` include:
 
 #### Regular Expressions
 
-“*Regular expressions*” are another style of text patterns. They have similar uses to globs, but are much more complicated. We’ll only present a few of their uses here.
+“*Regular expressions*” are another style of text patterns. They have similar basic uses to globs, but are much more complex and powerful. We’ll only present a few of their applications here.
 
 First, note that some symbols and ideas are shared between regular expressions (“*regexes*”) and glob-style patterns. The “`*`” is not a wildcard in a regex, but it does something similar; when “`*`” follows a sub-pattern in a regex, the resulting pattern matches zero or more occurrences of the sub-pattern.
 
-Regexes allow you to specify the number of matches separately from the expression that is matched, whereas glob wildcards do both in a single symbol. Globs are shorter, but regexes are more flexible.
+Regexes allow you to specify the number of matches separately from the expression that is matched, whereas glob wildcards do both in a single symbol. Here globs are shorter, but regexes are more flexible.
 
 ((That should be more than enough disambiguation - what regex syntax do students need at a minimum?))
 
@@ -1262,25 +1371,6 @@ Regexes allow you to specify the number of matches separately from the expressio
 - How might we test these student solutions? Ask specifically for a command formulation, or distinctive grep output?
 
 # *Orphaned items:
-
-## Shell Globbing vs Regular Expressions
-
-We briefly mentioned globbing earlier as a way to search or filter certain filenames. This is also known more generally as pattern matching; glob patterns are one of several pattern matching tools you'll have available on the command line. They can be used with many shell commands, e.g. `ls`, `cat`.
-
-The `*` wildcard in the pattern can match any string. For example, if I wanted to find a file with the substring `spekter` in it, then I could use `*spekter*`. This means, "Match zero or more characters before, then match the literal string 'spekter', then match zero or more characters after." Or more casually, "Search for 'spekter' and I don't care if there is anything else before or after." This would match any of the following:
-
-```sh
-spekter
-spekters
-allspekters
-```
-
-
-On the other hand, regular expressions are used to search text. They can help you find something on your computer in a file and can be used in your programs to make handling textual data easier. Regular expressions (or "regex") are a big topic alone, big enough that entire books are written about them.
-
-Globbing and regex are both used for pattern matching, but they are not the same, so don't mix them up. In particular, '*' in a regex has a completely different meaning from that in globbing and is not a wildcard. It's not always clear just from looking at a command whether a pattern is a glob or a regex. When in doubt, check the command's man page to see what it expects.
-
-There are other wildcards besides from the `*` that do different things, such as to match a single character, and you can go further to mix the way wildcards work by matching specific selections of characters or even substrings.
 
 ## Final Mission
 
@@ -1298,9 +1388,7 @@ TASK: Our intelligence indicates that somewhere in your computer is an image fil
 
 ---
 
-# Level 3
-
-# 1 Review: How Commands Work
+# Level 3# 1 Review: How Commands Work
 
 ((Include how to read this guide content? Separate out into a preamble for all guides later?))
 

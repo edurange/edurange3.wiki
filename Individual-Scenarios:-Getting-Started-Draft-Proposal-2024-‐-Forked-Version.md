@@ -1467,7 +1467,7 @@ fortune | cowsay
 echo "!!" > fortune
 ```
 
-Not only does `echo` see the text of your `fortune | cowsay` command - if you use up to check your history, you’ll see that it now contains the `echo` command as it appeared after the line from your history was substituted.
+Not only does `echo` see the text of your `fortune | cowsay` command - if you use the up arrow to check your history, you’ll see that it now contains the `echo` command as it appeared after the line from your history was substituted.
 
 ### History Expansion
 

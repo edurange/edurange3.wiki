@@ -997,14 +997,6 @@ If security is described as a balance between confidentiality, integrity and ava
 
 This category of functions also includes SHA256 and others in the SHA family. Cryptographic hash functions and their hash values are also sometimes called “*checksums*”, but the two terms are not identical. Used in specific senses, checksums pertain to transmission errors, whereas cryptographic hashes are about security risks.
 
-((Why should new students recognize these algorithms by name alone? Without context this reads like a technical detail to be remembered, not background information.))
-
-You can pipe the result of `md5sum` into `grep` to make it easier to verify.
-
-((Hand check first, return to grep as a convenience method - better emphasizes the different roles of the two commands))
-
-Try that.
-
 <short>
 
 ((To add: manually compare a file’s hash against a known hash))

@@ -5,7 +5,7 @@
 **New version to be forked into three shorter scenarios. Currently making some content edits based on reviews, and making continuity checks for references to materials that will be separate in the forked version.**
 
 - @jwgranville 20240823 155700 GMT <br>
-last edited 20240826 193100 GMT
+last edited 20240903 173000 GMT
 
 ---
 
@@ -52,8 +52,6 @@ Index:
 	- Composing commands with pipes
 	- Filters
 	- Regexes
-
-((Correct absolute/relative path discussion))
 
 ## Welcome to eduRange
 
@@ -534,7 +532,7 @@ Let's narrow it down to a few that you really need to get around the filesystem.
 
 ### `pwd`
 
-`pwd` stands for "***p**rint **w**orking **d**irectory*" - it will tell you where you are within the filesystem, your current working directory.
+`pwd` stands for “***p****rint* ***w****orking* ***d****irectory*" - it will tell you where you are within the filesystem, your current working directory.
 
 <task>
 
@@ -552,7 +550,7 @@ To learn more type `man pwd`. (Remember, type `q` to exit when you're done with 
 
 ### `cd`
 
-“`cd`” stands for “***c**hange **d**irectory*”, meaning to navigate to a different folder. If you ever are lost in the filesystem, `cd` by itself will take you back to your home directory.
+“`cd`” stands for “***c***hange* ***d****irectory*”, meaning to navigate to a different folder. If you ever are lost in the filesystem, `cd` by itself will take you back to your home directory.
 
 <task>
 
@@ -574,7 +572,7 @@ cd ../
 
 ### `ls` and File Access Control
 
-As mentioned before, “`ls`” “***l**i**s**ts*” files and directories.
+As mentioned before, “`ls`” “***l****i****s****ts*” files and directories.
 
 - We’ve already seen a little of what `ls` can do. But as we mentioned earlier, there are arguments and options you can give a command to change how it behaves.
 
@@ -649,11 +647,11 @@ Type:
 and hit enter.
 
 - You should see the page move to the first occurrence of “`-l`” found and that “`-l`” is highlighted.
-- You can jump to the next matching result by hitting “`n`” (for “***n**ext*”).
+- You can jump to the next matching result by hitting “`n`” (for “***n****ext*”).
 
 Press “`n`” until you see “`-l`” highlighted at the beginning of the line; this is where the option is defined and will be above the line for “`-L`”.
 
-The “***l**ong*” listing option shows results with details in columns as seen in the earlier exercise.
+The “***l****ong*” listing option shows results with details in columns as seen in the earlier exercise.
 
 #### Locate Option "-a"
 
@@ -668,12 +666,12 @@ Type:
 and hit enter.
 
 - Hit “`n`” till you can't go any further.
-- Now hit “`b`” (which stands for “***b**ack*”) until you find the entry for “`-a`” (which is above “`-A`”).
+- Now hit “`b`” (which stands for “***b****ack*”) until you find the entry for “`-a`” (which is above “`-A`”).
 - The explanation on the `man` page might be a little terse.
 
 Remember when we mentioned that files can be hidden? By default, `ls` ignores file names that start with `.`.
 
-- The “***a**ll*” option specifies that hidden files, which start with `.` like `.profile`, ((insert a specific reference)) should be displayed.
+- The “***a****ll*” option specifies that hidden files, which start with `.` like `.profile`, ((insert a specific reference)) should be displayed.
 
 Hidden files aren’t hidden in the “secret” sense as much as they are just “*hidden from view*” to reduce visual clutter. Hidden files are often used to store configuration and other information that might repeat in many places and would be distracting if it showed up all the time.
 
@@ -713,21 +711,21 @@ Use `ls -la` on ((choose a path)) and look at the files inside. Which file is bo
 
 ### `mv`
 
-`mv` is used to “**m**o**v**e” a file from one location to another, or to rename a file. Type `man mv` to learn more. Maybe you’ve seen it before?
+`mv` is used to “***m****o****v****e*” a file from one location to another, or to rename a file. Type `man mv` to learn more. Maybe you’ve seen it before?
 
 You can use `mv` to move the filename and not just the directory it’s in, so there is no separate command to “rename” a file - renaming is the same as `mv`ing it from one name to another in the same directory.
 
 ### `cp`
 
-`cp` is used to “***c**o**p**y*” a file to a new location.
+`cp` is used to “***c****o****p****y*” a file to a new location.
 
 ### `mkdir`
 
-`mkdir` is short for “***m**a**k**e **dir**ectory*” and does just what you’d think.
+`mkdir` is short for “***m****a****k****e* ***dir****ectory*” and does just what you’d think.
 
 ### `chmod`
 
-`chmod` comes from “***ch**ange **mod**e*” and alters the *permissions* of files and directories.
+`chmod` comes from “***ch****ange* ***mod****e*” and alters the *permissions* of files and directories.
 
 - “*Permissions*”, mentioned earlier with regard to `ls -l`, are the settings on each file which determine who can use that file and how.
 
@@ -793,7 +791,7 @@ In actuality, most modern Unixes support even more customizable permissions than
 
 ### `sudo`
 
-Access to some commands and files may need to be restricted, but as we said logging in as `root` gives the user permissions to do anything. The way to manage this safely is with “`sudo`” (which stands for “**s**ubstitute **u**ser **do**”.
+Access to some commands and files may need to be restricted, but as we said logging in as `root` gives the user permissions to do anything. The way to manage this safely is with “`sudo`” (which stands for “***s****ubstitute* ***u****ser* ***do***”.
 
 - `sudo` can be used to run commands as any other user, but in practice it’s mostly useful for accessing privileged commands. The use of `sudo` is usually restricted to a small number of users referred to as “*superusers*”.
 
@@ -987,15 +985,13 @@ The shell performs substitutions and expansions for you, so what you get back is
 
 ### `md5sum`
 
-“`md5sum`” is way to determine whether a file has been modified. 
+“`md5sum`” is way to determine whether a file has been modified.
 
-This is the “*integrity*” property.
-
-((What is the integrity property? Determining if a file has been modified? Modified how? Reference intelligence/security triangle))
-
-Since it is only a function of the file contents, it can also be used to check whether two files have the same contents. 
+Since it is only a function of the file contents, it can also be used to check whether two files have the same contents.
 
 `md5sum` is called a “*cryptographic hash function*”. A “*hash function*” maps a large, possibly infinite set of values (in this case, all possible file contents) to a smaller set of values of a fixed size (here, 128 bits). A *cryptographic* hash function does so in such a way that it is hard to construct an input that maps to a given output - thus it is not easy to infer the content of the file just by its MD5 hash.
+
+If security is described as a balance between confidentiality, integrity and availability, commands like ‘md5sum’ help to provide the “*integrity*” property.
 
 </short>
 
